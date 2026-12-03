@@ -7,7 +7,7 @@ const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('../schema.sq
 class Stmt{constructor(q){this.q=q;this.args=[]}bind(...a){this.args=a;return this}async all(){return {results:db.prepare(this.q).all(...this.args)}}async first(){return db.prepare(this.q).get(...this.args)||null}async run(){return {meta:{changes:db.prepare(this.q).run(...this.args).changes}}}}
 const approved={items:[{topic:0,index:0,title:'A'},{topic:0,index:1,title:'B'},{topic:1,index:0,title:'C'},{topic:8,index:0,title:'RP'}]};
 let assetCalls=0;
-const env={DB:{prepare:q=>new Stmt(q)},ASSETS:{fetch:async req=>{assetCalls++;if(new URL(req.url).pathname==='/approved-lessons.json')return Response.json(approved);return new Response('<main>admin</main>',{headers:{location:'/wrong'}})}}};
+const env={DB:{prepare:q=>new Stmt(q)},ASSETS:{fetch:async req=>{assetCalls++;if(new URL(req.url).pathname==='/approved-lessons.json')return Response.json(approved);if(new URL(req.url).pathname==='/audit-lesson-revisions.json')return Response.json([]);return new Response('<main>admin</main>',{headers:{location:'/wrong'}})}}};
 const req=path=>new Request('https://qa.test'+path);
 const put=(key,value)=>db.prepare('INSERT OR REPLACE INTO settings VALUES(?,?)').run(key,JSON.stringify(value));
 let count=0;const pass=n=>{count++;console.log('PASS',n)};

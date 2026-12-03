@@ -4,7 +4,7 @@
       "topic": 2,
       "index": 0,
       "title": "Como funciona a economia",
-      "body": "O dinheiro permite evoluir habilidades, produzir tropas e investir na conta.\n\nCOMO GANHAR?\n• Trabalhando em fábricas.\n• Recebendo salários de partidos.\n• Fazendo missões diárias e giros da sorte.\n• Vendendo recursos no mercado.\n\nONDE GASTAR?\nHabilidades, quartel, academias militares, compras, doações e baús de equipamentos.\n\nDICA VELARIAN\nNão doe tudo nem compre materiais sem necessidade. Primeiro garanta dinheiro para evoluir.",
+      "body": "O dinheiro permite evoluir habilidades, produzir tropas e investir na conta.\n\nCOMO GANHAR?\n• Trabalhando em fábricas.\n• Recebendo salários de partidos.\n• Fazendo missões diárias e giros da sorte.\n• Vendendo recursos no mercado.\n\nONDE GASTAR?\nHabilidades, quartel, academias militares, compras, doações e baús de equipamentos.\n\nDICA VELARIAN\nNão doe tudo nem compre materiais sem necessidade. Primeiro garanta dinheiro para evoluir.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Political_Parties",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -12,7 +12,7 @@
       "topic": 2,
       "index": 1,
       "title": "Trabalho, comprimidos e HP",
-      "body": "Trabalhar em fábricas rende dinheiro e, conforme a fábrica, diamantes ou recursos.\n\n• Cada trabalho utiliza 100 comprimidos.\n• 1 diamante equivale a 5 comprimidos.\n• A rotina informada permite até 6 trabalhos por hora.\n\nRESERVA\nEm 24 horas, 144 trabalhos consumiriam 14.400 comprimidos. Para quem trabalha intensamente, a Academia sugere guardar cerca de 15.000.\n\nE O HP?\nO HP se regenera a cada 6 minutos, conforme o Índice de Saúde regional: índices 0–3 dão +3 HP; 4–6, +4; 7–9, +5; índice 10, +6; e a faixa superior, +7 (limite exato a confirmar).\n\nATENÇÃO\nA exigência de HP mínimo para trabalhar ainda precisa ser confirmada.",
+      "body": "O tempo de reposição natural depende do índice de saúde. A calculadora oferece um planejamento sem HP inicial e sem simular cada uso de pílulas.\n\nUm turno exige e consome 100 HP. O máximo é 100 HP. Regeneração a cada seis minutos:3,4,5,6 ou 7 HP, conforme saúde provincial. Uma pílula repõe 1 HP e um diamante produz cinco pílulas. O preenchimento usa a quantidade necessária para completar o HP, com intervalo de dez minutos entre usos. É preciso estar na província da fábrica e não viajar. Cada turno acrescenta 100 XP à fábrica.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Work_System",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -20,7 +20,7 @@
       "topic": 2,
       "index": 2,
       "title": "Fábricas e salários",
-      "body": "O ganho em uma fábrica depende do nível do personagem, da habilidade Cientista, do nível da fábrica e dos bônus da região.\n\nO QUE OBSERVAR?\n• Salário líquido, depois dos impostos.\n• Bônus de Cientista e desenvolvimento.\n• Condições regionais, incluindo estradas.\n• Equipamentos que melhorem a produção.\n\nO Índice de Desenvolvimento informa bônus de 3% por nível para fábricas de diamantes (40% no nível 10+) e 2% para recursos (30% no nível 10+).\n\nEXEMPLO\nUma fábrica nas capturas estimava R$ 21.900 e 20 diamantes por trabalho. É um exemplo, não um salário fixo.\n\nDICA VELARIAN\nCompare o valor líquido antes de escolher onde trabalhar.",
+      "body": "O ganho em uma fábrica depende do nível do personagem, da habilidade Cientista, do nível da fábrica e dos bônus da região.\n\nO QUE OBSERVAR?\n• Salário líquido, depois dos impostos.\n• Bônus de Cientista e desenvolvimento.\n• Condições regionais, incluindo estradas.\n• Equipamentos que melhorem a produção.\n\nO Índice de Desenvolvimento informa bônus de 3% por nível para fábricas de diamantes (40% no nível 10+) e 2% para recursos (30% no nível 10+).\n\nEXEMPLO\nUma fábrica nas capturas estimava R$ 21.900 e 20 diamantes por trabalho. É um exemplo, não um salário fixo.\n\nDICA VELARIAN\nCompare o valor líquido antes de escolher onde trabalhar.\n\nCompare salário fixo e participação na produção. Verifique se o valor informado corresponde ao seu pagamento líquido.\n\nCapacidade de trabalhadores: cinco até o nível 10;20 até 50;50 até 100;100 a partir de 101. Salário percentual entre 0 e 100% do resultado após impostos, ou fixo de 1 a 10.000.000 moedas pago pelo tesouro. Mover custa 500 diamantes. Fechar devolve 75% dos diamantes de evolução; os recursos guardados não são devolvidos.\n\nProdução-base por turno:20 diamantes mais 1.293 moedas; couro 92; NTE61; petróleo 40; ouro 25. Multiplicador da fábrica:1+0,039(F−1). A documentação descreve bônus regional, nível do jogador e Cientista antes dos impostos. Imposto nacional precede o provincial. Desenvolvimento e edito incidem depois; salário e Burocracia são considerados ao final. Os 20 diamantes não variam. A implementação exata da composição produtiva deve preservar a ordem e seus arredondamentos.\n\nPara administrar uma fábrica, separe receitas, salários, reposição, ampliação e impostos. O lucro do dono depende dos custos reais.\n\nCada turno consome 0,5 da cota provincial. A cota de cada recurso é 800; a de diamantes varia de 1.300 a 1.900 conforme a província. Reinício à 00:00 UTC+3. Cota esgotada, armazém cheio ou tesouro incapaz de cobrir salário fixo podem impedir o trabalho.\n\nAbertura de fábrica em moedas: diamantes 10.000; couro 15.000; NTE25.000; petróleo 30.000; ouro 45.000. Recursos exigem Cientista 100. O teto da fábrica é 200. A melhoria custa 10+5 F diamantes e demandaXP com crescimento aproximado de 6%. A tabela oficial deXP inteiro não é explicada por inteiro pelo modelo atual da Academia.\n\nFábricas de nível 100 ou mais podem ser leiloadas. Duas entram por dia às 18:00 UTC+3, por 24 horas. Licitantes precisam de nível 60. Aumento mínimo de 1% e 25 diamantes. Lance nos últimos cinco minutos prorroga cinco minutos, até 60 no total. O vendedor recebe 95% do lance. Nova venda fica bloqueada por 30 dias.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Building_&_Managing_Factories\nhttps://wiki.diplomacia.com.tr/wiki/Factory_Types\nhttps://wiki.diplomacia.com.tr/wiki/Work_System",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -28,7 +28,7 @@
       "topic": 2,
       "index": 3,
       "title": "Recursos, produção e armazenamento",
-      "body": "COURO, OURO, PETRÓLEO e TRM são usados na produção de tropas, manutenção de regiões e construção de edifícios.\n\nCOMO CONSEGUIR?\n• Comprando no mercado.\n• Trabalhando em fábricas de recursos após alcançar Cientista nível 100.\n\nCOMO PRODUZIR E GUARDAR MAIS?\n• Cientista melhora a produção e o armazenamento.\n• Bônus regionais e certos equipamentos podem aumentar a produção.\n• A passiva Armazém Grande dá +1% de capacidade por ponto, até +25%.\n\nDICA VELARIAN\nProduza ou compre de acordo com a necessidade e confira seu espaço disponível.",
+      "body": "NTE é o rótulo usado nesta Academia para o recurso de terras raras. Use o rótulo de seu cliente ao conferir estoques.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Market\nhttps://wiki.diplomacia.com.tr/wiki/Buildings_&_Infrastructure",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -36,7 +36,7 @@
       "topic": 2,
       "index": 4,
       "title": "Rotina econômica do iniciante",
-      "body": "Use este checklist sempre que entrar no Diplomacia:\n\n1. Confira dinheiro, diamantes, comprimidos, HP e recursos.\n2. Trabalhe quando possível e aproveite missões e outras fontes de renda.\n3. Separe comprimidos de acordo com a sua rotina.\n4. Invista nas habilidades antes de gastar com itens dispensáveis.\n5. Mantenha uma reserva para não interromper sua evolução.\n\nORDEM INICIAL RECOMENDADA PELA ACADEMIA\n• Suprimento e Instrução → nível 100.\n• Cientista → nível 100.\n• Técnicas de Guerra → nível 100.\n• Quartel → nível 100.\n\nEVITE\nDoar todo o dinheiro, investir cedo demais em academias militares ou comprar recursos sem um objetivo.\n\nDICA VELARIAN\nConstância vale mais do que gastos impulsivos.",
+      "body": "Use este checklist sempre que entrar no Diplomacia:\n\n1. Confira dinheiro, diamantes, comprimidos, HP e recursos.\n2. Trabalhe quando possível e aproveite missões e outras fontes de renda.\n3. Separe comprimidos de acordo com a sua rotina.\n4. Invista nas habilidades antes de gastar com itens dispensáveis.\n5. Mantenha uma reserva para não interromper sua evolução.\n\nORDEM INICIAL RECOMENDADA PELA ACADEMIA\n• Suprimento e Instrução → nível 100.\n• Cientista → nível 100.\n• Técnicas de Guerra → nível 100.\n• Quartel → nível 100.\n\nEVITE\nDoar todo o dinheiro, investir cedo demais em academias militares ou comprar recursos sem um objetivo.\n\nDICA VELARIAN\nConstância vale mais do que gastos impulsivos.\n\nOrganize metas de trabalho e mercado em torno dos seus horários. A rotina sugerida é uma opção de planejamento.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Daily_Routine",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -44,7 +44,7 @@
       "topic": 1,
       "index": 0,
       "title": "Seu perfil",
-      "body": "No Perfil, acompanhe nível, XP, dinheiro, diamantes, país, região, partido e histórico.\n\nDICA VELARIAN\nConsulte seus recursos e XP antes de planejar melhorias.",
+      "body": "No Perfil, acompanhe nível, XP, dinheiro, diamantes, país, região, partido e histórico.\n\nDICA VELARIAN\nConsulte seus recursos e XP antes de planejar melhorias.\n\nUse o perfil para conferir suas conquistas. No inventário, confira quais itens estão equipados e quais efeitos aparecem na sua conta.\n\nMedalhas são automáticas e de prestígio, sem recompensa financeira própria. Há marcos sociais, econômicos, políticos e militares. Vitória exige contribuição e que o lado em que o jogador causou mais dano vença. Cessar-fogo, treino e evento não contam. O sistema consulta conquistas em ações específicas; a atualização não é necessariamente imediata sem uma ação elegível.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Badges_&_Achievements",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -52,7 +52,7 @@
       "topic": 1,
       "index": 1,
       "title": "Quatro habilidades principais",
-      "body": "• Suprimento e Instrução: aumenta XP e reduz custos militares.\n• Cientista: melhora renda, produção e armazenamento.\n• Técnicas de Guerra: aumenta dano.\n• Quartel: aumenta capacidade e poder militar.\n\nORDEM SUGERIDA\nSuprimento e Instrução 100 → Cientista 100 → Técnicas de Guerra 100 → Quartel 100.\n\nEssa ordem é uma recomendação, não uma regra.",
+      "body": "• Suprimento e Instrução: aumenta XP e reduz custos militares.\n• Cientista: melhora renda, produção e armazenamento.\n• Técnicas de Guerra: aumenta dano.\n• Quartel: aumenta capacidade e poder militar.\n\nORDEM SUGERIDA\nSuprimento e Instrução 100 → Cientista 100 → Técnicas de Guerra 100 → Quartel 100.\n\nEssa ordem é uma recomendação, não uma regra.\n\nAs quatro habilidades treináveis vão de 1 a 999. Quartel dá capacidade 400+B e 0,30% de poder por nível; Técnicas de Guerra dá 0,5% de dano; Cientista afeta produção, renda e estoque; Suprimentos dá 0,25% deXP e reduz custos de tropas em 0,05% por nível. Pontos adicionais de arma em Técnicas podem ultrapassar o teto treinável.\n\nCusto em moedas:250 n. Diamantes: teto(max(5,teto(n/10)×5)×1,5). Tempo monetário:18(n/50)^2,5 minutos; diamantes:4,5(n/50)^2,5 minutos, mínimo de um minuto em cada via. A Wiki informa arredondamento para minuto inteiro antes dos descontos. Educação, Engenharia e Premium 25% somam, com teto de 90%; Acadêmico multiplica por 0,9 depois. A regra precisa para empates e segundos finais ainda exige exemplo verificável.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Skill_System",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -60,7 +60,7 @@
       "topic": 1,
       "index": 2,
       "title": "Habilidades passivas",
-      "body": "• Especialista em Impostos: −0,5% por ponto, até −15% (30 pontos).\n• Voo Rápido: −1% no tempo por ponto, até −25% (25 pontos).\n• Armazém Grande: +1% de capacidade por ponto, até +25% (25 pontos).\n• Propaganda: −1 minuto na recarga de publicação por ponto, até 30 pontos.\n\nDICA VELARIAN\nOrdem sugerida: Impostos → Voo Rápido → Armazém → Propaganda.",
+      "body": "• Especialista em Impostos: −0,5% por ponto, até −15% (30 pontos).\n• Voo Rápido: −1% no tempo por ponto, até −25% (25 pontos).\n• Armazém Grande: +1% de capacidade por ponto, até +25% (25 pontos).\n• Propaganda: −1 minuto na recarga de publicação por ponto, até 30 pontos.\n\nDICA VELARIAN\nOrdem sugerida: Impostos → Voo Rápido → Armazém → Propaganda.\n\nUma alíquota de 20% com desconto relativo de 15% fica em 17%.\n\nPontos passivos totais: nível da conta menos um. Impostos:0,5% por ponto até 30, como desconto relativo sobre a cobrança; Voo Rápido:1% até 25; Armazém:1% até 25; Propaganda: menos um minuto até 30 pontos. Primeiro reset gratuito; seguintes custam 500 diamantes. Não se alteram passivas durante viagem.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Passive_Skills",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -68,7 +68,7 @@
       "topic": 1,
       "index": 3,
       "title": "Escolhendo sua classe",
-      "body": "• Militar: +20% de dano em combate e bônus inicial.\n• Burocracia: +20% de renda de diamantes e +10% de recursos, além de bônus inicial.\n• Acadêmicos: começa no nível 5 na primeira escolha, recebe bônus de Cientista e −10% no tempo de melhoria.\n• Rebelde: bônus em rebeliões; não disponível inicialmente.\n\nDICA VELARIAN\nA Academia recomenda começar como Acadêmico. Bônus da primeira escolha não se repetem ao trocar de classe.",
+      "body": "• Militar: +20% de dano em combate e bônus inicial.\n• Burocracia: +20% de renda de diamantes e +10% de recursos, além de bônus inicial.\n• Acadêmicos: começa no nível 5 na primeira escolha, recebe bônus de Cientista e −10% no tempo de melhoria.\n• Rebelde: bônus em rebeliões; não disponível inicialmente.\n\nDICA VELARIAN\nA Academia recomenda começar como Acadêmico. Bônus da primeira escolha não se repetem ao trocar de classe.\n\nConfira se o acordo de trabalho paga salário fixo ou produção antes de comparar o rendimento entre classes.\n\nMilitar recebe 50 níveis de Técnicas na primeira escolha e 20% de dano passivo. Burocracia recebe 50 de Quartel e bônus de 20% em moedas de fábrica de diamantes ou 10% em recursos. Acadêmico recebe 50 de Cientista e elevação inicial até nível 5, com 10% de redução de tempo. Rebelde tem 30% apenas no lado rebelde de revoltas/independências e assinatura por 125 em vez de 250 diamantes. Trocas têm carência de sete dias; bônus iniciais não se repetem.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Class_System",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -76,7 +76,7 @@
       "topic": 1,
       "index": 4,
       "title": "Premium, inventário e academia",
-      "body": "O Premium é opcional. Entre os benefícios exibidos estão trabalho automático, +50% de dano militar e −25% no tempo de melhoria de habilidades.\n\nO inventário reúne equipamentos com bônus. A carreira acadêmica mostra informações educacionais da província. A Academia Militar oferece melhorias específicas, explicadas no curso militar.\n\nDICA VELARIAN\nNão é necessário ter Premium para começar. Avalie seu custo antes de comprar.",
+      "body": "O Premium reduz em 25% o tempo-base da melhoria junto aos demais redutores documentados. O bônus de 50% de dano do Premium vale apenas em operações. Confira no inventário os bônus dos equipamentos ativos.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Skill_System\nhttps://wiki.diplomacia.com.tr/wiki/Units_&_Weapons",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -84,7 +84,7 @@
       "topic": 1,
       "index": 6,
       "title": "Plano de evolução do iniciante",
-      "body": "1. Confira seu perfil e seus recursos.\n2. Considere iniciar na classe Acadêmicos.\n3. Evolua Suprimento e Instrução até 100.\n4. Depois priorize Cientista, Técnicas de Guerra e Quartel.\n5. Distribua as passivas de forma planejada.\n6. Trabalhe e mantenha uma reserva de dinheiro.\n\nDICA VELARIAN\nEvolua com constância. Evite gastar tudo em itens que não ajudam no início.",
+      "body": "1. Confira seu perfil e seus recursos.\n2. Considere iniciar na classe Acadêmicos.\n3. Evolua Suprimento e Instrução até 100.\n4. Depois priorize Cientista, Técnicas de Guerra e Quartel.\n5. Distribua as passivas de forma planejada.\n6. Trabalhe e mantenha uma reserva de dinheiro.\n\nDICA VELARIAN\nEvolua com constância. Evite gastar tudo em itens que não ajudam no início.\n\nPlaneje o XP da conta separadamente do nível das habilidades. Ajuste o ritmo às suas metas e ao tempo disponível.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Level_System",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -92,7 +92,7 @@
       "topic": 0,
       "index": 0,
       "title": "O que é o Diplomacia?",
-      "body": "Diplomacia é um jogo de estratégia e geopolítica. Nele, os jogadores desenvolvem personagens, participam da economia, integram partidos e disputam influência em países e regiões.\n\nVocê pode evoluir individualmente, colaborar com outros jogadores e participar de atividades políticas ou militares.\n\nDICA VELARIAN\nNão precisa aprender tudo de uma vez. Comece conhecendo sua conta e os sistemas básicos.",
+      "body": "Diplomacia é um jogo de estratégia e geopolítica. Nele, os jogadores desenvolvem personagens, participam da economia, integram partidos e disputam influência em países e regiões.\n\nVocê pode evoluir individualmente, colaborar com outros jogadores e participar de atividades políticas ou militares.\n\nDICA VELARIAN\nNão precisa aprender tudo de uma vez. Comece conhecendo sua conta e os sistemas básicos.\n\nA interface reúne seu perfil, o mapa, o trabalho, o mercado, a política e a área militar. Comece localizando esses sistemas antes de escolher um objetivo.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Interface_Guide",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -100,7 +100,7 @@
       "topic": 0,
       "index": 1,
       "title": "Como começar a jogar",
-      "body": "Se você acabou de entrar no Diplomacia, siga estes passos:\n\n1. Abra seu Perfil e confira nível, XP e recursos.\n2. Conheça suas habilidades antes de gastar pontos.\n3. Entenda como funcionam trabalho, dinheiro e diamantes.\n4. Observe os partidos e a organização do seu país.\n5. Acompanhe as orientações de jogadores experientes.\n\nPRÓXIMO PASSO\nNo curso Desenvolvimento da Conta, você aprenderá a evoluir habilidades e escolher sua classe.",
+      "body": "Se você acabou de entrar no Diplomacia, siga estes passos:\n\n1. Abra seu Perfil e confira nível, XP e recursos.\n2. Conheça suas habilidades antes de gastar pontos.\n3. Entenda como funcionam trabalho, dinheiro e diamantes.\n4. Observe os partidos e a organização do seu país.\n5. Acompanhe as orientações de jogadores experientes.\n\nPRÓXIMO PASSO\nNo curso Desenvolvimento da Conta, você aprenderá a evoluir habilidades e escolher sua classe.\n\nCadastro por Google ou Apple no primeiro acesso, para pessoas de 13 anos ou mais. Uma conta por pessoa. Recursos iniciais:250.000 moedas,1.000 diamantes,10.000 pílulas,200 infantarias,100 caças e 1.000 unidades de cada recurso. Primeira troca de nome gratuita; seguintes custam 50 diamantes.\n\nO resumo oficial proíbe contas múltiplas, bots, exploração de falhas e negociação externa de moeda, diamantes ou contas. Há regras de nomes e conduta. Compras na loja exigem declaração de 18 anos ou mais. Os termos apresentados no jogo prevalecem sobre o resumo da Wiki.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Registration_&_Login\nhttps://wiki.diplomacia.com.tr/wiki/Rules",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -108,7 +108,7 @@
       "topic": 0,
       "index": 2,
       "title": "Os três pilares do iniciante",
-      "body": "EVOLUÇÃO\nMelhore sua conta aos poucos e acompanhe seu progresso.\n\nCOOPERAÇÃO\nAprenda com outros jogadores e participe das atividades do seu grupo.\n\nESTRATÉGIA\nPense antes de gastar recursos ou entrar em conflitos.\n\nDICA VELARIAN\nUma conta forte começa com boas decisões, não com pressa. Seu próximo objetivo é aprender a desenvolver o personagem e construir uma rotina econômica.",
+      "body": "EVOLUÇÃO\nMelhore sua conta aos poucos e acompanhe seu progresso.\n\nCOOPERAÇÃO\nAprenda com outros jogadores e participe das atividades do seu grupo.\n\nESTRATÉGIA\nPense antes de gastar recursos ou entrar em conflitos.\n\nDICA VELARIAN\nUma conta forte começa com boas decisões, não com pressa. Seu próximo objetivo é aprender a desenvolver o personagem e construir uma rotina econômica.\n\nPlaneje deslocamentos antes de assumir uma tarefa. Cidadania e localização são independentes.\n\nAs seis missões iniciais são sequenciais e rendem 450.000 moedas e 1.250 diamantes, sem XP. Recompensas são automáticas. A sequência envolve trabalho, operação militar, partido, exploração dos menus, publicação de artigo e início de melhoria de habilidade.\n\nTempo de voo=min(distância/5.000,6 horas). Taxa 50 moedas/km, primeiro voo gratuito. Voo Rápido e item de aeronave somam até 50% de redução; o bônus do escritório de viagens partidário é adicional. Até três vistos aprovados e cinco pedidos pendentes; presidente ou Relações Exteriores decidem. Viagem interrompe automações e impede trabalho/combate.\n\nCidadania não muda localização. Um pedido pendente por vez;24 horas entre mudanças voluntárias e 24 horas para votar. Cidadania independente exige presença e 250.000 moedas. Vitória de independência torna apoiadores cidadãos e trava mudança por três dias. Mudança pode encerrar ministério, governo provincial, mandato e votos. Regimes alteram a autoridade de aprovação.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Starter_Quests\nhttps://wiki.diplomacia.com.tr/wiki/Travel\nhttps://wiki.diplomacia.com.tr/wiki/Citizenship",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -156,7 +156,7 @@
       "topic": 4,
       "index": 0,
       "title": "Entendendo o quartel",
-      "body": "O quartel é a área em que você organiza e treina suas unidades militares.\n\nNA TELA MILITAR\n• Poder militar: força total mostrada pelo jogo.\n• Unidades totais: quantidade de tropas.\n• Capacidade: ocupação do limite disponível.\n• Nível do Quartel: habilidade ligada ao desenvolvimento militar.\n\nDICA VELARIAN\nAntes de treinar, confira a capacidade e os recursos disponíveis.",
+      "body": "O quartel é a área em que você organiza e treina suas unidades militares.\n\nNA TELA MILITAR\n• Poder militar: força total mostrada pelo jogo.\n• Unidades totais: quantidade de tropas.\n• Capacidade: ocupação do limite disponível.\n• Nível do Quartel: habilidade ligada ao desenvolvimento militar.\n\nDICA VELARIAN\nAntes de treinar, confira a capacidade e os recursos disponíveis.\n\nAs quatro habilidades treináveis vão de 1 a 999. Quartel dá capacidade 400+B e 0,30% de poder por nível; Técnicas de Guerra dá 0,5% de dano; Cientista afeta produção, renda e estoque; Suprimentos dá 0,25% deXP e reduz custos de tropas em 0,05% por nível. Pontos adicionais de arma em Técnicas podem ultrapassar o teto treinável.\n\nCapacidade principal:400+B unidades. Reserva: piso((400+B)/2). A reserva não soma força às contribuições nem toma perdas; repõe imediatamente unidades perdidas do mesmo tipo no principal. Transferências gratuitas respeitam capacidade. Treinamento é instantâneo.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Skill_System\nhttps://wiki.diplomacia.com.tr/wiki/Barracks",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -164,7 +164,7 @@
       "topic": 4,
       "index": 1,
       "title": "Os cinco tipos de tropas",
-      "body": "O Diplomacia apresenta cinco tipos de unidades:\n\n• Infantaria: força terrestre básica, poder 1 por unidade.\n• Tanque: unidade terrestre blindada, poder 2.\n• Navio de Guerra: unidade naval, poder 3.\n• Caça: unidade aérea, poder 4; pode atacar terra e mar.\n• Míssil Balístico: unidade de maior poder, 5 por unidade.\n\nCada tipo possui custos e usos diferentes.\n\nDICA VELARIAN\nNão escolha tropas apenas pelo poder. Observe também os recursos necessários e os objetivos da operação.",
+      "body": "Infantaria, tanque, navio, caça e míssil têm força-base 1, 2, 3, 4 e 5, respectivamente. Restrições detalhadas de alvos ainda aguardam confirmação.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Units_&_Weapons",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -172,7 +172,7 @@
       "topic": 4,
       "index": 2,
       "title": "Como treinar tropas",
-      "body": "Para treinar unidades, abra a área Militar e escolha o tipo de tropa.\n\nPASSO A PASSO\n1. Confira o custo em dinheiro e recursos.\n2. Veja o saldo disponível.\n3. Escolha a quantidade (+1 ou +10, conforme a tela).\n4. Use Treinar para confirmar.\n\nNas capturas, as tropas exigem combinações de couro, ouro, petróleo e TRM. O custo muda conforme o tipo de unidade e os bônus da conta.\n\nDICA VELARIAN\nComece com quantidades que consiga manter e repor. Não gaste toda a reserva de recursos.",
+      "body": "O quartel desbloqueia as cinco unidades nos níveis 1, 5, 15, 30 e 50. Suprimentos reduz os custos em 0,05% por nível, até 49,95% no nível 999. Consulte a prévia do jogo para conferir a quantidade final de insumos.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Barracks\nhttps://wiki.diplomacia.com.tr/wiki/Units_&_Weapons",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -180,7 +180,7 @@
       "topic": 4,
       "index": 3,
       "title": "Poder, capacidade e reserva",
-      "body": "PODER MILITAR\nÉ a soma do poder das unidades. Na captura, 717 mísseis de poder 5 representam 3.585 de poder militar.\n\nCAPACIDADE\nA tela indica quanto do limite de unidades está ocupado. Verifique esse indicador antes de produzir mais tropas.\n\nRESERVA\nO jogo também mostra uma seção de Exército de Reserva. Ela deve ser consultada ao organizar as unidades, sem confundi-la com as tropas já exibidas no exército principal.\n\nDICA VELARIAN\nQuantidade de tropas e poder militar são medidas diferentes.",
+      "body": "Capacidade principal:400+B unidades. Reserva: piso((400+B)/2). A reserva não soma força às contribuições nem toma perdas; repõe imediatamente unidades perdidas do mesmo tipo no principal. Transferências gratuitas respeitam capacidade. Treinamento é instantâneo.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Barracks",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -188,7 +188,7 @@
       "topic": 4,
       "index": 4,
       "title": "Planejando seu primeiro exército",
-      "body": "Antes de investir em tropas, responda:\n\n1. Vou participar de uma guerra ou apenas me preparar?\n2. Que tipo de unidade será útil?\n3. Tenho dinheiro e recursos para treiná-la?\n4. Minha capacidade permite novas unidades?\n5. Conseguirei repor as perdas depois?\n\nRECOMENDAÇÃO VELARIAN\nAprenda a usar o quartel antes de investir pesado. Para operações coordenadas, siga o planejamento do seu grupo.\n\nPRÓXIMO CURSO\nEm Guerras e Estratégia, veremos como se preparar e participar dos fronts.",
+      "body": "Antes de investir em tropas, responda:\n\n1. Vou participar de uma guerra ou apenas me preparar?\n2. Que tipo de unidade será útil?\n3. Tenho dinheiro e recursos para treiná-la?\n4. Minha capacidade permite novas unidades?\n5. Conseguirei repor as perdas depois?\n\nRECOMENDAÇÃO VELARIAN\nAprenda a usar o quartel antes de investir pesado. Para operações coordenadas, siga o planejamento do seu grupo.\n\nPRÓXIMO CURSO\nEm Guerras e Estratégia, veremos como se preparar e participar dos fronts.\n\nDICA VELARIAN\nConfira capacidade, reserva, HP, localização e tempo de deslocamento. Separe recursos para repor perdas e revise o plano se mais de um front exigir a mesma equipe. Buffer e blitzkrieg são estratégias condicionais.\n\nConquista exige autorização parlamentar, províncias adjacentes e ausência de paz, com 30 minutos de preparação e 24 horas de guerra. Rebelião tem cinco minutos de preparação dentro das 24 horas totais. Independência tem cinco minutos mais 24 horas. Operações duram sete dias, com participação de 24 horas e ataques horários gratuitos. Eventos têm regras próprias e não causam perdas de tropas.\n\nExiste um ataque gratuito por hora; outros custam 100 HP. Auto Normal pode realizar até dois ataques por hora. FullFocus pode chegar a sete, usando pílulas e o gratuito, sem exigir Premium. Após cada contribuição há 9% de chance de perdas de 1% do principal, mínimo de uma unidade. Operações também podem causar perdas. Isso não é probabilidade de vitória.\n\nFelicidade nacional abaixo de 50 permite revolta por cidadãos. Independência pode surgir se a soma dos quatro índices for menor que 15 ou a felicidade provincial menor que 70. São necessárias três assinaturas válidas em 48 horas, nível 20, conta com 14 dias, presença local e 250 diamantes (125 para Rebelde). A distância pode reduzir o dano em 0/10/25/40/55/70%. Vitória dá cinco dias de paz e eleição fundadora após 72 horas.\n\nSoberania muda por conquista, transferência, independência e fundação de Estado. Guerras existentes podem passar ao novo dono conservando dano acumulado. Guerra em que o novo dono passa a lutar contra si mesmo é anulada. Quando várias guerras visam a mesma província, resolve-se primeiro a que terminar antes. Essas regras podem fundamentar a tática chamada buffer, sem garantir recuperação.\n\nCessar-fogo exige proposta e aceite entre as autoridades dos dois Estados, apenas em conquista ativa. Encerra sem vencedor, transferência territorial ou saque. Empate em conquista produz o mesmo resultado. Revoltas, independências, operações e eventos não oferecem cessar-fogo.\n\nAo planejar uma campanha, confira a autorização e a província de origem. Estime reposição e deslocamento e mantenha uma reserva de recursos. Reavalie o orçamento e a escala de horários a cada mudança de front.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/War_Mechanics\nhttps://wiki.diplomacia.com.tr/wiki/How_Provinces_Change_Hands\nhttps://wiki.diplomacia.com.tr/wiki/Ceasefire",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -284,7 +284,7 @@
       "topic": 1,
       "index": 5,
       "title": "Nível 75 — A virada de chave",
-      "body": "O nível 75 é um marco importante na evolução da sua conta no Diplomacia.\n\nO QUE MUDA?\nAo alcançar o nível 75, você pode usar dinheiro do jogo para deixar suas habilidades se desenvolvendo automaticamente por até 24 horas.\n\nPOR QUE ISSO IMPORTA?\n• Você não precisa acompanhar cada melhoria manualmente durante esse período.\n• Fica mais fácil manter uma rotina constante de evolução.\n• O dinheiro passa a ser importante também para planejar esse desenvolvimento automático.\n\nMETA VELARIAN\nConsidere alcançar o nível 75 uma das primeiras grandes metas da conta. Ao desbloquear a função, confira o custo na interface e mantenha dinheiro reservado antes de ativá-la.\n\nDICA VELARIAN\nAutomatizar não substitui o planejamento: escolha quais habilidades deseja priorizar.",
+      "body": "Somente uma habilidade evolui por vez. Premium permite automação de 24 horas com diamantes; com moedas também é necessário nível 75 da conta. Saldo insuficiente, fim do Premium ou habilidade 999 encerram a automação. Carreira acadêmica usa o índice educacional da província vinculada em vez da localização. Cancelar uma melhoria não reembolsa o gasto.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Skill_System",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -300,7 +300,7 @@
       "topic": 5,
       "index": 4,
       "title": "Ministério da Defesa",
-      "body": "FUNÇÃO\nO Ministério da Defesa é responsável pela área militar do governo.\n\nMECÂNICA OFICIAL\n• O cargo concede automaticamente +20% de poder militar nas guerras.\n• O ministro não precisa ativar o bônus.\n\nATUAÇÃO RECOMENDADA\n• Planejar a defesa do país e a preparação para guerras.\n• Coordenar operações com o presidente, os partidos e os jogadores.\n• Acompanhar a capacidade militar e a reposição de tropas.\n\nATENÇÃO\nO bônus automático é uma mecânica do cargo. Planejamento e coordenação são boas práticas de governo; não significam que o ministro tenha o poder de declarar guerras.",
+      "body": "O ministro da Defesa pode propor autorização de guerra. A proposta segue a votação e as regras de decisão aplicáveis ao regime. O bônus de 20% do cargo se restringe às guerras do próprio país.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Cabinet\nhttps://wiki.diplomacia.com.tr/wiki/Parliament",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -308,7 +308,7 @@
       "topic": 5,
       "index": 5,
       "title": "Ministério do Interior",
-      "body": "FUNÇÃO\nAdministração interna e gestão de assuntos dos cidadãos e governadores.\n\nFERRAMENTAS OFICIAIS\n• Publicar anúncios nacionais.\n• Gerenciar pedidos de cidadania.\n• Adicionar ou nomear governadores.\n• Retirar governadores de seus cargos.\n\nATUAÇÃO RECOMENDADA\n• Manter contato com governadores e acompanhar as necessidades provinciais.\n• Comunicar decisões administrativas com clareza.\n• Organizar o atendimento aos pedidos de cidadania.\n\nATENÇÃO\nDiferencie o poder de nomear ou remover governadores das responsabilidades de diálogo e coordenação política.",
+      "body": "FUNÇÃO\nAdministração interna e gestão de assuntos dos cidadãos e governadores.\n\nFERRAMENTAS OFICIAIS\n• Publicar anúncios nacionais.\n• Gerenciar pedidos de cidadania.\n• Adicionar ou nomear governadores.\n• Retirar governadores de seus cargos.\n\nATUAÇÃO RECOMENDADA\n• Manter contato com governadores e acompanhar as necessidades provinciais.\n• Comunicar decisões administrativas com clareza.\n• Organizar o atendimento aos pedidos de cidadania.\n\nATENÇÃO\nDiferencie o poder de nomear ou remover governadores das responsabilidades de diálogo e coordenação política.\n\nNo regime parlamentar, confira a nomeação do Interior pelo presidente cerimonial e as competências vigentes de cidadania.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Citizenship\nhttps://wiki.diplomacia.com.tr/wiki/Cabinet\nhttps://wiki.diplomacia.com.tr/wiki/Forms_of_Government",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -316,7 +316,7 @@
       "topic": 5,
       "index": 6,
       "title": "Ministério das Relações Exteriores",
-      "body": "FUNÇÃO\nConduzir a atuação diplomática do país e exercer as ferramentas oficiais relativas a guerras.\n\nFERRAMENTAS OFICIAIS\n• Declarar guerras, conforme as condições previstas no jogo.\n• Aprovar ou rejeitar projetos de guerra.\n\nATUAÇÃO RECOMENDADA\n• Negociar com governos estrangeiros.\n• Manter relações com aliados e buscar soluções diplomáticas.\n• Coordenar decisões internacionais com a Presidência.\n\nATENÇÃO\nAs ações de guerra dependem das regras e condições apresentadas na interface do jogo. Negociações e alianças também podem envolver acordos políticos e RP.",
+      "body": "FUNÇÃO\nConduzir a atuação diplomática do país e exercer as ferramentas oficiais relativas a guerras.\n\nFERRAMENTAS OFICIAIS\n• Declarar guerras, conforme as condições previstas no jogo.\n• Aprovar ou rejeitar projetos de guerra.\n\nATUAÇÃO RECOMENDADA\n• Negociar com governos estrangeiros.\n• Manter relações com aliados e buscar soluções diplomáticas.\n• Coordenar decisões internacionais com a Presidência.\n\nATENÇÃO\nAs ações de guerra dependem das regras e condições apresentadas na interface do jogo. Negociações e alianças também podem envolver acordos políticos e RP.\n\nAs regras do regime determinam quem pode decidir a autorização ou o acordo. O aceite de aliança não automatiza a defesa de um aliado. A Wiki identifica blocos no mapa, mas regras de formação e filiação ainda aguardam fonte.\n\nAo coordenar aliados, defina objetivos e horários separadamente das permissões oficiais do jogo. As condições formais de blocos aguardam documentação.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Travel\nhttps://wiki.diplomacia.com.tr/wiki/Cabinet\nhttps://wiki.diplomacia.com.tr/wiki/Ceasefire",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -324,7 +324,7 @@
       "topic": 5,
       "index": 7,
       "title": "Ministério da Economia",
-      "body": "FUNÇÃO\nAdministrar a política econômica e os recursos públicos nacionais.\n\nFERRAMENTAS OFICIAIS\n• Definir impostos.\n• Aprovar ou rejeitar projetos fiscais.\n• Movimentar dinheiro e recursos materiais do Tesouro Nacional.\n• Realizar transferências de recursos para províncias e outros países.\n\nATUAÇÃO RECOMENDADA\n• Acompanhar a arrecadação e as despesas.\n• Planejar repasses e manter reservas para necessidades futuras.\n• Registrar entradas, saídas e justificativas de transferências.\n• Avaliar o impacto das alíquotas sobre a economia.\n\nATENÇÃO\nO Tesouro Nacional não deve ser confundido com os tesouros provinciais. Planejamento e prestação de contas são boas práticas de gestão.",
+      "body": "FUNÇÃO\nAdministrar a política econômica e os recursos públicos nacionais.\n\nFERRAMENTAS OFICIAIS\n• Definir impostos.\n• Aprovar ou rejeitar projetos fiscais.\n• Movimentar dinheiro e recursos materiais do Tesouro Nacional.\n• Realizar transferências de recursos para províncias e outros países.\n\nATUAÇÃO RECOMENDADA\n• Acompanhar a arrecadação e as despesas.\n• Planejar repasses e manter reservas para necessidades futuras.\n• Registrar entradas, saídas e justificativas de transferências.\n• Avaliar o impacto das alíquotas sobre a economia.\n\nATENÇÃO\nO Tesouro Nacional não deve ser confundido com os tesouros provinciais. Planejamento e prestação de contas são boas práticas de gestão.\n\nEconomia pode decidir matérias tributárias e transferências nas condições do regime. Mudanças de regime bloqueiam transferências externas por 72 horas.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Factory_Types\nhttps://wiki.diplomacia.com.tr/wiki/Map_&_Provinces\nhttps://wiki.diplomacia.com.tr/wiki/Parliament\nhttps://wiki.diplomacia.com.tr/wiki/Forms_of_Government",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -332,7 +332,7 @@
       "topic": 5,
       "index": 8,
       "title": "Ministério da Inteligência",
-      "body": "FUNÇÃO\nConsultar informações de cidadãos disponibilizadas ao governo.\n\nFERRAMENTAS OFICIAIS\n• Visualizar o passaporte de cada cidadão.\n• Consultar as permissões de trabalho dos cidadãos.\n• Acessar as informações confidenciais disponibilizadas pela interface de inteligência.\n\nATUAÇÃO RECOMENDADA\n• Analisar informações relevantes para a administração pública.\n• Preparar relatórios internos quando necessário.\n• Tratar dados consultados com discrição e responsabilidade.\n\nATENÇÃO\nPoder visualizar documentos não significa poder alterá-los. Não atribua ao ministério ferramentas que não estejam disponíveis no jogo.",
+      "body": "O histórico de vistos abrange sete dias. Funções adicionais de consulta a permissões de trabalho ainda aguardam confirmação.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Cabinet",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -340,7 +340,7 @@
       "topic": 5,
       "index": 9,
       "title": "Ministério das Obras Públicas",
-      "body": "FUNÇÃO\nExecutar construções públicas nas províncias do país.\n\nFERRAMENTAS OFICIAIS\n• Construir edifícios em todas as províncias do país.\n• Utilizar, para cada construção, os recursos do Tesouro da província onde a obra é realizada.\n\nATUAÇÃO RECOMENDADA\n• Planejar obras junto aos governadores.\n• Verificar a disponibilidade de recursos da província antes de construir.\n• Priorizar investimentos que atendam às necessidades locais.\n\nATENÇÃO\nO custo da construção sai do Tesouro provincial correspondente, não automaticamente do Tesouro Nacional nem do patrimônio pessoal do ministro.",
+      "body": "FUNÇÃO\nExecutar construções públicas nas províncias do país.\n\nFERRAMENTAS OFICIAIS\n• Construir edifícios em todas as províncias do país.\n• Utilizar, para cada construção, os recursos do Tesouro da província onde a obra é realizada.\n\nATUAÇÃO RECOMENDADA\n• Planejar obras junto aos governadores.\n• Verificar a disponibilidade de recursos da província antes de construir.\n• Priorizar investimentos que atendam às necessidades locais.\n\nATENÇÃO\nO custo da construção sai do Tesouro provincial correspondente, não automaticamente do Tesouro Nacional nem do patrimônio pessoal do ministro.\n\nImpostos nacional e provincial são sequenciais. Alíquotas provinciais máximas:20% em recursos e 10% nas moedas de fábrica de diamantes. Felicidade provincial=100−0,5 ×soma das alíquotas. Felicidade nacional considera 100−0,2 ×soma de impostos, penalidades de guerras e modificadores de regime. Índices são rankings relativos, não quantidades fixas de edifícios.\n\nQuatro edifícios provinciais. Custo da unidadeN=base×[1+0,1 ×piso((N−1)/25)]. Máximo de 100 por ação. Não existe manutenção desses edifícios. O tesouro provincial paga; governador, presidente e Obras Públicas constroem. Índices usam ranking mundial: primeiro 10+, seguido de faixas de 10%. Conquista destrói metade dos edifícios e saqueia 30% do valor; independência preserva as construções.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Map_&_Provinces\nhttps://wiki.diplomacia.com.tr/wiki/Buildings_&_Infrastructure",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -348,7 +348,7 @@
       "topic": 5,
       "index": 10,
       "title": "Ministério da Educação",
-      "body": "FUNÇÃO\nAdministrar a carreira acadêmica dos jogadores.\n\nFERRAMENTAS OFICIAIS\n• Aprovar solicitações de ingresso na carreira acadêmica.\n• Rejeitar solicitações de ingresso.\n• Retirar jogadores da carreira acadêmica.\n\nATUAÇÃO RECOMENDADA\n• Orientar novos acadêmicos e incentivar a evolução de habilidades.\n• Promover materiais de estudo e iniciativas de capacitação.\n• Apoiar projetos educacionais abertos à comunidade.\n\nATENÇÃO\nIncentivar aulas e projetos, como a Academia Velarian, é uma iniciativa de gestão; não é uma ferramenta automática do cargo.",
+      "body": "Carreira acadêmica vincula a melhoria ao índice educacional da província associada. A permissão de remover carreiras precisa ser confirmada.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Skill_System\nhttps://wiki.diplomacia.com.tr/wiki/Cabinet",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -356,7 +356,7 @@
       "topic": 5,
       "index": 0,
       "title": "Introdução aos cargos",
-      "body": "O QUE SÃO CARGOS?\nNo Diplomacia, os cargos permitem que jogadores participem da administração de países, províncias e partidos. Cada função tem ferramentas e limites próprios dentro do jogo.\n\nCOMO ESTUDAR OS CARGOS\n• Identifique as permissões exibidas na interface de cada cargo.\n• Diferencie poderes do sistema, decisões políticas e atividades de roleplay (RP).\n• Entenda quem pode nomear, remover ou autorizar determinadas ações.\n\nBOAS PRÁTICAS\n• Antes de assumir uma função, conheça as ferramentas disponíveis.\n• Registre decisões relevantes e mantenha diálogo com a equipe.\n• Evite prometer ações que o cargo não permite executar.\n\nEXEMPLO\nUm ministro pode ter ferramentas específicas, enquanto um partido pode combinar responsabilidades adicionais por acordo político. Essas responsabilidades não ampliam automaticamente suas permissões no jogo.",
+      "body": "O QUE SÃO CARGOS?\nNo Diplomacia, os cargos permitem que jogadores participem da administração de países, províncias e partidos. Cada função tem ferramentas e limites próprios dentro do jogo.\n\nCOMO ESTUDAR OS CARGOS\n• Identifique as permissões exibidas na interface de cada cargo.\n• Diferencie poderes do sistema, decisões políticas e atividades de roleplay (RP).\n• Entenda quem pode nomear, remover ou autorizar determinadas ações.\n\nBOAS PRÁTICAS\n• Antes de assumir uma função, conheça as ferramentas disponíveis.\n• Registre decisões relevantes e mantenha diálogo com a equipe.\n• Evite prometer ações que o cargo não permite executar.\n\nEXEMPLO\nUm ministro pode ter ferramentas específicas, enquanto um partido pode combinar responsabilidades adicionais por acordo político. Essas responsabilidades não ampliam automaticamente suas permissões no jogo.\n\nAs competências de um cargo dependem do regime. Compare quem propõe, quem vota e quem executa cada medida.\n\nExistem república, ditadura, república parlamentar e monarquia constitucional. Primeiro-ministro vem do partido com mais assentos; se o líder for inelegível, tenta-se vice ou membro do mesmo partido antes do próximo partido. Não há eleição nova na transição. Mudança de regime impõe sete dias de carência e 72 horas sem transferências externas. No parlamentarismo, o PM não veta; o chefe cerimonial pode devolver uma lei, que precisará de 60% além de sua regra-base.\n\nMonarquia combina monarca vitalício e primeiro-ministro executivo. Até dois herdeiros dependem de aprovação parlamentar. Após 48 horas de inatividade pode haver regente; após sete dias ocorre sucessão. Prestígio de 0 a 100 afeta estabilidade, salário e felicidade. Revolta com prestígio abaixo de 50 derruba a monarquia. Títulos honorários e visitas não conferem poderes extras.\n\nA república parlamentar e a monarquia constitucional documentadas em novembro de 2026 mudam a relação entre chefe de Estado, primeiro-ministro e Parlamento. Compare as competências antes de aplicar as instruções das aulas de cargos.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Forms_of_Government",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -364,7 +364,7 @@
       "topic": 5,
       "index": 1,
       "title": "Presidente da República",
-      "body": "FUNÇÃO\nO presidente representa a liderança do governo nacional e coordena a atuação política e administrativa do país.\n\nNA PRÁTICA\n• Acompanhe as decisões de governo e os projetos nacionais.\n• Coordene a atuação dos ministérios e o diálogo com os governadores.\n• Consulte as permissões disponíveis na interface presidencial antes de realizar ações oficiais.\n\nRESPONSABILIDADES RECOMENDADAS\n• Definir prioridades para o mandato.\n• Dialogar com partidos, Parlamento e autoridades provinciais.\n• Acompanhar orçamento, relações exteriores e defesa.\n• Publicar orientações claras à população.\n\nEXEMPLO\nAntes de anunciar um programa de investimentos, verifique quais recursos estão disponíveis, quem possui a ferramenta para transferi-los e quais aprovações são necessárias.\n\nATENÇÃO\nEsta aula apresenta a atuação administrativa do cargo. As permissões exatas do presidente devem ser conferidas no jogo; não presuma que ele execute diretamente todas as ações dos ministros.",
+      "body": "FUNÇÃO\nO presidente representa a liderança do governo nacional e coordena a atuação política e administrativa do país.\n\nNA PRÁTICA\n• Acompanhe as decisões de governo e os projetos nacionais.\n• Coordene a atuação dos ministérios e o diálogo com os governadores.\n• Consulte as permissões disponíveis na interface presidencial antes de realizar ações oficiais.\n\nRESPONSABILIDADES RECOMENDADAS\n• Definir prioridades para o mandato.\n• Dialogar com partidos, Parlamento e autoridades provinciais.\n• Acompanhar orçamento, relações exteriores e defesa.\n• Publicar orientações claras à população.\n\nEXEMPLO\nAntes de anunciar um programa de investimentos, verifique quais recursos estão disponíveis, quem possui a ferramenta para transferi-los e quais aprovações são necessárias.\n\nATENÇÃO\nEsta aula apresenta a atuação administrativa do cargo. As permissões exatas do presidente devem ser conferidas no jogo; não presuma que ele execute diretamente todas as ações dos ministros.\n\nNa república, o presidente nomeia o gabinete. No parlamentarismo o primeiro-ministro conduz o Executivo; o chefe cerimonial pode devolver uma lei e sujeitá-la ao requisito adicional de 60%.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Cabinet\nhttps://wiki.diplomacia.com.tr/wiki/Forms_of_Government",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -372,7 +372,7 @@
       "topic": 5,
       "index": 2,
       "title": "Governador",
-      "body": "FUNÇÃO\nO governador atua na administração de uma província e no acompanhamento de suas necessidades.\n\nNA PRÁTICA\n• Observe o Tesouro provincial e as necessidades locais.\n• Verifique as ferramentas de gestão disponíveis ao governador na interface do jogo.\n• Mantenha contato com o governo nacional e com os jogadores da província.\n\nRESPONSABILIDADES RECOMENDADAS\n• Planejar investimentos e prioridades provinciais.\n• Acompanhar custos de manutenção e disponibilidade de recursos.\n• Solicitar apoio quando o orçamento provincial não for suficiente.\n• Prestar contas das ações realizadas.\n\nEXEMPLO\nSe uma construção for planejada pelo Ministério das Obras Públicas, seu custo será retirado do Tesouro da província onde a obra ocorrerá. Por isso, é recomendável alinhar previamente a obra com o governador.\n\nATENÇÃO\nO Ministério do Interior pode nomear e remover governadores. Isso não significa que o governador possua todas as ferramentas dos ministérios.",
+      "body": "O governador administra a tributação provincial, pode construir com recursos do tesouro provincial e transferir recursos da província ao Estado.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Donations_&_Money_Transfers\nhttps://wiki.diplomacia.com.tr/wiki/Map_&_Provinces\nhttps://wiki.diplomacia.com.tr/wiki/Buildings_&_Infrastructure",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -380,7 +380,7 @@
       "topic": 5,
       "index": 3,
       "title": "Parlamentar",
-      "body": "FUNÇÃO\nO parlamentar participa da vida legislativa e das decisões políticas do país.\n\nNA PRÁTICA\n• Acompanhe propostas e votações apresentadas na interface parlamentar.\n• Leia o conteúdo e os efeitos de cada projeto antes de votar.\n• Observe os procedimentos e limites previstos pelo sistema.\n\nRESPONSABILIDADES RECOMENDADAS\n• Debater propostas com clareza e respeito.\n• Avaliar impactos políticos, econômicos e administrativos.\n• Dialogar com eleitores, partidos e governo.\n• Explicar os motivos de seus votos.\n\nEXEMPLO\nAo analisar um projeto fiscal, procure entender a alíquota proposta, os efeitos esperados e a relação com a arrecadação pública.\n\nATENÇÃO\nVotar e debater projetos não é o mesmo que executar diretamente as ferramentas de um ministério. As modalidades específicas de proposição e votação devem ser conferidas na interface do jogo.",
+      "body": "FUNÇÃO\nO parlamentar participa da vida legislativa e das decisões políticas do país.\n\nNA PRÁTICA\n• Acompanhe propostas e votações apresentadas na interface parlamentar.\n• Leia o conteúdo e os efeitos de cada projeto antes de votar.\n• Observe os procedimentos e limites previstos pelo sistema.\n\nRESPONSABILIDADES RECOMENDADAS\n• Debater propostas com clareza e respeito.\n• Avaliar impactos políticos, econômicos e administrativos.\n• Dialogar com eleitores, partidos e governo.\n• Explicar os motivos de seus votos.\n\nEXEMPLO\nAo analisar um projeto fiscal, procure entender a alíquota proposta, os efeitos esperados e a relação com a arrecadação pública.\n\nATENÇÃO\nVotar e debater projetos não é o mesmo que executar diretamente as ferramentas de um ministério. As modalidades específicas de proposição e votação devem ser conferidas na interface do jogo.\n\nVotação dura 24 horas e o novo ciclo começa sete dias após seu fim. Nomeação ocorre nas 24 horas anteriores. Para votar: nível 15, cidadania e carência de 24 horas. Parlamento distribui assentos por Hamilton. Padrão de 50 cadeiras,20 em Estado novo; parlamentar precisa de nível 20. Fundação inicia 72 horas após independência; sem votos válidos é adiada por três dias.\n\nParlamentares e gabinete propõem e votam, com um voto por pessoa. Prazo usual 24 horas; aprovação de recebimento de província dura uma hora. Existem maioria simples, absoluta e condições adicionais de 70% ou 80%. Presidente/Exterior podem decidir autorização de guerra; Economia decide tributos e transferências. Leis livres e orçamento simbólico são RP e não transferem moeda automaticamente.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Elections\nhttps://wiki.diplomacia.com.tr/wiki/Parliament",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -388,7 +388,7 @@
       "topic": 5,
       "index": 11,
       "title": "Liderança partidária",
-      "body": "FUNÇÃO\nA liderança partidária organiza os membros do partido e coordena sua atuação política dentro do Diplomacia.\n\nNA PRÁTICA\n• Consulte as ferramentas disponíveis para o cargo partidário que você ocupa.\n• Organize a comunicação e as decisões internas.\n• Defina objetivos políticos e acompanhe a participação dos membros.\n\nRESPONSABILIDADES RECOMENDADAS\n• Estabelecer critérios transparentes para cargos e promoções.\n• Preparar novos integrantes para funções públicas.\n• Planejar candidaturas, alianças e projetos coletivos.\n• Administrar conflitos internos com regras claras.\n\nEXEMPLO\nUm partido pode designar uma equipe para apoiar a manutenção e os investimentos de uma província. Trata-se de um modelo de organização política; ele não altera automaticamente os poderes oficiais do governador.\n\nATENÇÃO\nAs atribuições dependem do cargo partidário e das ferramentas disponíveis. Regras internas de um partido não substituem as regras do jogo.",
+      "body": "FUNÇÃO\nA liderança partidária organiza os membros do partido e coordena sua atuação política dentro do Diplomacia.\n\nNA PRÁTICA\n• Consulte as ferramentas disponíveis para o cargo partidário que você ocupa.\n• Organize a comunicação e as decisões internas.\n• Defina objetivos políticos e acompanhe a participação dos membros.\n\nRESPONSABILIDADES RECOMENDADAS\n• Estabelecer critérios transparentes para cargos e promoções.\n• Preparar novos integrantes para funções públicas.\n• Planejar candidaturas, alianças e projetos coletivos.\n• Administrar conflitos internos com regras claras.\n\nEXEMPLO\nUm partido pode designar uma equipe para apoiar a manutenção e os investimentos de uma província. Trata-se de um modelo de organização política; ele não altera automaticamente os poderes oficiais do governador.\n\nATENÇÃO\nAs atribuições dependem do cargo partidário e das ferramentas disponíveis. Regras internas de um partido não substituem as regras do jogo.\n\nA manutenção noturna de 0,5% dos prédios partidários continua vigente.\n\nFundar partido é gratuito, exige nível 20, cidadania e não pertencer a outro partido. A sede determina o Estado do partido. Membro central: três dias de filiação, nível 70 e acesso naquele dia. Salários até 2,5 milhões, exceto líder. Quatro prédios até nível 5, com custos 5/15/35/75/150 milhões e tempos 1/3/8/16/24 horas. Manutenção partidária de 0,5% por noite permanece vigente. Onze ideologias não alteram diretamente atributos.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Political_Parties",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -396,7 +396,7 @@
       "topic": 5,
       "index": 12,
       "title": "Administração pública na prática",
-      "body": "OBJETIVO\nAprender a organizar a atuação de um governo, integrando Presidência, governadores, Parlamento e ministérios.\n\nROTINA RECOMENDADA\n1. Levante os recursos disponíveis nos tesouros nacional e provinciais.\n2. Identifique despesas de manutenção e prioridades.\n3. Defina responsáveis por cada ação conforme as permissões oficiais.\n4. Registre decisões, repasses, construções e resultados.\n5. Reavalie o plano periodicamente.\n\nEXEMPLO PRÁTICO\nUma província precisa de uma obra. O governador informa a necessidade e verifica os recursos provinciais. O Ministério das Obras Públicas pode executar a construção, cujo custo sai do Tesouro da própria província. Se for necessário apoio financeiro, o Ministério da Economia pode realizar transferências do Tesouro Nacional.\n\nBOAS PRÁTICAS\n• Não confunda recursos nacionais com provinciais.\n• Preserve reservas para manutenção.\n• Mantenha comunicação entre governo, Parlamento e partidos.\n• Separe decisões administrativas, permissões do jogo e ações de RP.\n\nATENÇÃO\nEste é um modelo de organização e aprendizado, não um conjunto de obrigações automáticas impostas pelo Diplomacia.",
+      "body": "Planeje o gasto de infraestrutura e de fronteira de acordo com o tesouro que paga a ação. Os prédios provinciais não têm manutenção. Prédios partidários seguem sua própria regra.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Map_&_Provinces\nhttps://wiki.diplomacia.com.tr/wiki/Buildings_&_Infrastructure\nhttps://wiki.diplomacia.com.tr/wiki/Political_Parties",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -436,7 +436,7 @@
       "topic": 8,
       "index": 4,
       "title": "RP militar",
-      "body": "OBJETIVO\nInterpretar planejamento, comando e relatos de conflitos militares.\n\nCOMO PRATICAR\n• Crie ordens de operação e comunicados de comando.\n• Descreva preparação de tropas e objetivos estratégicos.\n• Narre consequências de batalhas com base nos resultados reais.\n• Coordene o RP com as ações de guerra disponíveis no jogo.\n\nEXEMPLO\nApós um front, um comandante publica um relatório descrevendo a operação, a participação dos aliados e as perdas. Os resultados narrados devem respeitar o que efetivamente aconteceu no sistema.\n\nBOAS PRÁTICAS\n• Não declare vitória ou conquista inexistente.\n• Evite controlar tropas ou personagens de outros jogadores sem acordo.\n• Lembre que o bônus do Ministério da Defesa é uma mecânica automática, não uma habilidade criada pelo RP.",
+      "body": "OBJETIVO\nInterpretar planejamento, comando e relatos de conflitos militares.\n\nCOMO PRATICAR\n• Crie ordens de operação e comunicados de comando.\n• Descreva preparação de tropas e objetivos estratégicos.\n• Narre consequências de batalhas com base nos resultados reais.\n• Coordene o RP com as ações de guerra disponíveis no jogo.\n\nEXEMPLO\nApós um front, um comandante publica um relatório descrevendo a operação, a participação dos aliados e as perdas. Os resultados narrados devem respeitar o que efetivamente aconteceu no sistema.\n\nBOAS PRÁTICAS\n• Não declare vitória ou conquista inexistente.\n• Evite controlar tropas ou personagens de outros jogadores sem acordo.\n• Lembre que o bônus do Ministério da Defesa é uma mecânica automática, não uma habilidade criada pelo RP.\n\nNo RP militar, combine a narrativa com as condições reais de guerra, preparação e participação ensinadas em Quartel e tropas.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/War_Mechanics",
       "videoUrl": "",
       "imageUrl": ""
     },
@@ -460,7 +460,7 @@
       "topic": 8,
       "index": 7,
       "title": "RP jornalístico",
-      "body": "OBJETIVO\nInterpretar jornalistas, veículos de imprensa e cobertura dos acontecimentos do Diplomacia.\n\nCOMO PRATICAR\n• Publique entrevistas, reportagens e editoriais em personagem.\n• Busque versões diferentes antes de divulgar acusações.\n• Identifique quando um texto é notícia factual, opinião ou ficção de RP.\n• Acompanhe eleições, guerras, decisões econômicas e relações internacionais.\n\nEXEMPLO\nUm jornalista entrevista um ministro sobre mudanças de impostos, compara os números informados e publica uma reportagem com falas atribuídas corretamente.\n\nBOAS PRÁTICAS\n• Não invente citações de jogadores reais como se fossem verdadeiras.\n• Corrija informações erradas quando necessário.\n• Separe a posição do personagem da identidade real do jogador.",
+      "body": "OBJETIVO\nInterpretar jornalistas, veículos de imprensa e cobertura dos acontecimentos do Diplomacia.\n\nCOMO PRATICAR\n• Publique entrevistas, reportagens e editoriais em personagem.\n• Busque versões diferentes antes de divulgar acusações.\n• Identifique quando um texto é notícia factual, opinião ou ficção de RP.\n• Acompanhe eleições, guerras, decisões econômicas e relações internacionais.\n\nEXEMPLO\nUm jornalista entrevista um ministro sobre mudanças de impostos, compara os números informados e publica uma reportagem com falas atribuídas corretamente.\n\nBOAS PRÁTICAS\n• Não invente citações de jogadores reais como se fossem verdadeiras.\n• Corrija informações erradas quando necessário.\n• Separe a posição do personagem da identidade real do jogador.\n\nEm publicações de RP, combine autoria, idioma e regras de convivência com o grupo.\n\nArtigo pessoal: título de 3 a 80 caracteres, corpo de 10 a 5.000 e intervalo de 60 minutos, reduzível a 30. Foto até 2 MB. Enquetes de duas a cinco opções. Prêmio por idioma de 250 diamantes, com 500 para o vencedor mundial; partido e contas oficiais não concorrem. Jornal exige nível 10 e 100.000 moedas. Cada integrante tem uma publicação por dia; recém-admitidos começam no dia seguinte.\n\nFONTES CONSULTADAS EM 30/11/2026\nhttps://wiki.diplomacia.com.tr/wiki/Press_&_Newspapers",
       "videoUrl": "",
       "imageUrl": ""
     },

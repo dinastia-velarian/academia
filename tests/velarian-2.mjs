@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { readFile, writeFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { localWorker } from './helpers/local-worker.mjs';
 
@@ -129,4 +130,90 @@ test('TEC03 overview counts current approvals and uses the enrolled student tota
  assert.equal(data.calculatorCount,8);
  assert.equal(data.issuedCertificates,1);
  assert.equal((await h.request('/api/admin/statistics',{cookie:student.cookie})).status,403);
+});
+
+test('educational corrections preserve media, IDs and newer operator edits', async () => {
+ const h=localWorker();
+ const get=async ()=>(await (await h.request('/api/lessons')).json()).items;
+ const audited="Trabalhar em fábricas rende dinheiro e, conforme a fábrica, diamantes ou recursos.";
+ const fixture=(await (await h.env.ASSETS.fetch(new Request('https://academy.test/approved-lessons.json'))).json()).items;
+ const auditedLessons=JSON.parse(await readFile(new URL('../docs/knowledge-base/conteudos-auditados.json',import.meta.url),'utf8'));
+ const original=auditedLessons.find(x=>x.id==='t2-l1');
+ assert.ok(original.current.startsWith(audited));
+ const videoUrl='https://youtu.be/dQw4w9WgXcQ';
+ h.setting('lesson_v4:2:1',JSON.stringify({topic:2,index:1,title:original.title,body:original.current,videoUrl}));
+ const [corrected]=await get();
+ assert.equal(corrected.body,fixture.find(x=>x.topic===2&&x.index===1).body);
+ assert.equal(corrected.videoUrl,videoUrl);
+ const curriculum=async ()=>(await (await h.request('/api/curriculum')).json());
+ assert.equal((await curriculum()).total,44);
+ for(const [topic,index,version] of [[1,7,5],[2,5,4]]){
+  const row=auditedLessons.find(x=>x.id==='t'+topic+'-l'+index);
+  h.setting('lesson_v'+version+':'+topic+':'+index,JSON.stringify({topic,index,title:row.title,body:row.current}));
+ }
+ h.setting('lesson_order_v2:1',JSON.stringify([0,1,2,3,4,5,6,7]));
+ assert.equal((await curriculum()).total,46);
+ h.setting('lesson_v15:2:1',JSON.stringify({...corrected,body:'Edição posterior do operador'}));
+ assert.equal((await get()).find(row=>row.topic===2&&row.index===1).body,'Edição posterior do operador');
+ assert.ok(h.db.prepare('SELECT value FROM settings WHERE key=?').get('lesson_v4:2:1').value.includes('100 comprimidos'));
+});
+
+test('FAQ retains the entry identifier and respects a new editorial version', async () => {
+ const h=localWorker();
+ const editor=await h.account({name:'Editor QA',role:'admin',permissions:{content:true}});
+ const id=crypto.randomUUID();
+ h.setting('catalog:'+id,JSON.stringify({id,kind:'faq',title:'O que é um Front?',body:'Toda guerra dura 24 horas.'}));
+ const read=async()=>JSON.parse((await (await h.request('/api/catalog')).json()).items[0].value);
+ assert.equal((await read()).id,id);
+ assert.match((await read()).body,/30 minutos de preparação/);
+ assert.equal((await h.request('/api/admin/catalog',{cookie:editor.cookie,method:'POST',data:{
+  id,kind:'faq',title:'O que é um Front?',body:'Revisão posterior de QA',
+ }})).status,200);
+ assert.equal((await read()).body,'Revisão posterior de QA');
+});
+
+test('TEC09 Unicode PDF embeds glyphs and keeps download scoped to the approved account', async () => {
+ const h=localWorker();
+ const student=await h.account({name:'Çağrı Αλεξей'});
+ const other=await h.account({name:'Outra pessoa QA'});
+ const owner=await h.account({name:'Victor Velarian',role:'admin'});
+ await h.request('/api/admin/statistics',{cookie:owner.cookie});
+ const now=Date.now();
+ h.db.prepare('INSERT INTO academy_certificates VALUES(?,?,?,?,?,?)')
+  .run('qa-unicode',student.id,'AV-QA-UNICODE','approved',now,now);
+ const response=await h.request('/api/student/certificate-pdf',{cookie:student.cookie});
+ assert.equal(response.status,200);
+ assert.match(response.headers.get('cache-control'),/private, no-store/);
+ const pdf=Buffer.from(await response.arrayBuffer());
+ const text=pdf.toString('latin1');
+ assert.match(text,/\/FontFile2 10 0 R/);
+ assert.match(text,/\/ToUnicode 11 0 R/);
+ assert.match(text,/<[0-9a-f]{4}> <011f>/);
+ assert.match(text,/<[0-9a-f]{4}> <0391>/);
+ assert.match(text,/<[0-9a-f]{4}> <0435>/);
+ assert.equal((await h.request('/api/student/certificate-pdf',{cookie:other.cookie})).status,403);
+ if(process.env.VELARIAN_QA_UNICODE_PDF){
+  await writeFile(process.env.VELARIAN_QA_UNICODE_PDF,pdf);
+ }
+});
+
+test('a failed metadata write rolls back the guide edit and its history', async t => {
+ const h=localWorker();
+ const editor=await h.account({name:'Guias QA',role:'admin',permissions:{content:true}});
+ const id=crypto.randomUUID();
+ const post=title=>h.request('/api/admin/content',{cookie:editor.cookie,method:'POST',
+  data:{id,kind:'guide',title,body:'Conteúdo de teste',status:'published',category:'QA'}});
+ assert.equal((await post('Original')).status,200);
+ h.db.exec(`CREATE TRIGGER fail_content_meta BEFORE INSERT ON settings
+  WHEN new.key GLOB 'content_meta:*' BEGIN SELECT RAISE(ABORT,'falha de QA'); END`);
+ const log=t.mock.method(console,'error',()=>{});
+ assert.equal((await post('Alteração interrompida')).status,500);
+ assert.equal(log.mock.callCount(),1);
+ log.mock.restore();
+ assert.equal(h.db.prepare('SELECT title FROM content WHERE id=?').get(id).title,'Original');
+ assert.equal(h.db.prepare("SELECT count(*) AS total FROM settings WHERE key GLOB 'history:*'").get().total,0);
+ h.db.exec('DROP TRIGGER fail_content_meta');
+ assert.equal((await post('Edição concluída')).status,200);
+ const history=JSON.parse(h.db.prepare("SELECT value FROM settings WHERE key GLOB 'history:*'").get().value);
+ assert.equal(history.content.title,'Original');
 });

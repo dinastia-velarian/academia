@@ -76,7 +76,38 @@ async function lessonOverrides(env){
    winners.set(id,{version,key:row.key,lesson:{...lesson,topic:mappedTopic}});
   }
  }
- return [...winners.entries()].sort(([a],[b])=>a-b).map(([,value])=>value.lesson);
+ const overrides=[...winners.entries()].sort(([a],[b])=>a-b).map(([,value])=>value.lesson);
+ if(!overrides.length)return overrides;
+ const readAsset=path=>env.ASSETS.fetch(new Request('https://academy.internal/'+path));
+ const [revisions,approved]=await Promise.all([readAsset('audit-lesson-revisions.json'),readAsset('approved-lessons.json')]);
+ if(!revisions.ok||!approved.ok)return overrides;
+ const existing=await revisions.json();
+ const reference=await approved.json();
+ const changes=new Map(existing.map(row=>[row.topic*200+row.index,row]));
+ const revised=new Map(reference.items.map(row=>[row.topic*200+row.index,row.body]));
+ return Promise.all(overrides.map(async lesson=>{
+  const key=lesson.topic*200+lesson.index;
+  const change=changes.get(key);
+  const replacement=change?.body??revised.get(key);
+  if(replacement&&typeof lesson.body==='string'&&change?.previousBodyHashes.includes(await sha(lesson.body))){
+   return {...lesson,body:replacement};
+  }
+  return lesson;
+ }));
+}
+const FAQ_REVISIONS=[
+ [/\bbuffer(s)?\b/i,'Buffer diplomático é uma estratégia. Se uma província muda de soberania, guerras ainda ativas podem passar ao novo dono preservando o dano registrado. Uma guerra em que o novo dono passa a combater a si mesmo é anulada. O resultado depende das guerras ativas, dos prazos e da soberania. Fonte: Wiki oficial, How Provinces Change Hands.'],
+ [/\bblitzkrieg\b/i,'Blitzkrieg descreve uma estratégia de pressão rápida. Na conquista, o limite documentado é uma guerra ofensiva e uma proposta pendente por país-alvo. Consulte adjacência, autorização, localização e períodos de paz. Fonte: Wiki oficial, War Mechanics.'],
+ [/\bfronts?\b/i,'Um front é uma frente de combate. Na conquista, há 30 minutos de preparação e 24 horas de guerra. Operações, revoltas e independências têm regras de duração próprias. Fonte: Wiki oficial, War Mechanics.'],
+ [/carreira acad[eê]mica/i,'A carreira acadêmica usa o índice educacional da província vinculada enquanto o vínculo está ativo. Educação 11 reduz o tempo-base em 30%: 24 horas passam a 16 horas e 48 minutos antes de outros bônus. Educação, Engenharia e Premium somam até 90%; a classe Acadêmica aplica seu fator depois. Fonte: Wiki oficial, Skill System.']
+];
+function reviseFaq(row){
+ try{
+  const value=JSON.parse(row.value);
+  if(value?.kind!=='faq'||typeof value.title!=='string'||value.updatedAt)return row;
+  const correction=FAQ_REVISIONS.find(([pattern])=>pattern.test(value.title));
+  return correction?{...row,value:JSON.stringify({...value,body:correction[1]})}:row;
+ }catch{return row}
 }
 async function publishedCurriculum(env,req){
  const origin=new URL(req.url).origin;
@@ -106,15 +137,45 @@ function generatedCertificateSvg(username,code,issuedAt){
 }
 
 const HELVETICA_WIDTHS=[761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500];
-function generatedCertificatePdf(username,code,issuedAt){
+const winAnsiName=/^[\u0020-\u007e\u00a0-\u00ff]*$/u;
+const pdfHex=(number,width=4)=>number.toString(16).padStart(width,'0');
+const utf16Hex=value=>Array.from({length:value.length},(_,i)=>pdfHex(value.charCodeAt(i))).join('');
+async function certificateNameFont(env,username){
+ if(winAnsiName.test(username))return null;
+ const path='https://academy.internal/assets/fonts/NotoSans-certificate.';
+ const [font,map]=await Promise.all(['ttf','json'].map(ext=>env.ASSETS.fetch(new Request(path+ext))));
+ if(!font.ok||!map.ok)return null;
+ return {data:new Uint8Array(await font.arrayBuffer()),glyphs:await map.json()};
+}
+function pdfNameGlyphs(name,font){
+ const chars=[...name];
+ const alphabet=[...new Set(chars)];
+ const cids=new Map(alphabet.map((character,index)=>[character,index+1]));
+ const fallback=font.glyphs[63];
+ const glyphs=alphabet.map(character=>font.glyphs[character.codePointAt(0)]||fallback);
+ const widths=chars.map(character=>glyphs[cids.get(character)-1][1]);
+ const mapping=Uint8Array.from([0,0,...glyphs.flatMap(([id])=>[id>>>8,id&255])]);
+ const textMap=alphabet.map((character,index)=>'<'+pdfHex(index+1)+'> <'+utf16Hex(character)+'>').join('\n');
+ const cmap='/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n'+
+  '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n'+
+  '/CMapName /VelarianUnicode def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n'+
+  alphabet.length+' beginbfchar\n'+textMap+'\nendbfchar\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n';
+ return {encoded:chars.map(c=>pdfHex(cids.get(c))).join(''),mapping,cmap,
+  nameUnits:widths.reduce((total,width)=>total+width,0)/1000,
+  widths:glyphs.map(([,width])=>width).join(' ')};
+}
+function generatedCertificatePdf(username,code,issuedAt,font=null){
  const clean=v=>String(v).normalize('NFC').replace(/[^\u0020-\u007e\u00a0-\u00ff]/g,'?');
  const esc=v=>clean(v).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
  const date=new Date(issuedAt).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
  const line=(value,x,y,size)=>'BT /F1 '+size+' Tf 1 0 0 1 '+x+' '+y+' Tm ('+esc(value)+') Tj ET';
  const displayName=clean(username).slice(0,48);
- const nameUnits=[...displayName].reduce((sum,c)=>sum+HELVETICA_WIDTHS[c.charCodeAt(0)],0)/1000;
+ const unicode=font?pdfNameGlyphs(String(username).normalize('NFC'),font):null;
+ const nameUnits=unicode?.nameUnits??[...displayName].reduce((sum,c)=>sum+HELVETICA_WIDTHS[c.charCodeAt(0)],0)/1000;
  const nameSize=Math.min(34,712/Math.max(1,nameUnits));
- const serif=(value,x,y,size)=>'BT /F2 '+size+' Tf 1 0 0 1 '+x+' '+y+' Tm ('+esc(value)+') Tj ET';
+ const nameX=(842-nameUnits*nameSize)/2;
+ const nameLine=unicode?'BT /F3 '+nameSize+' Tf 1 0 0 1 '+nameX+' 202 Tm <'+unicode.encoded+'> Tj ET':
+  line(displayName,nameX,202,nameSize);
  const centered=(value,y,size,font='F1')=>{const units=[...clean(value)].reduce((sum,c)=>sum+(HELVETICA_WIDTHS[c.charCodeAt(0)]||556),0)/1000;return 'BT /'+font+' '+size+' Tf 1 0 0 1 '+Math.max(45,(842-units*size)/2)+' '+y+' Tm ('+esc(value)+') Tj ET'};
  const rays=[];for(let k=0;k<24;k++){const a=k*Math.PI/12;const x=421+Math.cos(a)*48,y=451+Math.sin(a)*48,xx=421+Math.cos(a)*58,yy=451+Math.sin(a)*58;rays.push(x.toFixed(2)+' '+y.toFixed(2)+' m '+xx.toFixed(2)+' '+yy.toFixed(2)+' l S')}
  const commands=[
@@ -133,7 +194,7 @@ function generatedCertificatePdf(username,code,issuedAt){
  '0.92 0.85 0.73 rg',centered('CERTIFICADO DE CONCLUSÃO',303,30,'F2'),
  '0.72 0.56 0.33 RG 1 w 240 284 m 602 284 l S',
  '0.86 0.81 0.74 rg',centered('A Academia Velarian certifica que',255,15),
- '0.95 0.79 0.50 rg',line(displayName,(842-nameUnits*nameSize)/2,202,nameSize),
+ '0.95 0.79 0.50 rg',nameLine,
  '0.86 0.81 0.74 rg',centered('cumpriu os requisitos de formação e conclusão acadêmica,',166,14),
  centered('com aprovação da administração da Academia.',145,14),
  '0.67 0.52 0.31 RG 0.8 w 146 119 m 696 119 l S',
@@ -143,15 +204,30 @@ function generatedCertificatePdf(username,code,issuedAt){
  ].join('\n')+'\n';
  const bytes=[];const append=t=>{for(let i=0;i<t.length;i++)bytes.push(t.charCodeAt(i)&255)};
  const offsets=[0];append('%PDF-1.4\n');
+ const stream=(n,data,extra='')=>{
+  offsets[n]=bytes.length;
+  append(n+' 0 obj\n<< /Length '+data.length+' '+extra+' >>\nstream\n');
+  for(const byte of data)bytes.push(byte);
+  append('\nendstream\nendobj\n');
+ };
  const obj=(n,content)=>{offsets[n]=bytes.length;append(n+' 0 obj\n'+content+'\nendobj\n')};
  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
  obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
- obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R /F2 6 0 R >> >> /Contents 5 0 R >>');
+ obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R /F2 6 0 R '+(unicode?'/F3 7 0 R':'')+' >> >> /Contents 5 0 R >>');
  obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
  obj(5,'<< /Length '+commands.length+' >>\nstream\n'+commands+'endstream');
  obj(6,'<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>');
- const xref=bytes.length;append('xref\n0 7\n0000000000 65535 f \n');for(let i=1;i<=6;i++)append(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
- append('trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+ if(unicode){
+  obj(7,'<< /Type /Font /Subtype /Type0 /BaseFont /NotoSans-Regular /Encoding /Identity-H /DescendantFonts [8 0 R] /ToUnicode 11 0 R >>');
+  obj(8,'<< /Type /Font /Subtype /CIDFontType2 /BaseFont /NotoSans-Regular /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor 9 0 R /W [1 ['+unicode.widths+']] /CIDToGIDMap 12 0 R >>');
+  obj(9,'<< /Type /FontDescriptor /FontName /NotoSans-Regular /Flags 32 /FontBBox [-650 -500 3000 1100] /ItalicAngle 0 /Ascent 1069 /Descent -293 /CapHeight 714 /StemV 80 /FontFile2 10 0 R >>');
+  stream(10,font.data,'/Length1 '+font.data.length);
+  stream(11,enc.encode(unicode.cmap));
+  stream(12,unicode.mapping);
+ }
+ const xref=bytes.length;append('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+ for(let i=1;i<offsets.length;i++)append(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+ append('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
  return new Uint8Array(bytes);
 }
 
@@ -204,12 +280,13 @@ async function readSponsors(env,includeHistory=false){
   if(!id||records.has(id))continue;
   let record;
   try{record=JSON.parse(row.value)}catch{continue}
-  if(typeof record?.title!=='string'||!record.title.trim())continue;
+  const name=record?.title??record?.name;
+  if(typeof name!=='string'||!name.trim())continue;
   const startsAt=record.startAt?Date.parse(record.startAt):null;
   const endsAt=record.endAt?Date.parse(record.endAt):null;
   const tier=['master','patrocinador','apoiador'][record.position]||'apoiador';
-  records.set(id,{id,name:record.title,tier,imageUrl:legacySponsorUrl(record.image,true),
-   targetUrl:legacySponsorUrl(record.url),startsAt,endsAt,legacy:true,active:record.active!==false,
+  records.set(id,{id,name,tier,imageUrl:legacySponsorUrl(record.image??record.imageUrl,true),
+   targetUrl:legacySponsorUrl(record.url??record.targetUrl),startsAt,endsAt,legacy:true,active:record.active!==false,
    description:typeof record.description==='string'?record.description:''});
  }
  const archived=new Set((archives.results||[]).map(row=>row.key.slice('sponsor_archived:'.length)));
@@ -356,7 +433,7 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
    const session=await makeSession(env,u);await recordLastLogin(env,u);await hubLog(env,u.id,u.username,'login','Acesso ao painel do aluno');return json({user:session.user},200,{'set-cookie':studentCookie(session.t,7*86400)});
   }
   if(path==='/api/student/me'&&method==='GET'){const me=await student();if(me)await recordLastLogin(env,{id:me.id,role:'student'});return json({user:me})}
-  if(path==='/api/student/certificate-pdf'&&method==='GET'){const me=await student();if(!me)return fail('Acesso não autorizado.',401);await ensureHub(env);const cert=await env.DB.prepare("SELECT code,status,updated_at FROM academy_certificates WHERE user_id=?").bind(me.id).first();if(cert?.status!=='approved')return fail('Certificado ainda não aprovado.',403);return new Response(generatedCertificatePdf(me.username,cert.code,cert.updated_at),{headers:{'content-type':'application/pdf','cache-control':'private, no-store','content-disposition':'attachment; filename="certificado-academia-velarian.pdf"','x-content-type-options':'nosniff'}})}
+  if(path==='/api/student/certificate-pdf'&&method==='GET'){const me=await student();if(!me)return fail('Acesso não autorizado.',401);await ensureHub(env);const cert=await env.DB.prepare("SELECT code,status,updated_at FROM academy_certificates WHERE user_id=?").bind(me.id).first();if(cert?.status!=='approved')return fail('Certificado ainda não aprovado.',403);return new Response(generatedCertificatePdf(me.username,cert.code,cert.updated_at,await certificateNameFont(env,me.username)),{headers:{'content-type':'application/pdf','cache-control':'private, no-store','content-disposition':'attachment; filename="certificado-academia-velarian.pdf"','x-content-type-options':'nosniff'}})}
   if(path==='/api/student/certificate-image'&&method==='GET'){const me=await student();if(!me)return fail('Acesso não autorizado.',401);await ensureHub(env);await ensureCertificateImages(env);const cert=await env.DB.prepare("SELECT status,code,updated_at FROM academy_certificates WHERE user_id=?").bind(me.id).first();if(cert?.status!=='approved')return fail('Certificado ainda não aprovado.',403);const img=await env.DB.prepare('SELECT mime,data FROM academy_certificate_images WHERE user_id=?').bind(me.id).first();if(!img){const svg=generatedCertificateSvg(me.username,cert.code,cert.updated_at);return new Response(svg,{headers:{'content-type':'image/svg+xml; charset=utf-8','cache-control':'private, no-store','content-disposition':'inline; filename="certificado-velarian.svg"','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; sandbox"}})}return new Response(img.data,{headers:{'content-type':img.mime,'cache-control':'private, no-store','content-disposition':'inline; filename="certificado-velarian.png"','x-content-type-options':'nosniff'}})}
   if(path==='/api/student/logout'&&method==='POST'){
    if(sessionToken)await env.DB.prepare('DELETE FROM sessions WHERE id_hash=?').bind(await sha(sessionToken)).run();
@@ -431,7 +508,7 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
  if(path==='/api/topic-order'&&method==='GET'){const row=await env.DB.prepare("SELECT value FROM settings WHERE key='topic_display_order'").first();let order=[];try{order=JSON.parse(row?.value||'[]')}catch{}return json({order:Array.isArray(order)?order:[],configured:!!row})}
  if(path==='/api/lesson-order'&&method==='GET'){const rows=await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'lesson_order:%' OR key LIKE 'lesson_order_v2:%'").all();const items=new Map();for(const x of rows.results||[]){try{const old=x.key.startsWith('lesson_order:');const n=Number(x.key.split(':')[1]);if(old&&n===0)continue;const topic=old?n+1:n;if(old&&items.has(topic))continue;items.set(topic,{topic,order:JSON.parse(x.value)})}catch{}}return json({items:[...items.values()]})}
  if(path==='/api/lessons'&&method==='GET')return json({items:await lessonOverrides(env)});
- if(path==='/api/catalog'&&method==='GET'){const rows=await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'catalog:%'").all();return json({items:rows.results||[]})}
+ if(path==='/api/catalog'&&method==='GET'){const rows=await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'catalog:%'").all();return json({items:(rows.results||[]).map(reviseFaq)})}
  if(path==='/api/public'&&method==='GET'){const s=await env.DB.prepare('SELECT key,value FROM settings').all();const c=await env.DB.prepare("SELECT id,kind,title,summary,body,video_url AS videoUrl,image_url AS imageUrl FROM content WHERE status='published' ORDER BY updated_at DESC").all();return json({settings:Object.fromEntries((s.results||[]).filter(x=>PUBLIC_SETTING_KEYS.has(x.key)).map(x=>[x.key,x.value])),content:(c.results||[]).map(x=>{const m=(s.results||[]).find(z=>z.key==='content_meta:'+x.id);let meta={};try{meta=JSON.parse(m?.value||'{}')}catch{}return {...x,...meta}})})}
  if(path==='/api/academy/notices'&&method==='GET'){await ensureHub(env);const rows=await env.DB.prepare('SELECT id,title,body,created_at AS createdAt FROM academy_notices WHERE active=1 ORDER BY created_at DESC LIMIT 10').all();return json({items:rows.results||[]})}
  if(path==='/api/academy/certificate'&&method==='GET'){await ensureHub(env);const code=String(url.searchParams.get('code')||'').trim().toUpperCase();if(!/^[A-Z0-9-]{8,36}$/.test(code))return fail('Código inválido.',400);const row=await env.DB.prepare("SELECT c.code,c.status,u.username FROM academy_certificates c JOIN users u ON u.id=c.user_id WHERE c.code=? AND c.status='approved'").bind(code).first();return json({valid:!!row,certificate:row||null})}
@@ -637,12 +714,35 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
  if(path==='/api/admin/topic-video'&&method==='POST'){const b=await body(req),topic=Number(b?.topic),videoUrl=String(b?.videoUrl||'').trim();if(!Number.isInteger(topic)||topic<0||topic>8||videoUrl.length>400)return fail('Dados do vídeo inválidos.');if(videoUrl&&!youtubeId(videoUrl))return fail('Informe um link válido do YouTube.');await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('topic_video:'+topic,JSON.stringify(videoUrl)).run();return json({ok:true})}
  if(path==='/api/admin/topic-order'&&method==='POST'){const b=await body(req),order=b?.order;if(!Array.isArray(order)||order.length>9||order.some(x=>!Number.isInteger(x)||x<0||x>8)||new Set(order).size!==order.length)return fail('Ordem dos tópicos inválida.',400);await env.DB.prepare("INSERT INTO settings(key,value) VALUES('topic_display_order',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify(order)).run();return json({ok:true})}
  if(path==='/api/admin/lesson-order'&&method==='POST'){const b=await body(req),topic=Number(b?.topic),order=b?.order;if(!Number.isInteger(topic)||topic<0||topic>8||!Array.isArray(order)||order.length>100||order.some(x=>!Number.isInteger(x)||x<0||x>199)||new Set(order).size!==order.length)return fail('Ordem invalida.');await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('lesson_order_v2:'+topic,JSON.stringify(order)).run();return json({ok:true})}
- if(path==='/api/admin/lesson'&&method==='POST'){const b=await body(req);const topic=Number(b?.topic),index=Number(b?.index);if(!Number.isInteger(topic)||topic<0||topic>8||!Number.isInteger(index)||index<0||index>199)return fail('Subtopico invalido.');const item={topic,index,title:String(b.title||'').trim().slice(0,160),body:String(b.body||'').slice(0,30000),videoUrl:String(b.videoUrl||'').slice(0,400),imageUrl:String(b.imageUrl||'').slice(0,400)};if(!item.title)return fail('Informe o titulo.');if(item.videoUrl&&!videoUrl(item.videoUrl))return fail('Informe um link válido do YouTube.');if(item.imageUrl&&!imageUrl(item.imageUrl))return fail('Informe uma URL válida de imagem.');await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind((topic===2?'lesson_v4:':topic===1?'lesson_v5:':topic===0?'lesson_v6:':topic===3?'lesson_v7:':topic===4?'lesson_v8:':topic===5?'lesson_v14:':topic===6?'lesson_v10:':topic===7?'lesson_v11:':topic===8?'lesson_v14:':'lesson_v2:')+topic+':'+index,JSON.stringify(item)).run();return json({ok:true})}
+ if(path==='/api/admin/lesson'&&method==='POST'){const b=await body(req);const topic=Number(b?.topic),index=Number(b?.index);if(!Number.isInteger(topic)||topic<0||topic>8||!Number.isInteger(index)||index<0||index>199)return fail('Subtopico invalido.');const item={topic,index,title:String(b.title||'').trim().slice(0,160),body:String(b.body||'').slice(0,30000),videoUrl:String(b.videoUrl||'').slice(0,400),imageUrl:String(b.imageUrl||'').slice(0,400)};if(!item.title)return fail('Informe o titulo.');if(item.videoUrl&&!videoUrl(item.videoUrl))return fail('Informe um link válido do YouTube.');if(item.imageUrl&&!imageUrl(item.imageUrl))return fail('Informe uma URL válida de imagem.');await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('lesson_v15:'+topic+':'+index,JSON.stringify(item)).run();return json({ok:true})}
  if(path==='/api/admin/backup'&&method==='GET'){const settings=await env.DB.prepare('SELECT key,value FROM settings').all();const content=await env.DB.prepare('SELECT * FROM content').all();return json({exportedAt:new Date().toISOString(),version:1,settings:settings.results||[],content:content.results||[]})}
- if(path==='/api/admin/catalog'&&method==='POST'){const b=await body(req);if(!b||!['faq','glossary'].includes(b.kind))return fail('Tipo invalido.');const id=/^[a-f0-9-]{36}$/.test(b.id||'')?b.id:random();const item={id,kind:b.kind,title:String(b.title||'').trim().slice(0,150),body:String(b.body||'').slice(0,4000),category:String(b.category||'Geral').slice(0,80)};if(!item.title)return fail('Titulo obrigatorio.');await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('catalog:'+id,JSON.stringify(item)).run();return json({ok:true,id})}
+ if(path==='/api/admin/catalog'&&method==='POST'){const b=await body(req);if(!b||!['faq','glossary'].includes(b.kind))return fail('Tipo invalido.');const id=/^[a-f0-9-]{36}$/.test(b.id||'')?b.id:random();const item={id,updatedAt:Date.now(),kind:b.kind,title:String(b.title||'').trim().slice(0,150),body:String(b.body||'').slice(0,4000),category:String(b.category||'Geral').slice(0,80)};if(!item.title)return fail('Titulo obrigatorio.');await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('catalog:'+id,JSON.stringify(item)).run();return json({ok:true,id})}
  if(path.startsWith('/api/admin/catalog/')&&method==='DELETE'){const id=path.split('/').pop();if(!/^[a-f0-9-]{36}$/.test(id))return fail('Identificador invalido.');await env.DB.prepare('DELETE FROM settings WHERE key=?').bind('catalog:'+id).run();return json({ok:true})}
  if(path==='/api/admin/settings'&&method==='PUT'){const b=await body(req);if(!b||typeof b!=='object')return fail('Dados inválidos.');const allowed=[...PUBLIC_SETTING_KEYS,...FINANCIAL_SETTING_KEYS],updates=[];for(const k of allowed){if(!(k in b))continue;if(FINANCIAL_SETTING_KEYS.has(k)&&!['string','number'].includes(typeof b[k]))return fail('Valor financeiro inválido. Use milhões de moedas, até três casas decimais.');let v=String(b[k]??'').slice(0,4000);if(FINANCIAL_SETTING_KEYS.has(k)&&(!/^(?:0|[1-9]\d*)(?:\.\d{1,3})?$/.test(v)||Number(v)>1000000000))return fail('Valor financeiro inválido. Use milhões de moedas, até três casas decimais.');if(['donationAccountUrl','certTelegramUrl','footerTelegramUrl','tradeTelegram'].includes(k)&&v&&!safeUrl(v))return fail('Link de doação deve começar com https://');if(['heroImage','supportImage','aboutImage','brandImage','guidesImage','topicsImage'].includes(k)&&v&&!imageUrl(v))return fail('Imagem precisa ter URL https:// ou caminho /media/ ou /assets/');updates.push(env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind(k,v))}if(updates.length)await env.DB.batch(updates);return json({ok:true})}
- if(path==='/api/admin/content'&&method==='POST'){const b=await body(req);if(!b||!['guide','topic'].includes(b.kind))return fail('Tipo inválido.');const id=typeof b.id==='string'&&/^[a-f0-9-]{36}$/.test(b.id)?b.id:random();const previous=await env.DB.prepare('SELECT * FROM content WHERE id=?').bind(id).first();if(previous){const historyId=random();await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?)').bind('history:'+historyId,JSON.stringify({id:historyId,contentId:id,savedAt:new Date().toISOString(),content:previous})).run();}const title=String(b.title||'').trim().slice(0,140);if(!title)return fail('Título obrigatório.');const summary=String(b.summary||'').slice(0,1000),txt=String(b.body||'').slice(0,50000),status=b.status==='published'?'published':'draft',video=videoUrl(b.videoUrl),img=imageUrl(b.imageUrl);if(b.videoUrl&&!video)return fail('Use URL válida do YouTube.');if(b.imageUrl&&!img)return fail('URL de imagem inválida.');await env.DB.prepare('INSERT INTO content(id,kind,title,summary,body,video_url,image_url,status) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET kind=excluded.kind,title=excluded.title,summary=excluded.summary,body=excluded.body,video_url=excluded.video_url,image_url=excluded.image_url,status=excluded.status,updated_at=CURRENT_TIMESTAMP').bind(id,b.kind,title,summary,txt,video,img,status).run();const metadata={category:String(b.category||'Geral').slice(0,60),sortOrder:Math.max(0,Math.min(9999,Number(b.sortOrder)||100))};await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('content_meta:'+id,JSON.stringify(metadata)).run();return json({ok:true,id})}
+ if(path==='/api/admin/content'&&method==='POST'){
+  const b=await body(req);
+  if(!b||!['guide','topic'].includes(b.kind))return fail('Tipo inválido.');
+  const id=typeof b.id==='string'&&/^[a-f0-9-]{36}$/.test(b.id)?b.id:random();
+  const title=String(b.title||'').trim().slice(0,140);
+  if(!title)return fail('Título obrigatório.');
+  const summary=String(b.summary||'').slice(0,1000),txt=String(b.body||'').slice(0,50000);
+  const status=b.status==='published'?'published':'draft',video=videoUrl(b.videoUrl),img=imageUrl(b.imageUrl);
+  if(b.videoUrl&&!video)return fail('Use URL válida do YouTube.');
+  if(b.imageUrl&&!img)return fail('Use URL de imagem válida.');
+  const metadata={category:String(b.category||'Geral').slice(0,60),sortOrder:Math.max(0,Math.min(9999,Number(b.sortOrder)||100))};
+  const settings=env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value');
+  const save=env.DB.prepare('INSERT INTO content(id,kind,title,summary,body,video_url,image_url,status) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET kind=excluded.kind,title=excluded.title,summary=excluded.summary,body=excluded.body,video_url=excluded.video_url,image_url=excluded.image_url,status=excluded.status,updated_at=CURRENT_TIMESTAMP');
+  const historyId=random();
+  const history=env.DB.prepare(`INSERT INTO settings(key,value)
+   SELECT ?,json_object('id',?,'contentId',id,'savedAt',?,'content',
+    json_object('id',id,'kind',kind,'title',title,'summary',summary,
+     'body',body,'video_url',video_url,'image_url',image_url,'status',status,
+     'created_at',created_at,'updated_at',updated_at))
+   FROM content WHERE id=?`).bind('history:'+historyId,historyId,new Date().toISOString(),id);
+  await env.DB.batch([history,save.bind(id,b.kind,title,summary,txt,video,img,status),
+   settings.bind('content_meta:'+id,JSON.stringify(metadata))]);
+  return json({ok:true,id});
+ }
  if(path.startsWith('/api/admin/content/')&&method==='DELETE'){const id=path.split('/').pop();await env.DB.prepare('DELETE FROM content WHERE id=?').bind(id).run();return json({ok:true})}
  if(path.startsWith('/api/admin/media/')&&method==='DELETE'){
   const id=path.slice('/api/admin/media/'.length);

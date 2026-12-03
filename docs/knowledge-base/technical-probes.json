@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Lesson versions insertion order",
+    "expected": [
+      "version5",
+      "version5"
+    ],
+    "observed": [
+      "version5",
+      "version4"
+    ],
+    "conforms": false
+  },
+  {
+    "name": "Legacy sponsor representation",
+    "expected": "legacy record preserved or explicit migration",
+    "observed": {
+      "items": []
+    },
+    "conforms": false
+  },
+  {
+    "name": "Usage accepts nonexistent published lesson",
+    "expected": "reject nonexistent lesson",
+    "observed": {
+      "status": 200,
+      "inserted": 1
+    },
+    "conforms": false
+  },
+  {
+    "name": "Rolling periods and report access",
+    "conforms": true,
+    "checks": 6
+  },
+  {
+    "name": "Hardcoded release metadata",
+    "observed": {
+      "release": "homologacao-20261027-catalog-v3",
+      "baseRevision": "bbb5d65cbf8c65b5aece562d2b471b9563e0bd80",
+      "certificate": "imperial-pdf"
+    },
+    "conforms": false,
+    "reason": "baseRevision is hardcoded, cannot identify deployed commit"
+  }
+]
