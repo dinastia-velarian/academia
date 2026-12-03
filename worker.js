@@ -527,6 +527,8 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
  }
  if(path==='/api/admin/statistics'&&method==='GET'){
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS student_progress (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, lesson_key TEXT NOT NULL, completed_at INTEGER NOT NULL, PRIMARY KEY(user_id,lesson_key))').run();
+  await ensureHub(env);
+  const certificates=await env.DB.prepare("SELECT COUNT(*) AS issued FROM academy_certificates WHERE status='approved'").first();
   const overview=await env.DB.prepare("SELECT COUNT(*) AS students, SUM(CASE WHEN created_at >= ? THEN 1 ELSE 0 END) AS new30d FROM users WHERE role='student'").bind(Date.now()-30*86400000).first();
   const progress=await env.DB.prepare("SELECT COUNT(*) AS completions, COUNT(DISTINCT user_id) AS learners, SUM(CASE WHEN completed_at >= ? THEN 1 ELSE 0 END) AS completions30d FROM student_progress").bind(Date.now()-30*86400000).first();
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS student_last_login (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,logged_at INTEGER NOT NULL)").run();
@@ -538,7 +540,7 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
 
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_section_views (session_id TEXT NOT NULL,section TEXT NOT NULL,view_day TEXT NOT NULL,first_seen INTEGER NOT NULL,PRIMARY KEY(session_id,section,view_day))").run();
   const sectionRows=await env.DB.prepare('SELECT section,COUNT(*) AS total,SUM(CASE WHEN first_seen>=? THEN 1 ELSE 0 END) AS last7d,SUM(CASE WHEN first_seen>=? THEN 1 ELSE 0 END) AS last30d FROM academy_section_views GROUP BY section ORDER BY last30d DESC,section ASC').bind(Date.now()-7*86400000,Date.now()-30*86400000).all();
-  return json({students:Number(overview?.students||0),new30d:Number(overview?.new30d||0),learners:Number(progress?.learners||0),active30d:Number(activity?.active30d||0),completions:Number(progress?.completions||0),completions30d:Number(progress?.completions30d||0),sections:(sectionRows.results||[]).map(x=>({section:x.section,total:Number(x.total||0),last7d:Number(x.last7d||0),last30d:Number(x.last30d||0)})),visits:{total:Number(visits?.total||0),last7d:Number(visits?.last7d||0),last30d:Number(visits?.last30d||0)},topLessons:lessons.results||[],studentTotals:(studentTotals.results||[]).map(x=>Number(x.completed||0))});
+  return json({calculatorCount:CALCULATOR_IDS.size,issuedCertificates:Number(certificates?.issued||0),students:Number(overview?.students||0),new30d:Number(overview?.new30d||0),learners:Number(progress?.learners||0),active30d:Number(activity?.active30d||0),completions:Number(progress?.completions||0),completions30d:Number(progress?.completions30d||0),sections:(sectionRows.results||[]).map(x=>({section:x.section,total:Number(x.total||0),last7d:Number(x.last7d||0),last30d:Number(x.last30d||0)})),visits:{total:Number(visits?.total||0),last7d:Number(visits?.last7d||0),last30d:Number(visits?.last30d||0)},topLessons:lessons.results||[],studentTotals:(studentTotals.results||[]).map(x=>Number(x.completed||0))});
  }
  if(path==='/api/admin/engagement'&&method==='GET'){
   if(!permissions.reports&&!permissions.settings)return fail('Sem permissão para relatórios.',403);

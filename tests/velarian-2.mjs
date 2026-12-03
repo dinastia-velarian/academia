@@ -112,3 +112,21 @@ test('construction keeps per-level prices at progression boundaries', () => {
   assert.deepEqual(Object.keys(result),['money','leather','gold','nte','oil']);
  }
 });
+
+test('TEC03 overview counts current approvals and uses the enrolled student total', async () => {
+ const h = localWorker();
+ const reports = await h.account({name:'Relatórios QA',role:'admin',permissions:{reports:true}});
+ const student = await h.account({name:'Certificado QA'});
+ const other = await h.account({name:'Pedido QA'});
+ const read = () => h.request('/api/admin/statistics',{cookie:reports.cookie});
+ assert.equal((await read()).status,200);
+ const now = Date.now();
+ const add = h.db.prepare('INSERT INTO academy_certificates VALUES(?,?,?,?,?,?)');
+ add.run('approved',student.id,'cert-approved','approved',now,now);
+ add.run('pending',other.id,'cert-pending','pending',now,now);
+ const data = await (await read()).json();
+ assert.equal(data.students,2);
+ assert.equal(data.calculatorCount,8);
+ assert.equal(data.issuedCertificates,1);
+ assert.equal((await h.request('/api/admin/statistics',{cookie:student.cookie})).status,403);
+});

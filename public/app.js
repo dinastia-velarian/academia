@@ -86,6 +86,9 @@ async function refreshAnalytics(){
  const status=$('analyticsStatus');if(!status)return;
  try{
   const d=await api('/api/admin/statistics');
+  text($('adminStudentCount'),d.students);
+  text($('adminCalculatorCount'),d.calculatorCount);
+  text($('adminIssuedCount'),d.issuedCertificates);
   text($('analyticsActive'),d.active30d);text($('analyticsNew'),d.new30d);text($('analyticsCompletions'),d.completions);text($('analyticsLearners'),d.learners);text($('adminVisitCount'),d.visits?.total??'—');text($('adminVisit7d'),d.visits?.last7d??'—');text($('adminVisit30d'),d.visits?.last30d??'—');
   const sectionBox=$('adminSectionAccess');if(sectionBox){sectionBox.replaceChildren();const names={inicio:'Início',topicos:'Tópicos e aulas','minha-academia':'Minha Academia',sobre:'Sobre',ferramentas:'Calculadoras'};const table=make('table','admin-section-table');const head=document.createElement('thead'),header=document.createElement('tr');for(const name of ['Área','Total','7 dias','30 dias']){const th=document.createElement('th');th.textContent=name;header.append(th)}head.append(header);table.append(head);const tbody=document.createElement('tbody');for(const item of d.sections||[]){const row=document.createElement('tr');for(const value of [names[item.section]||item.section,item.total,item.last7d,item.last30d]){const cell=document.createElement('td');cell.textContent=String(value);row.append(cell)}tbody.append(row)}table.append(tbody);sectionBox.append((d.sections||[]).length?table:make('p','analytics-empty','Nenhum acesso por área registrado ainda.'))}
   const available=typeof courses!=='undefined'?courses:window.courses;
@@ -98,7 +101,7 @@ async function refreshAnalytics(){
   for(const [index,item] of d.topLessons.entries()){const match=/^t(\d+)-l(\d+)$/.exec(item.lessonKey);const topic=match?available?.[Number(match[1])]:null;const savedLesson=match?(publishedLessons.items||[]).find(x=>x.topic===Number(match[1])&&x.index===Number(match[2])):null;const lesson=savedLesson?.title||topic?.lessons?.[Number(match?.[2])];const row=make('div','analytics-rank-row');row.append(make('span','analytics-rank-number',String(index+1).padStart(2,'0')),make('span','analytics-rank-name',lesson?(topic.title+' · '+lesson):item.lessonKey),make('strong','',String(item.completions)));ranking.append(row)}
   if(!d.topLessons.length)ranking.append(make('p','analytics-empty','Nenhuma aula concluída até agora.'));
   text($('analyticsProgressHint'),totalLessons?'Progresso considerando '+totalLessons+' aulas públicas por aluno.':'Não foi possível calcular o total de aulas.');
-  text(status,'Dados atualizados. Atividade considera somente marcações de conclusão, não visualizações.');
+  text(status,'Dados atualizados. A atividade dos alunos é medida pelo último login.');
  }catch(e){text(status,'Não foi possível carregar as estatísticas: '+e.message)}
 }
 $('analyticsRefresh').addEventListener('click',refreshAnalytics);
