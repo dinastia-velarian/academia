@@ -302,7 +302,7 @@ async function readSponsors(env,includeHistory=false){
   (b.startsAt??0)-(a.startsAt??0)||a.id.localeCompare(b.id));
  return includeHistory?items:items.slice(0,50);
 }
-async function releaseMetadata(env){
+async function releaseMetadata(env,url){
  let commit=null;
  try{
   const response=await env.ASSETS.fetch(new Request('https://academy.internal/build-revision.json'));
@@ -312,7 +312,9 @@ async function releaseMetadata(env){
   }
  }catch{}
  const metadata=env.WORKER_VERSION;
- return {release:'2.0.0-rc.1',commit,publishedSha:metadata?.id?commit:null,
+ const local=['localhost','127.0.0.1','[::1]'].includes(url.hostname)||
+  /(?:^|-)local$/.test(env.ACADEMY_ENVIRONMENT??'');
+ return {release:'2.0.0-rc.1',commit,publishedSha:metadata?.id&&!local?commit:null,
   workerVersionId:metadata?.id??null,versionCreatedAt:metadata?.timestamp??null,
   environment:env.ACADEMY_ENVIRONMENT??null,certificate:'imperial-pdf'};
 }
@@ -339,7 +341,7 @@ async function ensureUsageEvents(env){
 }
 async function api(req,env,url){const path=url.pathname,method=req.method;
  if(method!=='GET'&&!originOK(req))return fail('Origem não autorizada.',403);
- if(path==='/api/release'&&method==='GET')return json(await releaseMetadata(env));
+ if(path==='/api/release'&&method==='GET')return json(await releaseMetadata(env,url));
  if(path==='/api/curriculum'&&method==='GET')return json(await publishedCurriculum(env,req));
  if(path==='/api/sponsor-plans'&&method==='GET')return json({plans:await sponsorPlans(env)});
  if(path==='/api/sponsors'&&method==='GET')return json({items:await readSponsors(env)});

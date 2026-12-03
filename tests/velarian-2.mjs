@@ -93,6 +93,10 @@ test('TEC04 reports missing build metadata explicitly', async () => {
  assert.equal(built.publishedSha,built.commit);
  assert.equal(built.workerVersionId,'version-qa');
  assert.equal(built.environment,'teste');
+ h.env.ACADEMY_ENVIRONMENT='homologacao-local';
+ const local=await (await h.request('/api/release')).json();
+ assert.equal(local.commit,built.commit);
+ assert.equal(local.publishedSha,null);
 });
 
 test('CAL02 factory planning accepts 200 and rejects 201 for each factory family', () => {
