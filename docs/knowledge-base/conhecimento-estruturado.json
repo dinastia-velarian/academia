@@ -1,0 +1,362 @@
+[
+  {
+    "id": "K01",
+    "mechanic": "Cadastro e conta",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Registration_&_Login",
+    "consulted_at": "2026-11-30",
+    "rule": "Cadastro por Google ou Apple no primeiro acesso, para pessoas de 13 anos ou mais. Uma conta por pessoa. Recursos iniciais:250.000 moedas,1.000 diamantes,10.000 pílulas,200 infantarias,100 caças e 1.000 unidades de cada recurso. Primeira troca de nome gratuita; seguintes custam 50 diamantes.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K02",
+    "mechanic": "Província inicial e nação",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Starting_Province",
+    "consulted_at": "2026-11-30",
+    "rule": "A província inicial é atribuída automaticamente. Localização, cidadania e nação são vínculos distintos. A escolha de nação tem carência de 45 dias e pode conferir bônus de combate de 25% ou 30%, conforme o tipo de guerra e o território envolvido.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K03",
+    "mechanic": "Interface",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Interface_Guide",
+    "consulted_at": "2026-11-30",
+    "rule": "As seis áreas principais são Início, Guerras, Mapa, Negócios, Imprensa e Perfil. Menus adicionais podem variar por versão ou plataforma. A Academia deve diferenciar sua própria autenticação da autenticação do jogo.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K04",
+    "mechanic": "Rotina e missões diárias",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Daily_Routine",
+    "consulted_at": "2026-11-30",
+    "rule": "Missões diárias reiniciam à 00:00 UTC e exigem resgate da recompensa. O conjunto rende 90.000 moedas,720 XP e 120 diamantes. A missão de batalha exige contribuição em guerra real; operação militar não conta. A missão de imprensa exige nível 10 e avaliações de artigos de cinco autores distintos.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K05",
+    "mechanic": "Missões iniciais",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Starter_Quests",
+    "consulted_at": "2026-11-30",
+    "rule": "As seis missões iniciais são sequenciais e rendem 450.000 moedas e 1.250 diamantes, sem XP. Recompensas são automáticas. A sequência envolve trabalho, operação militar, partido, exploração dos menus, publicação de artigo e início de melhoria de habilidade.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K06",
+    "mechanic": "Regras de conduta",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Rules",
+    "consulted_at": "2026-11-30",
+    "rule": "O resumo oficial proíbe contas múltiplas, bots, exploração de falhas e negociação externa de moeda, diamantes ou contas. Há regras de nomes e conduta. Compras na loja exigem declaração de 18 anos ou mais. Os termos apresentados no jogo prevalecem sobre o resumo da Wiki.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K07",
+    "mechanic": "Nível e experiência",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Level_System",
+    "consulted_at": "2026-11-30",
+    "rule": "A curva começa com 250 XP por avanço e cresce aproximadamente por 1,085 até 80; depois por 1,3 até 90 e por 1,4 acima disso. XP de trabalho: (50+5 F)×0,3. XP de guerra: dano/10, mínimo 5. Suprimentos, broche e bônus partidário multiplicam o XP elegível; recompensas fixas não recebem esses bônus. Arredondamentos completos precisam de evidência própria.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K08",
+    "mechanic": "Trabalho e HP",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Work_System",
+    "consulted_at": "2026-11-30",
+    "rule": "Um turno exige e consome 100 HP. O máximo é 100 HP. Regeneração a cada seis minutos:3,4,5,6 ou 7 HP, conforme saúde provincial. Uma pílula repõe 1 HP e um diamante produz cinco pílulas. O preenchimento usa a quantidade necessária para completar o HP, com intervalo de dez minutos entre usos. É preciso estar na província da fábrica e não viajar. Cada turno acrescenta 100 XP à fábrica.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K09",
+    "mechanic": "Cotas produtivas",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Work_System",
+    "consulted_at": "2026-11-30",
+    "rule": "Cada turno consome 0,5 da cota provincial. A cota de cada recurso é 800; a de diamantes varia de 1.300 a 1.900 conforme a província. Reinício à 00:00 UTC+3. Cota esgotada, armazém cheio ou tesouro incapaz de cobrir salário fixo podem impedir o trabalho.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K10",
+    "mechanic": "Criação e gestão de fábricas",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Building_&_Managing_Factories",
+    "consulted_at": "2026-11-30",
+    "rule": "Abertura de fábrica em moedas: diamantes 10.000; couro 15.000; NTE25.000; petróleo 30.000; ouro 45.000. Recursos exigem Cientista 100. O teto da fábrica é 200. A melhoria custa 10+5 F diamantes e demandaXP com crescimento aproximado de 6%. A tabela oficial deXP inteiro não é explicada por inteiro pelo modelo atual da Academia.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K11",
+    "mechanic": "Gestão de trabalhadores",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Building_&_Managing_Factories",
+    "consulted_at": "2026-11-30",
+    "rule": "Capacidade de trabalhadores: cinco até o nível 10;20 até 50;50 até 100;100 a partir de 101. Salário percentual entre 0 e 100% do resultado após impostos, ou fixo de 1 a 10.000.000 moedas pago pelo tesouro. Mover custa 500 diamantes. Fechar devolve 75% dos diamantes de evolução; os recursos guardados não são devolvidos.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K12",
+    "mechanic": "Leilões de fábrica",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Building_&_Managing_Factories",
+    "consulted_at": "2026-11-30",
+    "rule": "Fábricas de nível 100 ou mais podem ser leiloadas. Duas entram por dia às 18:00 UTC+3, por 24 horas. Licitantes precisam de nível 60. Aumento mínimo de 1% e 25 diamantes. Lance nos últimos cinco minutos prorroga cinco minutos, até 60 no total. O vendedor recebe 95% do lance. Nova venda fica bloqueada por 30 dias.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K13",
+    "mechanic": "Produção e bônus",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Factory_Types",
+    "consulted_at": "2026-11-30",
+    "rule": "Produção-base por turno:20 diamantes mais 1.293 moedas; couro 92; NTE61; petróleo 40; ouro 25. Multiplicador da fábrica:1+0,039(F−1). A documentação descreve bônus regional, nível do jogador e Cientista antes dos impostos. Imposto nacional precede o provincial. Desenvolvimento e edito incidem depois; salário e Burocracia são considerados ao final. Os 20 diamantes não variam. A implementação exata da composição produtiva deve preservar a ordem e seus arredondamentos.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K14",
+    "mechanic": "Mercado e estoque",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Market",
+    "consulted_at": "2026-11-30",
+    "rule": "O mercado negocia quatro recursos por moeda virtual, sem comissão ou imposto de mercado. Uma oferta ativa por recurso, intervalo de dez minutos, quantidade de 1 a 40.000 e preço unitário de 1 a 1.000.000. Embargo pode ocultar ofertas. Leilão de diamantes exige nível 30 e lance-base de 1.000.000. Capacidade por recurso: (8.000+2.000 L)×(1+0,005 C+0,01 A).",
+    "experimental_validation": false
+  },
+  {
+    "id": "K15",
+    "mechanic": "Transferências e doações",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Donations_&_Money_Transfers",
+    "consulted_at": "2026-11-30",
+    "rule": "Enviar moedas a outro jogador exige nível 20 e valor de 100 a 1.000.000.000 por operação. Essa via não envia diretamente diamantes ou recursos. Doações a tesouros são irreversíveis. O governador transfere recursos do tesouro provincial ao Estado. Não é possível doar ao tesouro de província independente.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K16",
+    "mechanic": "Habilidades",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Skill_System",
+    "consulted_at": "2026-11-30",
+    "rule": "As quatro habilidades treináveis vão de 1 a 999. Quartel dá capacidade 400+B e 0,30% de poder por nível; Técnicas de Guerra dá 0,5% de dano; Cientista afeta produção, renda e estoque; Suprimentos dá 0,25% deXP e reduz custos de tropas em 0,05% por nível. Pontos adicionais de arma em Técnicas podem ultrapassar o teto treinável.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K17",
+    "mechanic": "Melhoria de habilidades",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Skill_System",
+    "consulted_at": "2026-11-30",
+    "rule": "Custo em moedas:250 n. Diamantes: teto(max(5,teto(n/10)×5)×1,5). Tempo monetário:18(n/50)^2,5 minutos; diamantes:4,5(n/50)^2,5 minutos, mínimo de um minuto em cada via. A Wiki informa arredondamento para minuto inteiro antes dos descontos. Educação, Engenharia e Premium 25% somam, com teto de 90%; Acadêmico multiplica por 0,9 depois. A regra precisa para empates e segundos finais ainda exige exemplo verificável.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K18",
+    "mechanic": "Automação e carreira",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Skill_System",
+    "consulted_at": "2026-11-30",
+    "rule": "Somente uma habilidade evolui por vez. Premium permite automação de 24 horas com diamantes; com moedas também é necessário nível 75 da conta. Saldo insuficiente, fim do Premium ou habilidade 999 encerram a automação. Carreira acadêmica usa o índice educacional da província vinculada em vez da localização. Cancelar uma melhoria não reembolsa o gasto.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K19",
+    "mechanic": "Passivas",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Passive_Skills",
+    "consulted_at": "2026-11-30",
+    "rule": "Pontos passivos totais: nível da conta menos um. Impostos:0,5% por ponto até 30, como desconto relativo sobre a cobrança; Voo Rápido:1% até 25; Armazém:1% até 25; Propaganda: menos um minuto até 30 pontos. Primeiro reset gratuito; seguintes custam 500 diamantes. Não se alteram passivas durante viagem.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K20",
+    "mechanic": "Classes",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Class_System",
+    "consulted_at": "2026-11-30",
+    "rule": "Militar recebe 50 níveis de Técnicas na primeira escolha e 20% de dano passivo. Burocracia recebe 50 de Quartel e bônus de 20% em moedas de fábrica de diamantes ou 10% em recursos. Acadêmico recebe 50 de Cientista e elevação inicial até nível 5, com 10% de redução de tempo. Rebelde tem 30% apenas no lado rebelde de revoltas/independências e assinatura por 125 em vez de 250 diamantes. Trocas têm carência de sete dias; bônus iniciais não se repetem.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K21",
+    "mechanic": "Quartel e reserva",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Barracks",
+    "consulted_at": "2026-11-30",
+    "rule": "Capacidade principal:400+B unidades. Reserva: piso((400+B)/2). A reserva não soma força às contribuições nem toma perdas; repõe imediatamente unidades perdidas do mesmo tipo no principal. Transferências gratuitas respeitam capacidade. Treinamento é instantâneo.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K22",
+    "mechanic": "Unidades e dano",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Units_&_Weapons",
+    "consulted_at": "2026-11-30",
+    "rule": "Pesos das cinco unidades:1,2,3,4,5. Desbloqueios por Quartel:1,5,15,30,50. O dano combina força-base, bônus somáveis e multiplicadores de índice, classe, nação e sede de guerra partidária. Distância incide ao final em independências. Premium 50% apenas em operações; Defesa 20% apenas em guerras do próprio país. A tabela monetária e material está no documento 3.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K23",
+    "mechanic": "Tipos e fases de guerra",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/War_Mechanics",
+    "consulted_at": "2026-11-30",
+    "rule": "Conquista exige autorização parlamentar, províncias adjacentes e ausência de paz, com 30 minutos de preparação e 24 horas de guerra. Rebelião tem cinco minutos de preparação dentro das 24 horas totais. Independência tem cinco minutos mais 24 horas. Operações duram sete dias, com participação de 24 horas e ataques horários gratuitos. Eventos têm regras próprias e não causam perdas de tropas.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K24",
+    "mechanic": "Combate e perdas",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/War_Mechanics",
+    "consulted_at": "2026-11-30",
+    "rule": "Existe um ataque gratuito por hora; outros custam 100 HP. Auto Normal pode realizar até dois ataques por hora. FullFocus pode chegar a sete, usando pílulas e o gratuito, sem exigir Premium. Após cada contribuição há 9% de chance de perdas de 1% do principal, mínimo de uma unidade. Operações também podem causar perdas. Isso não é probabilidade de vitória.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K25",
+    "mechanic": "Rebelião e independência",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/War_Mechanics",
+    "consulted_at": "2026-11-30",
+    "rule": "Felicidade nacional abaixo de 50 permite revolta por cidadãos. Independência pode surgir se a soma dos quatro índices for menor que 15 ou a felicidade provincial menor que 70. São necessárias três assinaturas válidas em 48 horas, nível 20, conta com 14 dias, presença local e 250 diamantes (125 para Rebelde). A distância pode reduzir o dano em 0/10/25/40/55/70%. Vitória dá cinco dias de paz e eleição fundadora após 72 horas.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K26",
+    "mechanic": "Conquista e fronts",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/How_Provinces_Change_Hands",
+    "consulted_at": "2026-11-30",
+    "rule": "Soberania muda por conquista, transferência, independência e fundação de Estado. Guerras existentes podem passar ao novo dono conservando dano acumulado. Guerra em que o novo dono passa a lutar contra si mesmo é anulada. Quando várias guerras visam a mesma província, resolve-se primeiro a que terminar antes. Essas regras podem fundamentar a tática chamada buffer, sem garantir recuperação.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K27",
+    "mechanic": "Mapa, tesouro e impostos",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Map_&_Provinces",
+    "consulted_at": "2026-11-30",
+    "rule": "Impostos nacional e provincial são sequenciais. Alíquotas provinciais máximas:20% em recursos e 10% nas moedas de fábrica de diamantes. Felicidade provincial=100−0,5 ×soma das alíquotas. Felicidade nacional considera 100−0,2 ×soma de impostos, penalidades de guerras e modificadores de regime. Índices são rankings relativos, não quantidades fixas de edifícios.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K28",
+    "mechanic": "Construções",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Buildings_&_Infrastructure",
+    "consulted_at": "2026-11-30",
+    "rule": "Quatro edifícios provinciais. Custo da unidadeN=base×[1+0,1 ×piso((N−1)/25)]. Máximo de 100 por ação. Não existe manutenção desses edifícios. O tesouro provincial paga; governador, presidente e Obras Públicas constroem. Índices usam ranking mundial: primeiro 10+, seguido de faixas de 10%. Conquista destrói metade dos edifícios e saqueia 30% do valor; independência preserva as construções.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K29",
+    "mechanic": "Viagem e vistos",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Travel",
+    "consulted_at": "2026-11-30",
+    "rule": "Tempo de voo=min(distância/5.000,6 horas). Taxa 50 moedas/km, primeiro voo gratuito. Voo Rápido e item de aeronave somam até 50% de redução; o bônus do escritório de viagens partidário é adicional. Até três vistos aprovados e cinco pedidos pendentes; presidente ou Relações Exteriores decidem. Viagem interrompe automações e impede trabalho/combate.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K30",
+    "mechanic": "Cidadania",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Citizenship",
+    "consulted_at": "2026-11-30",
+    "rule": "Cidadania não muda localização. Um pedido pendente por vez;24 horas entre mudanças voluntárias e 24 horas para votar. Cidadania independente exige presença e 250.000 moedas. Vitória de independência torna apoiadores cidadãos e trava mudança por três dias. Mudança pode encerrar ministério, governo provincial, mandato e votos. Regimes alteram a autoridade de aprovação.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K31",
+    "mechanic": "Eleições",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Elections",
+    "consulted_at": "2026-11-30",
+    "rule": "Votação dura 24 horas e o novo ciclo começa sete dias após seu fim. Nomeação ocorre nas 24 horas anteriores. Para votar: nível 15, cidadania e carência de 24 horas. Parlamento distribui assentos por Hamilton. Padrão de 50 cadeiras,20 em Estado novo; parlamentar precisa de nível 20. Fundação inicia 72 horas após independência; sem votos válidos é adiada por três dias.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K32",
+    "mechanic": "Parlamento",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Parliament",
+    "consulted_at": "2026-11-30",
+    "rule": "Parlamentares e gabinete propõem e votam, com um voto por pessoa. Prazo usual 24 horas; aprovação de recebimento de província dura uma hora. Existem maioria simples, absoluta e condições adicionais de 70% ou 80%. Presidente/Exterior podem decidir autorização de guerra; Economia decide tributos e transferências. Leis livres e orçamento simbólico são RP e não transferem moeda automaticamente.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K33",
+    "mechanic": "Cargos e diplomacia",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Cabinet",
+    "consulted_at": "2026-11-30",
+    "rule": "Presidente nomeia sete ministros. Defesa tem bônus de 20% em guerras do Estado e pode propor autorização de guerra. Interior atua em cidadania e governadores; Exterior em guerra, alianças, embargo e vistos; Economia em tributos e transferências; Inteligência em histórico de vistos de sete dias e cidadania; Obras em construção; Educação em carreiras. Aliança não significa proteção automática. Novos regimes alteram competências.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K34",
+    "mechanic": "Regimes",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Forms_of_Government",
+    "consulted_at": "2026-11-30",
+    "rule": "Existem república, ditadura, república parlamentar e monarquia constitucional. Primeiro-ministro vem do partido com mais assentos; se o líder for inelegível, tenta-se vice ou membro do mesmo partido antes do próximo partido. Não há eleição nova na transição. Mudança de regime impõe sete dias de carência e 72 horas sem transferências externas. No parlamentarismo, o PM não veta; o chefe cerimonial pode devolver uma lei, que precisará de 60% além de sua regra-base.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K35",
+    "mechanic": "Monarquia e sucessão",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Forms_of_Government",
+    "consulted_at": "2026-11-30",
+    "rule": "Monarquia combina monarca vitalício e primeiro-ministro executivo. Até dois herdeiros dependem de aprovação parlamentar. Após 48 horas de inatividade pode haver regente; após sete dias ocorre sucessão. Prestígio de 0 a 100 afeta estabilidade, salário e felicidade. Revolta com prestígio abaixo de 50 derruba a monarquia. Títulos honorários e visitas não conferem poderes extras.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K36",
+    "mechanic": "Partidos e ideologias",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Political_Parties",
+    "consulted_at": "2026-11-30",
+    "rule": "Fundar partido é gratuito, exige nível 20, cidadania e não pertencer a outro partido. A sede determina o Estado do partido. Membro central: três dias de filiação, nível 70 e acesso naquele dia. Salários até 2,5 milhões, exceto líder. Quatro prédios até nível 5, com custos 5/15/35/75/150 milhões e tempos 1/3/8/16/24 horas. Manutenção partidária de 0,5% por noite permanece vigente. Onze ideologias não alteram diretamente atributos.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K37",
+    "mechanic": "Cessar-fogo",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Ceasefire",
+    "consulted_at": "2026-11-30",
+    "rule": "Cessar-fogo exige proposta e aceite entre as autoridades dos dois Estados, apenas em conquista ativa. Encerra sem vencedor, transferência territorial ou saque. Empate em conquista produz o mesmo resultado. Revoltas, independências, operações e eventos não oferecem cessar-fogo.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K38",
+    "mechanic": "Imprensa e jornais",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Press_&_Newspapers",
+    "consulted_at": "2026-11-30",
+    "rule": "Artigo pessoal: título de 3 a 80 caracteres, corpo de 10 a 5.000 e intervalo de 60 minutos, reduzível a 30. Foto até 2 MB. Enquetes de duas a cinco opções. Prêmio por idioma de 250 diamantes, com 500 para o vencedor mundial; partido e contas oficiais não concorrem. Jornal exige nível 10 e 100.000 moedas. Cada integrante tem uma publicação por dia; recém-admitidos começam no dia seguinte.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K39",
+    "mechanic": "Perfil e conquistas",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Badges_&_Achievements",
+    "consulted_at": "2026-11-30",
+    "rule": "Medalhas são automáticas e de prestígio, sem recompensa financeira própria. Há marcos sociais, econômicos, políticos e militares. Vitória exige contribuição e que o lado em que o jogador causou mais dano vença. Cessar-fogo, treino e evento não contam. O sistema consulta conquistas em ações específicas; a atualização não é necessariamente imediata sem uma ação elegível.",
+    "experimental_validation": false
+  },
+  {
+    "id": "K40",
+    "mechanic": "Aparência e perfil",
+    "status": "Confirmado oficialmente",
+    "source": "https://wiki.diplomacia.com.tr/wiki/Player_Profile",
+    "consulted_at": "2026-11-30",
+    "rule": "Estilos de nome duram uma semana e custam 2/10/25/70 milhões. Não há reembolso; é possível antecipar até quatro semanas. Elite mantido sem interrupção dá coroa e contador; expirar reinicia o contador. Isso não é o mesmo que Premium ou monarquia governamental.",
+    "experimental_validation": false
+  }
+]

@@ -1,0 +1,2888 @@
+{
+  "main": "5b629b2886244837abf97a8c7136ec1dd2d5c01d",
+  "wiki_namespace0": [
+    {
+      "pageid": 94,
+      "ns": 0,
+      "title": "Aktif Beceriler"
+    },
+    {
+      "pageid": 93,
+      "ns": 0,
+      "title": "Alt Yapı"
+    },
+    {
+      "pageid": 1,
+      "ns": 0,
+      "title": "Anasayfa"
+    },
+    {
+      "pageid": 26,
+      "ns": 0,
+      "title": "Arayüz Rehberi"
+    },
+    {
+      "pageid": 52,
+      "ns": 0,
+      "title": "Ateşkes"
+    },
+    {
+      "pageid": 136,
+      "ns": 0,
+      "title": "Badges & Achievements"
+    },
+    {
+      "pageid": 122,
+      "ns": 0,
+      "title": "Barracks"
+    },
+    {
+      "pageid": 80,
+      "ns": 0,
+      "title": "Basın ve Gazeteler"
+    },
+    {
+      "pageid": 44,
+      "ns": 0,
+      "title": "Bağış & Para Transferi"
+    },
+    {
+      "pageid": 90,
+      "ns": 0,
+      "title": "Bağış & Transfer"
+    },
+    {
+      "pageid": 24,
+      "ns": 0,
+      "title": "Başlangıç Bölgesi"
+    },
+    {
+      "pageid": 32,
+      "ns": 0,
+      "title": "Başlangıç Görevleri"
+    },
+    {
+      "pageid": 72,
+      "ns": 0,
+      "title": "Beceri Sistemi"
+    },
+    {
+      "pageid": 92,
+      "ns": 0,
+      "title": "Binalar"
+    },
+    {
+      "pageid": 68,
+      "ns": 0,
+      "title": "Binalar & Altyapı"
+    },
+    {
+      "pageid": 48,
+      "ns": 0,
+      "title": "Birimler & Silahlar"
+    },
+    {
+      "pageid": 116,
+      "ns": 0,
+      "title": "Building & Managing Factories"
+    },
+    {
+      "pageid": 131,
+      "ns": 0,
+      "title": "Buildings & Infrastructure"
+    },
+    {
+      "pageid": 64,
+      "ns": 0,
+      "title": "Bölgenin El Değiştirmesi"
+    },
+    {
+      "pageid": 127,
+      "ns": 0,
+      "title": "Cabinet"
+    },
+    {
+      "pageid": 23,
+      "ns": 0,
+      "title": "Cadastro & Login"
+    },
+    {
+      "pageid": 85,
+      "ns": 0,
+      "title": "Calisma Sistemi"
+    },
+    {
+      "pageid": 123,
+      "ns": 0,
+      "title": "Ceasefire"
+    },
+    {
+      "pageid": 53,
+      "ns": 0,
+      "title": "Cessar-fogo"
+    },
+    {
+      "pageid": 67,
+      "ns": 0,
+      "title": "Cidadania"
+    },
+    {
+      "pageid": 130,
+      "ns": 0,
+      "title": "Citizenship"
+    },
+    {
+      "pageid": 135,
+      "ns": 0,
+      "title": "Class System"
+    },
+    {
+      "pageid": 79,
+      "ns": 0,
+      "title": "Conquistas & Medalhas"
+    },
+    {
+      "pageid": 69,
+      "ns": 0,
+      "title": "Construções & Infraestrutura"
+    },
+    {
+      "pageid": 88,
+      "ns": 0,
+      "title": "Criar Fábrica"
+    },
+    {
+      "pageid": 39,
+      "ns": 0,
+      "title": "Criar e Gerenciar Fábrica"
+    },
+    {
+      "pageid": 111,
+      "ns": 0,
+      "title": "Daily Routine"
+    },
+    {
+      "pageid": 45,
+      "ns": 0,
+      "title": "Doação & Transferência"
+    },
+    {
+      "pageid": 119,
+      "ns": 0,
+      "title": "Donations & Money Transfers"
+    },
+    {
+      "pageid": 124,
+      "ns": 0,
+      "title": "Elections"
+    },
+    {
+      "pageid": 55,
+      "ns": 0,
+      "title": "Eleições"
+    },
+    {
+      "pageid": 98,
+      "ns": 0,
+      "title": "Escrever Artigo"
+    },
+    {
+      "pageid": 87,
+      "ns": 0,
+      "title": "Fabrika Kurma"
+    },
+    {
+      "pageid": 38,
+      "ns": 0,
+      "title": "Fabrika Kurma ve Yönetimi"
+    },
+    {
+      "pageid": 40,
+      "ns": 0,
+      "title": "Fabrika Türleri"
+    },
+    {
+      "pageid": 86,
+      "ns": 0,
+      "title": "Fabrikalar"
+    },
+    {
+      "pageid": 117,
+      "ns": 0,
+      "title": "Factory Types"
+    },
+    {
+      "pageid": 140,
+      "ns": 0,
+      "title": "Forms of Government"
+    },
+    {
+      "pageid": 61,
+      "ns": 0,
+      "title": "Gabinete"
+    },
+    {
+      "pageid": 27,
+      "ns": 0,
+      "title": "Guia de Interface"
+    },
+    {
+      "pageid": 28,
+      "ns": 0,
+      "title": "Günlük Rutinler"
+    },
+    {
+      "pageid": 75,
+      "ns": 0,
+      "title": "Habilidades Passivas"
+    },
+    {
+      "pageid": 62,
+      "ns": 0,
+      "title": "Harita & Eyaletler"
+    },
+    {
+      "pageid": 129,
+      "ns": 0,
+      "title": "How Provinces Change Hands"
+    },
+    {
+      "pageid": 81,
+      "ns": 0,
+      "title": "Imprensa e Jornais"
+    },
+    {
+      "pageid": 110,
+      "ns": 0,
+      "title": "Interface Guide"
+    },
+    {
+      "pageid": 60,
+      "ns": 0,
+      "title": "Kabine"
+    },
+    {
+      "pageid": 22,
+      "ns": 0,
+      "title": "Kayıt & Giriş"
+    },
+    {
+      "pageid": 34,
+      "ns": 0,
+      "title": "Kurallar"
+    },
+    {
+      "pageid": 50,
+      "ns": 0,
+      "title": "Kışla"
+    },
+    {
+      "pageid": 112,
+      "ns": 0,
+      "title": "Level System"
+    },
+    {
+      "pageid": 139,
+      "ns": 0,
+      "title": "Main Page"
+    },
+    {
+      "pageid": 97,
+      "ns": 0,
+      "title": "Makale Yazma"
+    },
+    {
+      "pageid": 128,
+      "ns": 0,
+      "title": "Map & Provinces"
+    },
+    {
+      "pageid": 63,
+      "ns": 0,
+      "title": "Mapa & Províncias"
+    },
+    {
+      "pageid": 118,
+      "ns": 0,
+      "title": "Market"
+    },
+    {
+      "pageid": 47,
+      "ns": 0,
+      "title": "Mecânica de Guerra"
+    },
+    {
+      "pageid": 43,
+      "ns": 0,
+      "title": "Mercado"
+    },
+    {
+      "pageid": 33,
+      "ns": 0,
+      "title": "Missões Iniciais"
+    },
+    {
+      "pageid": 82,
+      "ns": 0,
+      "title": "Oyuncu Profili"
+    },
+    {
+      "pageid": 58,
+      "ns": 0,
+      "title": "Parlamento"
+    },
+    {
+      "pageid": 59,
+      "ns": 0,
+      "title": "Parlamento (Português)"
+    },
+    {
+      "pageid": 91,
+      "ns": 0,
+      "title": "Parlamento pt"
+    },
+    {
+      "pageid": 126,
+      "ns": 0,
+      "title": "Parliament"
+    },
+    {
+      "pageid": 57,
+      "ns": 0,
+      "title": "Partidos Políticos"
+    },
+    {
+      "pageid": 74,
+      "ns": 0,
+      "title": "Pasif Beceriler"
+    },
+    {
+      "pageid": 134,
+      "ns": 0,
+      "title": "Passive Skills"
+    },
+    {
+      "pageid": 42,
+      "ns": 0,
+      "title": "Pazar"
+    },
+    {
+      "pageid": 89,
+      "ns": 0,
+      "title": "Pazar (Market)"
+    },
+    {
+      "pageid": 83,
+      "ns": 0,
+      "title": "Perfil do Jogador"
+    },
+    {
+      "pageid": 138,
+      "ns": 0,
+      "title": "Player Profile"
+    },
+    {
+      "pageid": 125,
+      "ns": 0,
+      "title": "Political Parties"
+    },
+    {
+      "pageid": 137,
+      "ns": 0,
+      "title": "Press & Newspapers"
+    },
+    {
+      "pageid": 99,
+      "ns": 0,
+      "title": "Profil Bilgileri"
+    },
+    {
+      "pageid": 100,
+      "ns": 0,
+      "title": "Página Principal"
+    },
+    {
+      "pageid": 65,
+      "ns": 0,
+      "title": "Quando uma Província Muda de Dono"
+    },
+    {
+      "pageid": 51,
+      "ns": 0,
+      "title": "Quartel"
+    },
+    {
+      "pageid": 108,
+      "ns": 0,
+      "title": "Registration & Login"
+    },
+    {
+      "pageid": 25,
+      "ns": 0,
+      "title": "Região Inicial"
+    },
+    {
+      "pageid": 35,
+      "ns": 0,
+      "title": "Regras"
+    },
+    {
+      "pageid": 29,
+      "ns": 0,
+      "title": "Rotinas Diárias"
+    },
+    {
+      "pageid": 96,
+      "ns": 0,
+      "title": "Rozetler"
+    },
+    {
+      "pageid": 78,
+      "ns": 0,
+      "title": "Rozetler & Başarımlar"
+    },
+    {
+      "pageid": 114,
+      "ns": 0,
+      "title": "Rules"
+    },
+    {
+      "pageid": 46,
+      "ns": 0,
+      "title": "Savaş Mekaniği"
+    },
+    {
+      "pageid": 84,
+      "ns": 0,
+      "title": "Seviye"
+    },
+    {
+      "pageid": 30,
+      "ns": 0,
+      "title": "Seviye Sistemi"
+    },
+    {
+      "pageid": 70,
+      "ns": 0,
+      "title": "Seyahat"
+    },
+    {
+      "pageid": 54,
+      "ns": 0,
+      "title": "Seçimler"
+    },
+    {
+      "pageid": 77,
+      "ns": 0,
+      "title": "Sistema de Classe"
+    },
+    {
+      "pageid": 73,
+      "ns": 0,
+      "title": "Sistema de Habilidades"
+    },
+    {
+      "pageid": 31,
+      "ns": 0,
+      "title": "Sistema de Nível"
+    },
+    {
+      "pageid": 37,
+      "ns": 0,
+      "title": "Sistema de Trabalho"
+    },
+    {
+      "pageid": 56,
+      "ns": 0,
+      "title": "Siyasi Partiler"
+    },
+    {
+      "pageid": 133,
+      "ns": 0,
+      "title": "Skill System"
+    },
+    {
+      "pageid": 113,
+      "ns": 0,
+      "title": "Starter Quests"
+    },
+    {
+      "pageid": 109,
+      "ns": 0,
+      "title": "Starting Province"
+    },
+    {
+      "pageid": 76,
+      "ns": 0,
+      "title": "Sınıf Sistemi"
+    },
+    {
+      "pageid": 95,
+      "ns": 0,
+      "title": "Sınıflar"
+    },
+    {
+      "pageid": 41,
+      "ns": 0,
+      "title": "Tipos de Fábrica"
+    },
+    {
+      "pageid": 132,
+      "ns": 0,
+      "title": "Travel"
+    },
+    {
+      "pageid": 49,
+      "ns": 0,
+      "title": "Unidades & Armas"
+    },
+    {
+      "pageid": 121,
+      "ns": 0,
+      "title": "Units & Weapons"
+    },
+    {
+      "pageid": 66,
+      "ns": 0,
+      "title": "Vatandaşlık"
+    },
+    {
+      "pageid": 71,
+      "ns": 0,
+      "title": "Viagem"
+    },
+    {
+      "pageid": 120,
+      "ns": 0,
+      "title": "War Mechanics"
+    },
+    {
+      "pageid": 115,
+      "ns": 0,
+      "title": "Work System"
+    },
+    {
+      "pageid": 141,
+      "ns": 0,
+      "title": "Yönetim Biçimleri"
+    },
+    {
+      "pageid": 36,
+      "ns": 0,
+      "title": "Çalışma Sistemi"
+    }
+  ],
+  "retrievals": [
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Main_Page",
+      "canonical_title": "Main Page",
+      "status": 200,
+      "text_sha256": "7d164cdb82948a85970e44afdd2f77205abb8155b41b1176227c057ca42fdea0",
+      "characters": 755,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Anasayfa",
+      "canonical_title": "Anasayfa",
+      "status": 200,
+      "text_sha256": "611171f9abd43a835e901088da710faa39503740a3e0efbaa513db08c0dab00b",
+      "characters": 733,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Starting_Province",
+      "canonical_title": "Starting Province",
+      "status": 200,
+      "text_sha256": "ac5349ce5a39cd6bd80a4521f204e471086b269f0a9b578c8741f0390f231a17",
+      "characters": 1861,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Fabrika_T%C3%BCrleri",
+      "canonical_title": "Fabrika Türleri",
+      "status": 200,
+      "text_sha256": "395830ee6a27ae5e0ed32d3f345247ce86fbf4209d4b61e75fc225d764c6d6f1",
+      "characters": 3695,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Rules",
+      "canonical_title": "Rules",
+      "status": 200,
+      "text_sha256": "2fdbfeadc038ef5dabd03da60e862bc4357cbf0605ccdc86ae5b25356f340c5e",
+      "characters": 5592,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Kurallar",
+      "canonical_title": "Kurallar",
+      "status": 200,
+      "text_sha256": "253f58c74cd9657b9ed78a49882fa06ea582c37d45b66440c0e0bc3fc6081781",
+      "characters": 4985,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Elections",
+      "canonical_title": "Elections",
+      "status": 200,
+      "text_sha256": "ac70b20b900fd60cefd47ec38930a268a02557f481b107793383efcea8d3379f",
+      "characters": 7505,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Binalar_%26_Altyap%C4%B1",
+      "canonical_title": "Binalar & Altyapı",
+      "status": 200,
+      "text_sha256": "d6391a901477454709617d108ad5d1d79436bf66e450e2e05a89dea99e9dd77b",
+      "characters": 4635,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Donations_%26_Money_Transfers",
+      "canonical_title": "Donations & Money Transfers",
+      "status": 200,
+      "text_sha256": "7f03390e9fe5bb29c3568e965250e7093b8d52160ae63b49f5e7b6e7457084b3",
+      "characters": 1482,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Kay%C4%B1t_%26_Giri%C5%9F",
+      "canonical_title": "Kayıt & Giriş",
+      "status": 200,
+      "text_sha256": "2b53463e5057d56f245d7a0e276245fdd4673533ee99e89f109dabbe6bd68aae",
+      "characters": 2121,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Siyasi_Partiler",
+      "canonical_title": "Siyasi Partiler",
+      "status": 200,
+      "text_sha256": "0d4557a997fe4760ac43d15eebcf7092c7c51a979065dbb032bb7659ee8a9736",
+      "characters": 6472,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Ate%C5%9Fkes",
+      "canonical_title": "Ateşkes",
+      "status": 200,
+      "text_sha256": "d94280a1663782a697fc02d2b22870f82e3a7bb8e1342e8cee97e4abab543bf2",
+      "characters": 1437,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Ceasefire",
+      "canonical_title": "Ceasefire",
+      "status": 200,
+      "text_sha256": "9f2fc66c2df9434254a5ac38a8a566803e4302078e03cabf587eeb30a3dcec63",
+      "characters": 1562,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Skill_System",
+      "canonical_title": "Skill System",
+      "status": 200,
+      "text_sha256": "3029e61981a93dd251889a196afbe37ade6e34cc8dbda0bb4ea0a2e7a87ea87c",
+      "characters": 5185,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Seviye_Sistemi",
+      "canonical_title": "Seviye Sistemi",
+      "status": 200,
+      "text_sha256": "634bb1644b53dd6ec3bbb47f0566c96a486eac7e943d244cb38da3deb47fa8ac",
+      "characters": 2175,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Press_%26_Newspapers",
+      "canonical_title": "Press & Newspapers",
+      "status": 200,
+      "text_sha256": "4098054b5622006917d1b84d00d8b1591ed0c1aa4c31162dec20e21c44196a5d",
+      "characters": 8782,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Travel",
+      "canonical_title": "Travel",
+      "status": 200,
+      "text_sha256": "b4e56701c114c685167c861b61f67d79ae2f7e30dc30346afa584045e11ea264",
+      "characters": 4268,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Parlamento",
+      "canonical_title": "Parlamento",
+      "status": 200,
+      "text_sha256": "6d84c98efba9f0a8f485f535f48aeb7b66d458306617b5d6e4d075a7db28e42d",
+      "characters": 9021,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Ba%C4%9F%C4%B1%C5%9F_%26_Para_Transferi",
+      "canonical_title": "Bağış & Para Transferi",
+      "status": 200,
+      "text_sha256": "b3eaa12783f1d715274bbeb50d845842608395675667daee403efa0d518d5ae8",
+      "characters": 1312,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Kabine",
+      "canonical_title": "Kabine",
+      "status": 200,
+      "text_sha256": "72676bbb50b7e4562e2d9fcc42fcf635c5cb03dc547cb015b7c99350fe1534b1",
+      "characters": 5249,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Parliament",
+      "canonical_title": "Parliament",
+      "status": 200,
+      "text_sha256": "f718d5731300ce47434fa5836515830517dff24bcf09667cf1236b5a5d981ecb",
+      "characters": 10505,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Aray%C3%BCz_Rehberi",
+      "canonical_title": "Arayüz Rehberi",
+      "status": 200,
+      "text_sha256": "f1f6ed2cc66af6e630cabacef0c5cd64e683f7e660e26544703803fc297b4de3",
+      "characters": 2676,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Vatanda%C5%9Fl%C4%B1k",
+      "canonical_title": "Vatandaşlık",
+      "status": 200,
+      "text_sha256": "0c2b900b687a258a0d751115188a79503c5dae816da366bbcbc1ad37df49f1fe",
+      "characters": 3515,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Building_%26_Managing_Factories",
+      "canonical_title": "Building & Managing Factories",
+      "status": 200,
+      "text_sha256": "f87378e28d4df8b774a091debc6a0023fee7eafd32552a43dd253b11ca052212",
+      "characters": 6381,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Ba%C5%9Flang%C4%B1%C3%A7_B%C3%B6lgesi",
+      "canonical_title": "Başlangıç Bölgesi",
+      "status": 200,
+      "text_sha256": "f4a6003d16216cb8f97dc673c5a222f5f106adf4a501d3f74a2bb035ed6c2367",
+      "characters": 1772,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Starter_Quests",
+      "canonical_title": "Starter Quests",
+      "status": 200,
+      "text_sha256": "99abf1e11e3d80b1cd1f62a93260e24540ac4cf01028687e5813b0447996a63a",
+      "characters": 2091,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Beceri_Sistemi",
+      "canonical_title": "Beceri Sistemi",
+      "status": 200,
+      "text_sha256": "bb39fd39622a1b0d19b9aa74372d958b71efbe1020e546a235cf7e686e8ebb4e",
+      "characters": 4860,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Political_Parties",
+      "canonical_title": "Political Parties",
+      "status": 200,
+      "text_sha256": "ed32b83c6e4bfda0045fcecf3125d234620a8550170a611af1da9f9cdbfc54b0",
+      "characters": 7929,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Pazar",
+      "canonical_title": "Pazar",
+      "status": 200,
+      "text_sha256": "8ccf3945e2a4965d932f697a30d098e8000fa18542b92542e5b91109ebbedf96",
+      "characters": 2628,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Se%C3%A7imler",
+      "canonical_title": "Seçimler",
+      "status": 200,
+      "text_sha256": "28112fc1fb7351608c8a28ec0278c393a0395e044a710398afa5382acdb33b3f",
+      "characters": 6240,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Pasif_Beceriler",
+      "canonical_title": "Pasif Beceriler",
+      "status": 200,
+      "text_sha256": "f38cffcd9aa46fb429d7e603055127682daa7be6c61bdec54449e2885d40e8c0",
+      "characters": 1747,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Citizenship",
+      "canonical_title": "Citizenship",
+      "status": 200,
+      "text_sha256": "d9dee7b1e59ed9526314c932bc3c1602e3372722e5d6008f6ca4943c2a319757",
+      "characters": 4082,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/S%C4%B1n%C4%B1f_Sistemi",
+      "canonical_title": "Sınıf Sistemi",
+      "status": 200,
+      "text_sha256": "d02e0ebcce24e1a430946f96d46eee2f37abbb39d1d37413b7adce264180a35d",
+      "characters": 2750,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Oyuncu_Profili",
+      "canonical_title": "Oyuncu Profili",
+      "status": 200,
+      "text_sha256": "cf2a04dd5aa896ccb30cb77755edfba03a304145d4e3e86f000e3b8b7097c4c8",
+      "characters": 3063,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Y%C3%B6netim_Bi%C3%A7imleri",
+      "canonical_title": "Yönetim Biçimleri",
+      "status": 200,
+      "text_sha256": "435c70cc5e6471998b4e2ca7f85b440352aacfca7ec689ff81bde487113bacf7",
+      "characters": 9615,
+      "footer": "Sayfa en son 14.15, 27 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Barracks",
+      "canonical_title": "Barracks",
+      "status": 200,
+      "text_sha256": "787cb65f8c94b771f9a0c2a42f8164983e31802347e9a4dd5c8307a2cf9e3420",
+      "characters": 2510,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Ba%C5%9Flang%C4%B1%C3%A7_G%C3%B6revleri",
+      "canonical_title": "Başlangıç Görevleri",
+      "status": 200,
+      "text_sha256": "e69f192918675d1bf5147b5ac2659c17ca92c672ba89ef7435f03c87d7e3d88e",
+      "characters": 1911,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Birimler_%26_Silahlar",
+      "canonical_title": "Birimler & Silahlar",
+      "status": 200,
+      "text_sha256": "f5ff5a1a1c648392bf992c7e6e3ebcf58977a32314f1e99c50af0dba2ba9a74a",
+      "characters": 3898,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Class_System",
+      "canonical_title": "Class System",
+      "status": 200,
+      "text_sha256": "8355c8489d07c6c205504e7ca6d6d0d37c7effc75ea0d428dc1fc873b8f8b617",
+      "characters": 3105,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Market",
+      "canonical_title": "Market",
+      "status": 200,
+      "text_sha256": "376285821f1d2b0b938cff51b62d7c7412dfcce88ae0dab4aae6c8c75feb1b4d",
+      "characters": 3013,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Passive_Skills",
+      "canonical_title": "Passive Skills",
+      "status": 200,
+      "text_sha256": "3e4b036cf09e75e724f47a790777a880826680ae69fbe51de85a2149ecbd275e",
+      "characters": 1877,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/%C3%87al%C4%B1%C5%9Fma_Sistemi",
+      "canonical_title": "Çalışma Sistemi",
+      "status": 200,
+      "text_sha256": "38d7d39c78addcf16844dac48a1cf22f7e359cd65b396af17c136463d6aac3f1",
+      "characters": 5284,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/War_Mechanics",
+      "canonical_title": "War Mechanics",
+      "status": 200,
+      "text_sha256": "7ac77d8160ab4d251a2141fca316bd39d8d7ab163cc818c4a316a81438a58459",
+      "characters": 15931,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Harita_%26_Eyaletler",
+      "canonical_title": "Harita & Eyaletler",
+      "status": 200,
+      "text_sha256": "058f05771fc486a382efea6d29819ada760b3ad06f8d564180fe7d4a5e11c96a",
+      "characters": 7211,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/How_Provinces_Change_Hands",
+      "canonical_title": "How Provinces Change Hands",
+      "status": 200,
+      "text_sha256": "250af287c91d073672a5958e6a449c3000ea92028998175b2447e6ef5783d1d1",
+      "characters": 8778,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Work_System",
+      "canonical_title": "Work System",
+      "status": 200,
+      "text_sha256": "11f1ffcb1b8f475ed54b956ceda1cb5c35553860eb67a3f704a69bac434b391d",
+      "characters": 5812,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Seyahat",
+      "canonical_title": "Seyahat",
+      "status": 200,
+      "text_sha256": "b3a70354f8f86ba9cef8c4ff10cbd210fe32282d8cde34e1d972ed557007c607",
+      "characters": 3765,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Bas%C4%B1n_ve_Gazeteler",
+      "canonical_title": "Basın ve Gazeteler",
+      "status": 200,
+      "text_sha256": "3712c62c0e60d42c9ecb804feabc8e655ce552f7e1dbdf84169bb2939b35202e",
+      "characters": 7451,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Level_System",
+      "canonical_title": "Level System",
+      "status": 200,
+      "text_sha256": "c86c832cd3171cc4c8b82a2ae055a0959cc9376d5321ba9b7e7688aa7808a3cb",
+      "characters": 2239,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Fabrika_Kurma_ve_Y%C3%B6netimi",
+      "canonical_title": "Fabrika Kurma ve Yönetimi",
+      "status": 200,
+      "text_sha256": "32d9d80431756894f9358591fe535eb00f4d77dfecb5366779e9e165d759a0fa",
+      "characters": 5621,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Badges_%26_Achievements",
+      "canonical_title": "Badges & Achievements",
+      "status": 200,
+      "text_sha256": "31639744bfbab2efb30936339b19eda54fceb8d03168276bc430137c0dd3a4f4",
+      "characters": 2439,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Daily_Routine",
+      "canonical_title": "Daily Routine",
+      "status": 200,
+      "text_sha256": "7b6fc800df0f4f2f441734a353ffae79b894996050fefc59c6ae9fd995a5f8eb",
+      "characters": 2649,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/K%C4%B1%C5%9Fla",
+      "canonical_title": "Kışla",
+      "status": 200,
+      "text_sha256": "6f990c76b79a79b2c68bfd29bf034cefedf0d1e21356c504cfcd4d48854cb37d",
+      "characters": 2203,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Units_%26_Weapons",
+      "canonical_title": "Units & Weapons",
+      "status": 200,
+      "text_sha256": "c8c8835b91f03abab7e29f8bb54382307237ee4bbe343347a0805a31158f1cbb",
+      "characters": 4251,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/G%C3%BCnl%C3%BCk_Rutinler",
+      "canonical_title": "Günlük Rutinler",
+      "status": 200,
+      "text_sha256": "c2b50b59337f03f68a40a9c07a0e8e0d81f0ca7c0f2b9372e23220e019b7102f",
+      "characters": 2324,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Rozetler_%26_Ba%C5%9Far%C4%B1mlar",
+      "canonical_title": "Rozetler & Başarımlar",
+      "status": 200,
+      "text_sha256": "179cf7e36fa3677d3975c55190b8d1769879cd0201db81e3de689cb959fbe159",
+      "characters": 2219,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Buildings_%26_Infrastructure",
+      "canonical_title": "Buildings & Infrastructure",
+      "status": 200,
+      "text_sha256": "683c9e1d93892425b8e43987e20c8df35e22f15c727a989d045faf4c20f962f4",
+      "characters": 5435,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Registration_%26_Login",
+      "canonical_title": "Registration & Login",
+      "status": 200,
+      "text_sha256": "c917cacc4ac5fcf8b072c2e45423f9a18c1c90d3484e5441c0f8e3476409c7ab",
+      "characters": 2356,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Forms_of_Government",
+      "canonical_title": "Forms of Government",
+      "status": 200,
+      "text_sha256": "91c96a9120efd0d0f170752f1221b6a0cacf8bd01a65c29528f3059d0eca4cdc",
+      "characters": 11399,
+      "footer": "Sayfa en son 14.15, 27 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Cabinet",
+      "canonical_title": "Cabinet",
+      "status": 200,
+      "text_sha256": "42e2825b337ecd6962c76b7598d12c171849c0a34f5cfc12701703de3ebd8855",
+      "characters": 6004,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Map_%26_Provinces",
+      "canonical_title": "Map & Provinces",
+      "status": 200,
+      "text_sha256": "bf3c965b5ba517c576a14ae0f672bda28392a008c0dbea8f83f41a948e189607",
+      "characters": 8461,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Interface_Guide",
+      "canonical_title": "Interface Guide",
+      "status": 200,
+      "text_sha256": "e424b44257afa99554634005754e7e266b723f43d984d3faf2011e616a7bcfb6",
+      "characters": 2850,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Player_Profile",
+      "canonical_title": "Player Profile",
+      "status": 200,
+      "text_sha256": "343a15aa8e044fa82ed122c3837a3aaa41b97d3a4ce32239f3f41937033723e0",
+      "characters": 3371,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/B%C3%B6lgenin_El_De%C4%9Fi%C5%9Ftirmesi",
+      "canonical_title": "Bölgenin El Değiştirmesi",
+      "status": 200,
+      "text_sha256": "17356c5d42d7a4a4b63bca64c9a8dfd3c39eb3c465249369b83ea594d047ab26",
+      "characters": 7121,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Factory_Types",
+      "canonical_title": "Factory Types",
+      "status": 200,
+      "text_sha256": "8b3299d7a6f67e6df0f53fa0df289c4eb449f7de285625ad466f8efe45c1283a",
+      "characters": 3993,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Sava%C5%9F_Mekani%C4%9Fi",
+      "canonical_title": "Savaş Mekaniği",
+      "status": 200,
+      "text_sha256": "dee4566decaa4309b7c6d012d274eb89efb6d5be8986cc4c1be9687725e4dbcd",
+      "characters": 13812,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Aktif_Beceriler",
+      "canonical_title": "Beceri Sistemi",
+      "status": 200,
+      "text_sha256": "bb39fd39622a1b0d19b9aa74372d958b71efbe1020e546a235cf7e686e8ebb4e",
+      "characters": 4860,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Alt_Yap%C4%B1",
+      "canonical_title": "Binalar & Altyapı",
+      "status": 200,
+      "text_sha256": "d6391a901477454709617d108ad5d1d79436bf66e450e2e05a89dea99e9dd77b",
+      "characters": 4635,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Ba%C4%9F%C4%B1%C5%9F_%26_Transfer",
+      "canonical_title": "Bağış & Para Transferi",
+      "status": 200,
+      "text_sha256": "b3eaa12783f1d715274bbeb50d845842608395675667daee403efa0d518d5ae8",
+      "characters": 1312,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Binalar",
+      "canonical_title": "Binalar & Altyapı",
+      "status": 200,
+      "text_sha256": "d6391a901477454709617d108ad5d1d79436bf66e450e2e05a89dea99e9dd77b",
+      "characters": 4635,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Cadastro_%26_Login",
+      "canonical_title": "Registration & Login",
+      "status": 200,
+      "text_sha256": "c917cacc4ac5fcf8b072c2e45423f9a18c1c90d3484e5441c0f8e3476409c7ab",
+      "characters": 2356,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Calisma_Sistemi",
+      "canonical_title": "Çalışma Sistemi",
+      "status": 200,
+      "text_sha256": "38d7d39c78addcf16844dac48a1cf22f7e359cd65b396af17c136463d6aac3f1",
+      "characters": 5284,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Cessar-fogo",
+      "canonical_title": "Ceasefire",
+      "status": 200,
+      "text_sha256": "9f2fc66c2df9434254a5ac38a8a566803e4302078e03cabf587eeb30a3dcec63",
+      "characters": 1562,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Cidadania",
+      "canonical_title": "Citizenship",
+      "status": 200,
+      "text_sha256": "d9dee7b1e59ed9526314c932bc3c1602e3372722e5d6008f6ca4943c2a319757",
+      "characters": 4082,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Conquistas_%26_Medalhas",
+      "canonical_title": "Badges & Achievements",
+      "status": 200,
+      "text_sha256": "31639744bfbab2efb30936339b19eda54fceb8d03168276bc430137c0dd3a4f4",
+      "characters": 2439,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Constru%C3%A7%C3%B5es_%26_Infraestrutura",
+      "canonical_title": "Buildings & Infrastructure",
+      "status": 200,
+      "text_sha256": "683c9e1d93892425b8e43987e20c8df35e22f15c727a989d045faf4c20f962f4",
+      "characters": 5435,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Criar_F%C3%A1brica",
+      "canonical_title": "Building & Managing Factories",
+      "status": 200,
+      "text_sha256": "f87378e28d4df8b774a091debc6a0023fee7eafd32552a43dd253b11ca052212",
+      "characters": 6381,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Criar_e_Gerenciar_F%C3%A1brica",
+      "canonical_title": "Building & Managing Factories",
+      "status": 200,
+      "text_sha256": "f87378e28d4df8b774a091debc6a0023fee7eafd32552a43dd253b11ca052212",
+      "characters": 6381,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Doa%C3%A7%C3%A3o_%26_Transfer%C3%AAncia",
+      "canonical_title": "Donations & Money Transfers",
+      "status": 200,
+      "text_sha256": "7f03390e9fe5bb29c3568e965250e7093b8d52160ae63b49f5e7b6e7457084b3",
+      "characters": 1482,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Elei%C3%A7%C3%B5es",
+      "canonical_title": "Elections",
+      "status": 200,
+      "text_sha256": "ac70b20b900fd60cefd47ec38930a268a02557f481b107793383efcea8d3379f",
+      "characters": 7505,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Escrever_Artigo",
+      "canonical_title": "Press & Newspapers",
+      "status": 200,
+      "text_sha256": "4098054b5622006917d1b84d00d8b1591ed0c1aa4c31162dec20e21c44196a5d",
+      "characters": 8782,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Fabrika_Kurma",
+      "canonical_title": "Fabrika Kurma ve Yönetimi",
+      "status": 200,
+      "text_sha256": "32d9d80431756894f9358591fe535eb00f4d77dfecb5366779e9e165d759a0fa",
+      "characters": 5621,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Fabrikalar",
+      "canonical_title": "Fabrika Kurma ve Yönetimi",
+      "status": 200,
+      "text_sha256": "32d9d80431756894f9358591fe535eb00f4d77dfecb5366779e9e165d759a0fa",
+      "characters": 5621,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Gabinete",
+      "canonical_title": "Cabinet",
+      "status": 200,
+      "text_sha256": "42e2825b337ecd6962c76b7598d12c171849c0a34f5cfc12701703de3ebd8855",
+      "characters": 6004,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Guia_de_Interface",
+      "canonical_title": "Interface Guide",
+      "status": 200,
+      "text_sha256": "e424b44257afa99554634005754e7e266b723f43d984d3faf2011e616a7bcfb6",
+      "characters": 2850,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Habilidades_Passivas",
+      "canonical_title": "Passive Skills",
+      "status": 200,
+      "text_sha256": "3e4b036cf09e75e724f47a790777a880826680ae69fbe51de85a2149ecbd275e",
+      "characters": 1877,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Imprensa_e_Jornais",
+      "canonical_title": "Press & Newspapers",
+      "status": 200,
+      "text_sha256": "4098054b5622006917d1b84d00d8b1591ed0c1aa4c31162dec20e21c44196a5d",
+      "characters": 8782,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Makale_Yazma",
+      "canonical_title": "Basın ve Gazeteler",
+      "status": 200,
+      "text_sha256": "3712c62c0e60d42c9ecb804feabc8e655ce552f7e1dbdf84169bb2939b35202e",
+      "characters": 7451,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Mapa_%26_Prov%C3%ADncias",
+      "canonical_title": "Map & Provinces",
+      "status": 200,
+      "text_sha256": "bf3c965b5ba517c576a14ae0f672bda28392a008c0dbea8f83f41a948e189607",
+      "characters": 8461,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Mec%C3%A2nica_de_Guerra",
+      "canonical_title": "War Mechanics",
+      "status": 200,
+      "text_sha256": "7ac77d8160ab4d251a2141fca316bd39d8d7ab163cc818c4a316a81438a58459",
+      "characters": 15931,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Mercado",
+      "canonical_title": "Market",
+      "status": 200,
+      "text_sha256": "376285821f1d2b0b938cff51b62d7c7412dfcce88ae0dab4aae6c8c75feb1b4d",
+      "characters": 3013,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Miss%C3%B5es_Iniciais",
+      "canonical_title": "Starter Quests",
+      "status": 200,
+      "text_sha256": "99abf1e11e3d80b1cd1f62a93260e24540ac4cf01028687e5813b0447996a63a",
+      "characters": 2091,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Parlamento_%28Portugu%C3%AAs%29",
+      "canonical_title": "Parliament",
+      "status": 200,
+      "text_sha256": "f718d5731300ce47434fa5836515830517dff24bcf09667cf1236b5a5d981ecb",
+      "characters": 10505,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Parlamento_pt",
+      "canonical_title": "Parliament",
+      "status": 200,
+      "text_sha256": "f718d5731300ce47434fa5836515830517dff24bcf09667cf1236b5a5d981ecb",
+      "characters": 10505,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Partidos_Pol%C3%ADticos",
+      "canonical_title": "Political Parties",
+      "status": 200,
+      "text_sha256": "ed32b83c6e4bfda0045fcecf3125d234620a8550170a611af1da9f9cdbfc54b0",
+      "characters": 7929,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Pazar_%28Market%29",
+      "canonical_title": "Pazar",
+      "status": 200,
+      "text_sha256": "8ccf3945e2a4965d932f697a30d098e8000fa18542b92542e5b91109ebbedf96",
+      "characters": 2628,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Perfil_do_Jogador",
+      "canonical_title": "Player Profile",
+      "status": 200,
+      "text_sha256": "343a15aa8e044fa82ed122c3837a3aaa41b97d3a4ce32239f3f41937033723e0",
+      "characters": 3371,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Profil_Bilgileri",
+      "canonical_title": "Oyuncu Profili",
+      "status": 200,
+      "text_sha256": "cf2a04dd5aa896ccb30cb77755edfba03a304145d4e3e86f000e3b8b7097c4c8",
+      "characters": 3063,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/P%C3%A1gina_Principal",
+      "canonical_title": "Main Page",
+      "status": 200,
+      "text_sha256": "7d164cdb82948a85970e44afdd2f77205abb8155b41b1176227c057ca42fdea0",
+      "characters": 755,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Quando_uma_Prov%C3%ADncia_Muda_de_Dono",
+      "canonical_title": "How Provinces Change Hands",
+      "status": 200,
+      "text_sha256": "250af287c91d073672a5958e6a449c3000ea92028998175b2447e6ef5783d1d1",
+      "characters": 8778,
+      "footer": "Sayfa en son 18.44, 24 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Quartel",
+      "canonical_title": "Barracks",
+      "status": 200,
+      "text_sha256": "787cb65f8c94b771f9a0c2a42f8164983e31802347e9a4dd5c8307a2cf9e3420",
+      "characters": 2510,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Regi%C3%A3o_Inicial",
+      "canonical_title": "Starting Province",
+      "status": 200,
+      "text_sha256": "ac5349ce5a39cd6bd80a4521f204e471086b269f0a9b578c8741f0390f231a17",
+      "characters": 1861,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Regras",
+      "canonical_title": "Rules",
+      "status": 200,
+      "text_sha256": "2fdbfeadc038ef5dabd03da60e862bc4357cbf0605ccdc86ae5b25356f340c5e",
+      "characters": 5592,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Rotinas_Di%C3%A1rias",
+      "canonical_title": "Daily Routine",
+      "status": 200,
+      "text_sha256": "7b6fc800df0f4f2f441734a353ffae79b894996050fefc59c6ae9fd995a5f8eb",
+      "characters": 2649,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Rozetler",
+      "canonical_title": "Rozetler & Başarımlar",
+      "status": 200,
+      "text_sha256": "179cf7e36fa3677d3975c55190b8d1769879cd0201db81e3de689cb959fbe159",
+      "characters": 2219,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Seviye",
+      "canonical_title": "Seviye Sistemi",
+      "status": 200,
+      "text_sha256": "634bb1644b53dd6ec3bbb47f0566c96a486eac7e943d244cb38da3deb47fa8ac",
+      "characters": 2175,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Sistema_de_Classe",
+      "canonical_title": "Class System",
+      "status": 200,
+      "text_sha256": "8355c8489d07c6c205504e7ca6d6d0d37c7effc75ea0d428dc1fc873b8f8b617",
+      "characters": 3105,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Sistema_de_Habilidades",
+      "canonical_title": "Skill System",
+      "status": 200,
+      "text_sha256": "3029e61981a93dd251889a196afbe37ade6e34cc8dbda0bb4ea0a2e7a87ea87c",
+      "characters": 5185,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Sistema_de_N%C3%ADvel",
+      "canonical_title": "Level System",
+      "status": 200,
+      "text_sha256": "c86c832cd3171cc4c8b82a2ae055a0959cc9376d5321ba9b7e7688aa7808a3cb",
+      "characters": 2239,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Sistema_de_Trabalho",
+      "canonical_title": "Work System",
+      "status": 200,
+      "text_sha256": "11f1ffcb1b8f475ed54b956ceda1cb5c35553860eb67a3f704a69bac434b391d",
+      "characters": 5812,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/S%C4%B1n%C4%B1flar",
+      "canonical_title": "Sınıf Sistemi",
+      "status": 200,
+      "text_sha256": "d02e0ebcce24e1a430946f96d46eee2f37abbb39d1d37413b7adce264180a35d",
+      "characters": 2750,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Tipos_de_F%C3%A1brica",
+      "canonical_title": "Factory Types",
+      "status": 200,
+      "text_sha256": "8b3299d7a6f67e6df0f53fa0df289c4eb449f7de285625ad466f8efe45c1283a",
+      "characters": 3993,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Unidades_%26_Armas",
+      "canonical_title": "Units & Weapons",
+      "status": 200,
+      "text_sha256": "c8c8835b91f03abab7e29f8bb54382307237ee4bbe343347a0805a31158f1cbb",
+      "characters": 4251,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    },
+    {
+      "url": "https://wiki.diplomacia.com.tr/wiki/Viagem",
+      "canonical_title": "Travel",
+      "status": 200,
+      "text_sha256": "b4e56701c114c685167c861b61f67d79ae2f7e30dc30346afa584045e11ea264",
+      "characters": 4268,
+      "footer": "Sayfa en son 00.04, 8 Kasım 2026 tarihinde değiştirildi."
+    }
+  ],
+  "category_inventory": [
+    {
+      "category": "Askeriye",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 52,
+              "ns": 0,
+              "title": "Ateşkes"
+            },
+            {
+              "pageid": 48,
+              "ns": 0,
+              "title": "Birimler & Silahlar"
+            },
+            {
+              "pageid": 50,
+              "ns": 0,
+              "title": "Kışla"
+            },
+            {
+              "pageid": 46,
+              "ns": 0,
+              "title": "Savaş Mekaniği"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Başlangıç Rehberi",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 26,
+              "ns": 0,
+              "title": "Arayüz Rehberi"
+            },
+            {
+              "pageid": 24,
+              "ns": 0,
+              "title": "Başlangıç Bölgesi"
+            },
+            {
+              "pageid": 32,
+              "ns": 0,
+              "title": "Başlangıç Görevleri"
+            },
+            {
+              "pageid": 28,
+              "ns": 0,
+              "title": "Günlük Rutinler"
+            },
+            {
+              "pageid": 22,
+              "ns": 0,
+              "title": "Kayıt & Giriş"
+            },
+            {
+              "pageid": 34,
+              "ns": 0,
+              "title": "Kurallar"
+            },
+            {
+              "pageid": 30,
+              "ns": 0,
+              "title": "Seviye Sistemi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Desenvolvimento do Jogador",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": []
+        }
+      }
+    },
+    {
+      "category": "Economia",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": []
+        }
+      }
+    },
+    {
+      "category": "Economy",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 116,
+              "ns": 0,
+              "title": "Building & Managing Factories"
+            },
+            {
+              "pageid": 119,
+              "ns": 0,
+              "title": "Donations & Money Transfers"
+            },
+            {
+              "pageid": 117,
+              "ns": 0,
+              "title": "Factory Types"
+            },
+            {
+              "pageid": 118,
+              "ns": 0,
+              "title": "Market"
+            },
+            {
+              "pageid": 115,
+              "ns": 0,
+              "title": "Work System"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Ekonomi",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 44,
+              "ns": 0,
+              "title": "Bağış & Para Transferi"
+            },
+            {
+              "pageid": 38,
+              "ns": 0,
+              "title": "Fabrika Kurma ve Yönetimi"
+            },
+            {
+              "pageid": 40,
+              "ns": 0,
+              "title": "Fabrika Türleri"
+            },
+            {
+              "pageid": 42,
+              "ns": 0,
+              "title": "Pazar"
+            },
+            {
+              "pageid": 36,
+              "ns": 0,
+              "title": "Çalışma Sistemi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Eyaletler & Ülkeler",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 68,
+              "ns": 0,
+              "title": "Binalar & Altyapı"
+            },
+            {
+              "pageid": 64,
+              "ns": 0,
+              "title": "Bölgenin El Değiştirmesi"
+            },
+            {
+              "pageid": 62,
+              "ns": 0,
+              "title": "Harita & Eyaletler"
+            },
+            {
+              "pageid": 70,
+              "ns": 0,
+              "title": "Seyahat"
+            },
+            {
+              "pageid": 66,
+              "ns": 0,
+              "title": "Vatandaşlık"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Gazete & Sosyal",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 80,
+              "ns": 0,
+              "title": "Basın ve Gazeteler"
+            },
+            {
+              "pageid": 82,
+              "ns": 0,
+              "title": "Oyuncu Profili"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Getting Started",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 111,
+              "ns": 0,
+              "title": "Daily Routine"
+            },
+            {
+              "pageid": 110,
+              "ns": 0,
+              "title": "Interface Guide"
+            },
+            {
+              "pageid": 112,
+              "ns": 0,
+              "title": "Level System"
+            },
+            {
+              "pageid": 108,
+              "ns": 0,
+              "title": "Registration & Login"
+            },
+            {
+              "pageid": 114,
+              "ns": 0,
+              "title": "Rules"
+            },
+            {
+              "pageid": 113,
+              "ns": 0,
+              "title": "Starter Quests"
+            },
+            {
+              "pageid": 109,
+              "ns": 0,
+              "title": "Starting Province"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Guia Inicial",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": []
+        }
+      }
+    },
+    {
+      "category": "Jornal & Social",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": []
+        }
+      }
+    },
+    {
+      "category": "Militar",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": []
+        }
+      }
+    },
+    {
+      "category": "Military",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 122,
+              "ns": 0,
+              "title": "Barracks"
+            },
+            {
+              "pageid": 123,
+              "ns": 0,
+              "title": "Ceasefire"
+            },
+            {
+              "pageid": 121,
+              "ns": 0,
+              "title": "Units & Weapons"
+            },
+            {
+              "pageid": 120,
+              "ns": 0,
+              "title": "War Mechanics"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Oyuncu Gelişimi",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 72,
+              "ns": 0,
+              "title": "Beceri Sistemi"
+            },
+            {
+              "pageid": 74,
+              "ns": 0,
+              "title": "Pasif Beceriler"
+            },
+            {
+              "pageid": 78,
+              "ns": 0,
+              "title": "Rozetler & Başarımlar"
+            },
+            {
+              "pageid": 76,
+              "ns": 0,
+              "title": "Sınıf Sistemi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Player Development",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 136,
+              "ns": 0,
+              "title": "Badges & Achievements"
+            },
+            {
+              "pageid": 135,
+              "ns": 0,
+              "title": "Class System"
+            },
+            {
+              "pageid": 134,
+              "ns": 0,
+              "title": "Passive Skills"
+            },
+            {
+              "pageid": 133,
+              "ns": 0,
+              "title": "Skill System"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Politics",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 127,
+              "ns": 0,
+              "title": "Cabinet"
+            },
+            {
+              "pageid": 124,
+              "ns": 0,
+              "title": "Elections"
+            },
+            {
+              "pageid": 140,
+              "ns": 0,
+              "title": "Forms of Government"
+            },
+            {
+              "pageid": 126,
+              "ns": 0,
+              "title": "Parliament"
+            },
+            {
+              "pageid": 125,
+              "ns": 0,
+              "title": "Political Parties"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Política",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": []
+        }
+      }
+    },
+    {
+      "category": "Press & Social",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 138,
+              "ns": 0,
+              "title": "Player Profile"
+            },
+            {
+              "pageid": 137,
+              "ns": 0,
+              "title": "Press & Newspapers"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Provinces & Countries",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 131,
+              "ns": 0,
+              "title": "Buildings & Infrastructure"
+            },
+            {
+              "pageid": 130,
+              "ns": 0,
+              "title": "Citizenship"
+            },
+            {
+              "pageid": 129,
+              "ns": 0,
+              "title": "How Provinces Change Hands"
+            },
+            {
+              "pageid": 128,
+              "ns": 0,
+              "title": "Map & Provinces"
+            },
+            {
+              "pageid": 132,
+              "ns": 0,
+              "title": "Travel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "Províncias & Países",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": []
+        }
+      }
+    },
+    {
+      "category": "Siyaset",
+      "response": {
+        "batchcomplete": "",
+        "query": {
+          "categorymembers": [
+            {
+              "pageid": 60,
+              "ns": 0,
+              "title": "Kabine"
+            },
+            {
+              "pageid": 58,
+              "ns": 0,
+              "title": "Parlamento"
+            },
+            {
+              "pageid": 54,
+              "ns": 0,
+              "title": "Seçimler"
+            },
+            {
+              "pageid": 56,
+              "ns": 0,
+              "title": "Siyasi Partiler"
+            },
+            {
+              "pageid": 141,
+              "ns": 0,
+              "title": "Yönetim Biçimleri"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "revision_metadata": [
+    {
+      "batchcomplete": "",
+      "query": {
+        "pages": {
+          "1": {
+            "pageid": 1,
+            "ns": 0,
+            "title": "Anasayfa",
+            "revisions": [
+              {
+                "revid": 308,
+                "parentid": 306,
+                "timestamp": "2026-11-24T18:44:25Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "26": {
+            "pageid": 26,
+            "ns": 0,
+            "title": "Arayüz Rehberi",
+            "revisions": [
+              {
+                "revid": 213,
+                "parentid": 117,
+                "timestamp": "2026-11-08T00:04:32Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "52": {
+            "pageid": 52,
+            "ns": 0,
+            "title": "Ateşkes",
+            "revisions": [
+              {
+                "revid": 239,
+                "parentid": 156,
+                "timestamp": "2026-11-08T00:04:43Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "136": {
+            "pageid": 136,
+            "ns": 0,
+            "title": "Badges & Achievements",
+            "revisions": [
+              {
+                "revid": 266,
+                "parentid": 197,
+                "timestamp": "2026-11-08T00:04:54Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "122": {
+            "pageid": 122,
+            "ns": 0,
+            "title": "Barracks",
+            "revisions": [
+              {
+                "revid": 238,
+                "parentid": 155,
+                "timestamp": "2026-11-08T00:04:42Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "80": {
+            "pageid": 80,
+            "ns": 0,
+            "title": "Basın ve Gazeteler",
+            "revisions": [
+              {
+                "revid": 267,
+                "parentid": 198,
+                "timestamp": "2026-11-08T00:04:54Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "44": {
+            "pageid": 44,
+            "ns": 0,
+            "title": "Bağış & Para Transferi",
+            "revisions": [
+              {
+                "revid": 231,
+                "parentid": 144,
+                "timestamp": "2026-11-08T00:04:39Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "24": {
+            "pageid": 24,
+            "ns": 0,
+            "title": "Başlangıç Bölgesi",
+            "revisions": [
+              {
+                "revid": 211,
+                "parentid": 114,
+                "timestamp": "2026-11-08T00:04:31Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "32": {
+            "pageid": 32,
+            "ns": 0,
+            "title": "Başlangıç Görevleri",
+            "revisions": [
+              {
+                "revid": 219,
+                "parentid": 126,
+                "timestamp": "2026-11-08T00:04:34Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "72": {
+            "pageid": 72,
+            "ns": 0,
+            "title": "Beceri Sistemi",
+            "revisions": [
+              {
+                "revid": 259,
+                "parentid": 186,
+                "timestamp": "2026-11-08T00:04:51Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "68": {
+            "pageid": 68,
+            "ns": 0,
+            "title": "Binalar & Altyapı",
+            "revisions": [
+              {
+                "revid": 255,
+                "parentid": 180,
+                "timestamp": "2026-11-08T00:04:49Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "48": {
+            "pageid": 48,
+            "ns": 0,
+            "title": "Birimler & Silahlar",
+            "revisions": [
+              {
+                "revid": 235,
+                "parentid": 150,
+                "timestamp": "2026-11-08T00:04:41Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "116": {
+            "pageid": 116,
+            "ns": 0,
+            "title": "Building & Managing Factories",
+            "revisions": [
+              {
+                "revid": 226,
+                "parentid": 137,
+                "timestamp": "2026-11-08T00:04:37Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "131": {
+            "pageid": 131,
+            "ns": 0,
+            "title": "Buildings & Infrastructure",
+            "revisions": [
+              {
+                "revid": 256,
+                "parentid": 182,
+                "timestamp": "2026-11-08T00:04:50Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "64": {
+            "pageid": 64,
+            "ns": 0,
+            "title": "Bölgenin El Değiştirmesi",
+            "revisions": [
+              {
+                "revid": 309,
+                "parentid": 251,
+                "timestamp": "2026-11-24T18:44:26Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "127": {
+            "pageid": 127,
+            "ns": 0,
+            "title": "Cabinet",
+            "revisions": [
+              {
+                "revid": 310,
+                "parentid": 248,
+                "timestamp": "2026-11-24T18:44:27Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "123": {
+            "pageid": 123,
+            "ns": 0,
+            "title": "Ceasefire",
+            "revisions": [
+              {
+                "revid": 240,
+                "parentid": 158,
+                "timestamp": "2026-11-08T00:04:43Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "130": {
+            "pageid": 130,
+            "ns": 0,
+            "title": "Citizenship",
+            "revisions": [
+              {
+                "revid": 311,
+                "parentid": 254,
+                "timestamp": "2026-11-24T18:44:27Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "135": {
+            "pageid": 135,
+            "ns": 0,
+            "title": "Class System",
+            "revisions": [
+              {
+                "revid": 264,
+                "parentid": 194,
+                "timestamp": "2026-11-08T00:04:53Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "111": {
+            "pageid": 111,
+            "ns": 0,
+            "title": "Daily Routine",
+            "revisions": [
+              {
+                "revid": 216,
+                "parentid": 122,
+                "timestamp": "2026-11-08T00:04:33Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "119": {
+            "pageid": 119,
+            "ns": 0,
+            "title": "Donations & Money Transfers",
+            "revisions": [
+              {
+                "revid": 232,
+                "parentid": 146,
+                "timestamp": "2026-11-08T00:04:40Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "124": {
+            "pageid": 124,
+            "ns": 0,
+            "title": "Elections",
+            "revisions": [
+              {
+                "revid": 312,
+                "parentid": 242,
+                "timestamp": "2026-11-24T18:44:28Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "38": {
+            "pageid": 38,
+            "ns": 0,
+            "title": "Fabrika Kurma ve Yönetimi",
+            "revisions": [
+              {
+                "revid": 225,
+                "parentid": 135,
+                "timestamp": "2026-11-08T00:04:37Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "40": {
+            "pageid": 40,
+            "ns": 0,
+            "title": "Fabrika Türleri",
+            "revisions": [
+              {
+                "revid": 227,
+                "parentid": 138,
+                "timestamp": "2026-11-08T00:04:38Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "117": {
+            "pageid": 117,
+            "ns": 0,
+            "title": "Factory Types",
+            "revisions": [
+              {
+                "revid": 228,
+                "parentid": 140,
+                "timestamp": "2026-11-08T00:04:38Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "140": {
+            "pageid": 140,
+            "ns": 0,
+            "title": "Forms of Government",
+            "revisions": [
+              {
+                "revid": 329,
+                "parentid": 327,
+                "timestamp": "2026-11-27T14:15:29Z",
+                "comment": "Prime Minister selection: deputy/member of the same party if the leader is ineligible; no new election at transition (27 Nov 2026)"
+              }
+            ]
+          },
+          "28": {
+            "pageid": 28,
+            "ns": 0,
+            "title": "Günlük Rutinler",
+            "revisions": [
+              {
+                "revid": 215,
+                "parentid": 120,
+                "timestamp": "2026-11-08T00:04:33Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "62": {
+            "pageid": 62,
+            "ns": 0,
+            "title": "Harita & Eyaletler",
+            "revisions": [
+              {
+                "revid": 249,
+                "parentid": 171,
+                "timestamp": "2026-11-08T00:04:47Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "129": {
+            "pageid": 129,
+            "ns": 0,
+            "title": "How Provinces Change Hands",
+            "revisions": [
+              {
+                "revid": 314,
+                "parentid": 252,
+                "timestamp": "2026-11-24T18:44:29Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "110": {
+            "pageid": 110,
+            "ns": 0,
+            "title": "Interface Guide",
+            "revisions": [
+              {
+                "revid": 214,
+                "parentid": 119,
+                "timestamp": "2026-11-08T00:04:32Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "60": {
+            "pageid": 60,
+            "ns": 0,
+            "title": "Kabine",
+            "revisions": [
+              {
+                "revid": 315,
+                "parentid": 247,
+                "timestamp": "2026-11-24T18:44:29Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "22": {
+            "pageid": 22,
+            "ns": 0,
+            "title": "Kayıt & Giriş",
+            "revisions": [
+              {
+                "revid": 209,
+                "parentid": 111,
+                "timestamp": "2026-11-08T00:04:30Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "34": {
+            "pageid": 34,
+            "ns": 0,
+            "title": "Kurallar",
+            "revisions": [
+              {
+                "revid": 221,
+                "parentid": 129,
+                "timestamp": "2026-11-08T00:04:35Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "50": {
+            "pageid": 50,
+            "ns": 0,
+            "title": "Kışla",
+            "revisions": [
+              {
+                "revid": 237,
+                "parentid": 153,
+                "timestamp": "2026-11-08T00:04:42Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "112": {
+            "pageid": 112,
+            "ns": 0,
+            "title": "Level System",
+            "revisions": [
+              {
+                "revid": 218,
+                "parentid": 125,
+                "timestamp": "2026-11-08T00:04:34Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "139": {
+            "pageid": 139,
+            "ns": 0,
+            "title": "Main Page",
+            "revisions": [
+              {
+                "revid": 316,
+                "parentid": 307,
+                "timestamp": "2026-11-24T18:44:30Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "128": {
+            "pageid": 128,
+            "ns": 0,
+            "title": "Map & Provinces",
+            "revisions": [
+              {
+                "revid": 250,
+                "parentid": 173,
+                "timestamp": "2026-11-08T00:04:47Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "118": {
+            "pageid": 118,
+            "ns": 0,
+            "title": "Market",
+            "revisions": [
+              {
+                "revid": 230,
+                "parentid": 143,
+                "timestamp": "2026-11-08T00:04:39Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "82": {
+            "pageid": 82,
+            "ns": 0,
+            "title": "Oyuncu Profili",
+            "revisions": [
+              {
+                "revid": 269,
+                "parentid": 201,
+                "timestamp": "2026-11-08T00:04:55Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "58": {
+            "pageid": 58,
+            "ns": 0,
+            "title": "Parlamento",
+            "revisions": [
+              {
+                "revid": 317,
+                "parentid": 245,
+                "timestamp": "2026-11-24T18:44:30Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "batchcomplete": "",
+      "query": {
+        "pages": {
+          "126": {
+            "pageid": 126,
+            "ns": 0,
+            "title": "Parliament",
+            "revisions": [
+              {
+                "revid": 318,
+                "parentid": 246,
+                "timestamp": "2026-11-24T18:44:30Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "74": {
+            "pageid": 74,
+            "ns": 0,
+            "title": "Pasif Beceriler",
+            "revisions": [
+              {
+                "revid": 261,
+                "parentid": 189,
+                "timestamp": "2026-11-08T00:04:52Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "134": {
+            "pageid": 134,
+            "ns": 0,
+            "title": "Passive Skills",
+            "revisions": [
+              {
+                "revid": 262,
+                "parentid": 191,
+                "timestamp": "2026-11-08T00:04:52Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "42": {
+            "pageid": 42,
+            "ns": 0,
+            "title": "Pazar",
+            "revisions": [
+              {
+                "revid": 229,
+                "parentid": 141,
+                "timestamp": "2026-11-08T00:04:38Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "138": {
+            "pageid": 138,
+            "ns": 0,
+            "title": "Player Profile",
+            "revisions": [
+              {
+                "revid": 270,
+                "parentid": 203,
+                "timestamp": "2026-11-08T00:04:55Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "125": {
+            "pageid": 125,
+            "ns": 0,
+            "title": "Political Parties",
+            "revisions": [
+              {
+                "revid": 319,
+                "parentid": 244,
+                "timestamp": "2026-11-24T18:44:31Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "137": {
+            "pageid": 137,
+            "ns": 0,
+            "title": "Press & Newspapers",
+            "revisions": [
+              {
+                "revid": 268,
+                "parentid": 200,
+                "timestamp": "2026-11-08T00:04:54Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "108": {
+            "pageid": 108,
+            "ns": 0,
+            "title": "Registration & Login",
+            "revisions": [
+              {
+                "revid": 210,
+                "parentid": 113,
+                "timestamp": "2026-11-08T00:04:30Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "78": {
+            "pageid": 78,
+            "ns": 0,
+            "title": "Rozetler & Başarımlar",
+            "revisions": [
+              {
+                "revid": 265,
+                "parentid": 195,
+                "timestamp": "2026-11-08T00:04:53Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "114": {
+            "pageid": 114,
+            "ns": 0,
+            "title": "Rules",
+            "revisions": [
+              {
+                "revid": 222,
+                "parentid": 131,
+                "timestamp": "2026-11-08T00:04:35Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "46": {
+            "pageid": 46,
+            "ns": 0,
+            "title": "Savaş Mekaniği",
+            "revisions": [
+              {
+                "revid": 320,
+                "parentid": 233,
+                "timestamp": "2026-11-24T18:44:31Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "30": {
+            "pageid": 30,
+            "ns": 0,
+            "title": "Seviye Sistemi",
+            "revisions": [
+              {
+                "revid": 217,
+                "parentid": 123,
+                "timestamp": "2026-11-08T00:04:33Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "70": {
+            "pageid": 70,
+            "ns": 0,
+            "title": "Seyahat",
+            "revisions": [
+              {
+                "revid": 257,
+                "parentid": 183,
+                "timestamp": "2026-11-08T00:04:50Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "54": {
+            "pageid": 54,
+            "ns": 0,
+            "title": "Seçimler",
+            "revisions": [
+              {
+                "revid": 321,
+                "parentid": 241,
+                "timestamp": "2026-11-24T18:44:31Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "56": {
+            "pageid": 56,
+            "ns": 0,
+            "title": "Siyasi Partiler",
+            "revisions": [
+              {
+                "revid": 322,
+                "parentid": 243,
+                "timestamp": "2026-11-24T18:44:32Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "133": {
+            "pageid": 133,
+            "ns": 0,
+            "title": "Skill System",
+            "revisions": [
+              {
+                "revid": 260,
+                "parentid": 188,
+                "timestamp": "2026-11-08T00:04:51Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "113": {
+            "pageid": 113,
+            "ns": 0,
+            "title": "Starter Quests",
+            "revisions": [
+              {
+                "revid": 220,
+                "parentid": 128,
+                "timestamp": "2026-11-08T00:04:35Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "109": {
+            "pageid": 109,
+            "ns": 0,
+            "title": "Starting Province",
+            "revisions": [
+              {
+                "revid": 212,
+                "parentid": 116,
+                "timestamp": "2026-11-08T00:04:31Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "76": {
+            "pageid": 76,
+            "ns": 0,
+            "title": "Sınıf Sistemi",
+            "revisions": [
+              {
+                "revid": 263,
+                "parentid": 192,
+                "timestamp": "2026-11-08T00:04:52Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "132": {
+            "pageid": 132,
+            "ns": 0,
+            "title": "Travel",
+            "revisions": [
+              {
+                "revid": 258,
+                "parentid": 185,
+                "timestamp": "2026-11-08T00:04:50Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "121": {
+            "pageid": 121,
+            "ns": 0,
+            "title": "Units & Weapons",
+            "revisions": [
+              {
+                "revid": 236,
+                "parentid": 152,
+                "timestamp": "2026-11-08T00:04:41Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "66": {
+            "pageid": 66,
+            "ns": 0,
+            "title": "Vatandaşlık",
+            "revisions": [
+              {
+                "revid": 323,
+                "parentid": 253,
+                "timestamp": "2026-11-24T18:44:32Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "120": {
+            "pageid": 120,
+            "ns": 0,
+            "title": "War Mechanics",
+            "revisions": [
+              {
+                "revid": 324,
+                "parentid": 234,
+                "timestamp": "2026-11-24T18:44:33Z",
+                "comment": "Yeni yönetim biçimleri: Parlamenter Cumhuriyet ve Meşruti Monarşi (24 Kas 2026)"
+              }
+            ]
+          },
+          "115": {
+            "pageid": 115,
+            "ns": 0,
+            "title": "Work System",
+            "revisions": [
+              {
+                "revid": 224,
+                "parentid": 134,
+                "timestamp": "2026-11-08T00:04:36Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          },
+          "141": {
+            "pageid": 141,
+            "ns": 0,
+            "title": "Yönetim Biçimleri",
+            "revisions": [
+              {
+                "revid": 328,
+                "parentid": 326,
+                "timestamp": "2026-11-27T14:15:28Z",
+                "comment": "Başbakan seçimi: lider uygun değilse aynı partiden yardımcı/üye; geçişte yeni seçim yok (27 Kas 2026)"
+              }
+            ]
+          },
+          "36": {
+            "pageid": 36,
+            "ns": 0,
+            "title": "Çalışma Sistemi",
+            "revisions": [
+              {
+                "revid": 223,
+                "parentid": 132,
+                "timestamp": "2026-11-08T00:04:36Z",
+                "comment": "Koda göre doğrulanmış içerik (8 Kas 2026)"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

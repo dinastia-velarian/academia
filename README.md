@@ -15,7 +15,7 @@ Portal público de ensino de Diplomacia, com contas opcionais de alunos e admini
 
 Cloudflare Workers + D1. `wrangler.jsonc` publica `public/` e mantém o binding `DB` existente. **Não execute DROP TABLE, não recrie e não substitua o banco de produção.** As rotas `/admin`, `/admin/` e `/admin.html` devem passar pelo Worker antes do atendimento de arquivos estáticos.
 
-A existência de um commit no GitHub não comprova o deploy. Confirme no Cloudflare a revisão implantada, a versão ativa e os logs. Este repositório não possui workflows de GitHub Actions na revisão auditada; uma integração de build no Cloudflare, se houver, deve ser confirmada no painel do provedor.
+A existência de um commit no GitHub não comprova o deploy. Confirme no Cloudflare a revisão implantada, a versão ativa e os logs. Os workflows em `.github/workflows/` verificam calculadoras, permissões, catálogo e navegação em ambiente isolado. O endpoint `/api/release` identifica a revisão empacotada. Confirme a ativação no painel Cloudflare antes de registrar a publicação.
 
 Não altere credenciais, segredos ou permissões existentes durante homologação sem autorização do responsável.
 

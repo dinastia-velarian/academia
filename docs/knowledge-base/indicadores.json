@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-30",
+  "sha": "5b629b2886244837abf97a8c7136ec1dd2d5c01d",
+  "wiki_entries": 114,
+  "canonical_pages": 66,
+  "read_base_pages": 34,
+  "public_lessons": 46,
+  "merged_records": 63,
+  "lesson_counts": {
+    "Correto": 19,
+    "Incompleto": 18,
+    "Incorreto": 3,
+    "Desatualizado": 3,
+    "Pendente de confirmação oficial": 3
+  },
+  "findings": 28,
+  "priorities": {
+    "P1": 14,
+    "P2": 12,
+    "P3": 2
+  },
+  "new_calculator_cases": 99,
+  "new_passed": 85,
+  "new_documentary_differences": 14,
+  "existing_selected_checks": 140,
+  "new_lessons": 28
+}
