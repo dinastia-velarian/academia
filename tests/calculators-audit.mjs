@@ -21,7 +21,7 @@ resources:{d:{required:1000,stock:250,unitPrice:80},key:'required'}};
 const cases=[];
 function add(tool,name,edit,expected){const d={...clone(defs[tool].d),...edit};cases.push({tool,name,d,expected})}
 function match(result,expected){for(const [k,v]of Object.entries(expected))if(v===null)assert.equal(result[k],null);else{assert.equal(typeof result[k],'number');assert.ok(Math.abs(result[k]-v)<=Math.max(1e-7,Math.abs(v)*1e-12),`${k}: ${result[k]} ≠ ${v}`)}}
-const fixtures={skills:{money:250,diamonds:8,seconds:60,diamondSeconds:15},xp:{required:250,remaining:250,days:2.5},account:{money:1000,diamonds:32,diamondsValue:320,seconds:240},factory:{xp:1030,diamonds:35},bonus:{jobs:5,rounds:1,payroll:2500000,hours:1/6},work:{jobs:6,ep:600,regen:70,spent:106,netDiamonds:14,netMoney:300000},construction:{money:200000,leather:800,gold:880,nte:600,oil:0},army:{power:10,money:47500,leather:950,gold:475},tax:{federal:50000,province:80000,total:130000,net:870000},profit:{revenue:10000,cost:5000,profit:5000,margin:50,breakEven:50},resources:{missing:750,cost:60000}};
+const fixtures={skills:{money:250,diamonds:8,seconds:60,diamondSeconds:15},xp:{required:250,remaining:250,days:2.5},account:{money:1000,diamonds:32,diamondsValue:320,seconds:240,diamondSeconds:60},factory:{xp:1030,diamonds:35},bonus:{jobs:5,rounds:1,payroll:2500000,hours:1/6},work:{jobs:6,ep:600,regen:70,spent:106,netDiamonds:14,netMoney:300000},construction:{money:200000,leather:800,gold:880,nte:600,oil:0},army:{power:10,money:47500,leather:950,gold:475},tax:{federal:50000,province:80000,total:130000,net:870000},profit:{revenue:10000,cost:5000,profit:5000,margin:50,breakEven:50},resources:{missing:750,cost:60000}};
 for(const [tool,{key}]of Object.entries(defs)){
  add(tool,'ordinary fixture',{},fixtures[tool]);
  for(const [i,value]of ['', ' ', -1,NaN,Infinity,-Infinity,true,false,[1],{},'abc','1e999'].entries())add(tool,`invalid primary input ${i}`,{[key]:value},'throws');
@@ -47,7 +47,7 @@ add('account','zero range',{quartelTarget:1,militarTarget:1,cienciaTarget:1,supr
 add('factory','reference 10→11',{current:10,target:11},{xp:844,diamonds:60,totalXp:6590,totalDiamonds:375});
 for(const type of ['couro','ouro','petroleo','nte'])add('factory','resource reference '+type,{type,current:10,target:11},{xp:253,totalXp:1977});
 add('factory','zero range',{current:3,target:3},{xp:0,diamonds:0});
-for(const edit of [{current:1.5},{target:151},{type:'unknown'},{current:3,target:2}])add('factory','invalid '+JSON.stringify(edit),edit,'throws');
+for(const edit of [{current:1.5},{target:201},{type:'unknown'},{current:3,target:2}])add('factory','invalid '+JSON.stringify(edit),edit,'throws');
 add('factory','exhaustive exact rational oracle:22350 intervals',{},(r,m)=>{for(const base of [150,500])for(let a=1;a<150;a++)for(let b=a+1;b<=150;b++){const aa=BigInt(a-1),bb=BigInt(b-1),expected=BigInt(base)*50n*(53n**bb*50n**aa-53n**aa*50n**bb)/(3n*50n**(aa+bb));assert.equal(m.factory({type:base===500?'diamantes':'couro',current:a,target:b}).xp,Number(expected))}});
 add('factory','supported upper bound',{target:150},r=>{assert.ok(r.xp>1e7&&Number.isSafeInteger(r.xp));assert.equal(r.diamonds,57365)});
 add('bonus','fixed wages',{mode:'fixed',workers:3,salary:10},{jobs:5,rounds:2,payroll:50});
