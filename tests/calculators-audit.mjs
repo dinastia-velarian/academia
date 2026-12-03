@@ -21,18 +21,18 @@ resources:{d:{required:1000,stock:250,unitPrice:80},key:'required'}};
 const cases=[];
 function add(tool,name,edit,expected){const d={...clone(defs[tool].d),...edit};cases.push({tool,name,d,expected})}
 function match(result,expected){for(const [k,v]of Object.entries(expected))if(v===null)assert.equal(result[k],null);else{assert.equal(typeof result[k],'number');assert.ok(Math.abs(result[k]-v)<=Math.max(1e-7,Math.abs(v)*1e-12),`${k}: ${result[k]} ≠ ${v}`)}}
-const fixtures={skills:{money:250,diamonds:8,seconds:60,diamondSeconds:15},xp:{required:250,remaining:250,days:2.5},account:{money:1000,diamonds:32,diamondsValue:320,seconds:240,diamondSeconds:60},factory:{xp:1030,diamonds:35},bonus:{jobs:5,rounds:1,payroll:2500000,hours:1/6},work:{jobs:6,ep:600,regen:70,spent:106,netDiamonds:14,netMoney:300000},construction:{money:200000,leather:800,gold:880,nte:600,oil:0},army:{power:10,money:47500,leather:950,gold:475},tax:{federal:50000,province:80000,total:130000,net:870000},profit:{revenue:10000,cost:5000,profit:5000,margin:50,breakEven:50},resources:{missing:750,cost:60000}};
+const fixtures={skills:{money:250,diamonds:8,seconds:60,diamondSeconds:60},xp:{required:250,remaining:250,days:2.5},account:{money:1000,diamonds:32,diamondsValue:320,seconds:240,diamondSeconds:240},factory:{xp:1030,diamonds:35},bonus:{jobs:5,rounds:1,payroll:2500000,hours:1/6},work:{jobs:6,ep:600,regen:70,spent:106,netDiamonds:14,netMoney:300000},construction:{money:200000,leather:800,gold:880,nte:600,oil:0},army:{power:10,money:49875,leather:1159,gold:579.5},tax:{federal:50000,province:80000,total:130000,net:870000},profit:{revenue:10000,cost:5000,profit:5000,margin:50,breakEven:50},resources:{missing:750,cost:60000}};
 for(const [tool,{key}]of Object.entries(defs)){
  add(tool,'ordinary fixture',{},fixtures[tool]);
  for(const [i,value]of ['', ' ', -1,NaN,Infinity,-Infinity,true,false,[1],{},'abc','1e999'].entries())add(tool,`invalid primary input ${i}`,{[key]:value},'throws');
 }
 // Skills: measured modifiers, tariff boundaries, integer limits and exact time formula.
-for(const [className,edu,eng,premium,seconds]of [['academico',0,0,true,3575],['academico',11,20,false,2628],['academico',11,20,true,1280],['burocrata',11,20,true,1558],['burocrata',5,10,false,4888],['burocrata',11,20,false,3055]])add('skills','measured reductions '+[className,edu,eng,premium].join('/'),{current:100,target:101,class:className,education:edu,engineering:eng,premium},{seconds});
+for(const [className,edu,eng,premium,seconds]of [['academico',0,0,true,4131],['academico',11,20,false,2754],['academico',11,20,true,1377],['burocrata',11,20,true,1530],['burocrata',5,10,false,4896],['burocrata',11,20,false,3060]])add('skills','documented reductions '+[className,edu,eng,premium].join('/'),{current:100,target:101,class:className,education:edu,engineering:eng,premium},{seconds});
 for(const [n,diamond]of [[10,8],[11,15],[50,38],[51,45],[100,75],[200,150]])add('skills','tariff boundary '+n,{current:n,target:n+1},{money:250*n,diamonds:diamond});
-add('skills','rounded-source timing corrected at150',{current:150,target:151,class:'academico'},{seconds:15152});
+add('skills','documented per-step rounding at 150',{current:150,target:151,class:'academico'},{seconds:15174});
 add('skills','zero range',{current:999,target:999},{money:0,diamonds:0,seconds:0});
 for(const edit of [{current:0},{target:1000},{current:1.5},{education:12},{engineering:4},{class:'unknown'},{skill:'unknown'},{premium:'true'},{target:1,current:2}])add('skills','invalid '+JSON.stringify(edit),edit,'throws');
-for(const n of [1,16,50,100,150,200])add('skills','independent raw power law '+n,{current:n,target:n+1},{seconds:Math.ceil(Math.max(60,1080*Math.pow(n/50,2.5)))});
+for(const n of [1,16,50,100,150,200])add('skills','independent raw power law '+n,{current:n,target:n+1},{seconds:60*Math.max(1,Math.round(18*Math.pow(n/50,2.5)))});
 // XP fixtures are measured reference values, not independent game certification.
 for(const [n,value]of [[2,271],[10,520],[20,1177],[50,13614],[75,104650],[80,157358],[81,204565],[90,2169297],[100,62747892]])add('xp','measured transition '+n,{current:n,target:n+1},{required:value});
 add('xp','DipTools floating-point floor transition96',{current:96,target:97},{required:16333792});
@@ -42,7 +42,7 @@ add('xp','partial XP',{progress:100,daily:50},{remaining:150,days:3});add('xp','
 for(const edit of [{progress:250},{progress:-1},{daily:-1},{current:1.1},{target:151},{target:1,current:2}])add('xp','invalid '+JSON.stringify(edit),edit,'throws');
 add('xp','maximum supported level',{target:150},{required:3176441961605643});
 // Aggregate account cost deliberately reuses the same single-skill tariff.
-for(const n of [2,10,51,100,201]){let money=0,diamonds=0,raw=0;for(let i=1;i<n;i++){money+=250*i;diamonds+=Math.round(Math.ceil(i/10)*7.5);raw+=Math.max(60,1080*(i/50)**2.5)}const edit={};for(const k of ['quartel','militar','ciencia','suprimentos'])edit[k+'Target']=n;add('account','aggregate tariff '+n,edit,{money:4*money,diamonds:4*diamonds,seconds:4*Math.ceil(raw)});}
+for(const n of [2,10,51,100,201]){let money=0,diamonds=0,raw=0;for(let i=1;i<n;i++){money+=250*i;diamonds+=Math.round(Math.ceil(i/10)*7.5);raw+=60*Math.max(1,Math.round(18*(i/50)**2.5))}const edit={};for(const k of ['quartel','militar','ciencia','suprimentos'])edit[k+'Target']=n;add('account','aggregate tariff '+n,edit,{money:4*money,diamonds:4*diamonds,seconds:4*Math.ceil(raw)});}
 add('account','zero range',{quartelTarget:1,militarTarget:1,cienciaTarget:1,suprimentosTarget:1},{money:0,diamonds:0,seconds:0});add('account','invalid quote',{diamondPrice:-1},'throws');add('account','invalid endpoint',{militarTarget:1000},'throws');
 add('factory','reference 10→11',{current:10,target:11},{xp:844,diamonds:60,totalXp:6590,totalDiamonds:375});
 for(const type of ['couro','ouro','petroleo','nte'])add('factory','resource reference '+type,{type,current:10,target:11},{xp:253,totalXp:1977});
@@ -69,10 +69,10 @@ add('construction','all buildings one level',{escolaTarget:1,baseTarget:1,estrad
 add('construction','zero targets',{escolaTarget:0},{money:0,leather:0,gold:0,nte:0,oil:0});
 add('construction','upper level',{escolaTarget:1000},{money:1e8});
 for(const edit of [{escolaTarget:1.5},{escolaTarget:1001},{escolaCurrent:3},{baseTarget:1001},{hospitalTarget:-1}])add('construction','invalid '+JSON.stringify(edit),edit,'throws');
-for(const [unit,power,money]of [['infantry',1,5000],['tank',2,10000],['ship',3,20000],['plane',4,40000],['missile',5,80000]])add('army','unit '+unit,{infantry:0,[unit]:1,supply:0},{power,money});
-add('army','market valuation',{supply:0,infantry:1,leatherPrice:50,goldPrice:100},{market:15000});
+for(const [unit,power,money]of [['infantry',1,5250],['tank',2,10500],['ship',3,21000],['plane',4,42000],['missile',5,94500]])add('army','unit '+unit,{infantry:0,[unit]:1,supply:0},{power,money});
+add('army','market valuation',{supply:0,infantry:1,leatherPrice:50,goldPrice:100},{market:17450});
 add('army','zero quantities',{infantry:0},{power:0,market:0});
-add('army','quantity upper bound',{infantry:1e9,supply:200},{power:1e9,money:4500000000000});
+add('army','quantity upper bound',{infantry:1e9,supply:200},{power:1e9,money:4725000000000});
 for(const edit of [{supply:1000},{supply:1.5},{infantry:.1},{goldPrice:-1},{infantry:1e9,goldPrice:1e12}])add('army','invalid '+JSON.stringify(edit),edit,'throws');
 // Exact arithmetic identities, independent of game assumptions, for existing accounting models.
 for(const gross of [0,1,17,1000000,1e12])for(const rates of [[0,0],[5,8],[50,50]])add('tax','conservation '+gross+'/'+rates,{gross,federal:rates[0],province:rates[1]},r=>{assert.ok(Math.abs(r.total+r.net-gross)<=Math.max(1e-7,gross*1e-12));assert.equal(r.total,gross*(rates[0]+rates[1])/100)});
