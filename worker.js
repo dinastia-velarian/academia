@@ -51,6 +51,33 @@ async function ensureHub(env){await env.DB.batch([
  env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_certificates (id TEXT PRIMARY KEY,user_id TEXT NOT NULL UNIQUE,code TEXT NOT NULL UNIQUE,status TEXT NOT NULL DEFAULT 'pending',created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)"),
  env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_events (id TEXT PRIMARY KEY,user_id TEXT,actor TEXT NOT NULL,action TEXT NOT NULL,detail TEXT NOT NULL,created_at INTEGER NOT NULL)")
  ])}
+async function lessonOverrides(env){
+ const {results=[]}=await env.DB.prepare("SELECT key,value FROM settings WHERE key GLOB 'lesson:*' OR key GLOB 'lesson_v[0-9]*:*'").all();
+ const winners=new Map();
+ for(const row of results){
+  const match=/^lesson(?:_v([1-9][0-9]*))?:/.exec(row.key);
+  if(!match)continue;
+  const version=Number(match[1]||1);
+  if(!Number.isSafeInteger(version)||(match[1]&&version<2))continue;
+  let lesson;
+  try{lesson=JSON.parse(row.value)}catch{continue}
+  if(!Number.isInteger(lesson?.topic)||lesson.topic<0||lesson.topic>8||
+     !Number.isInteger(lesson.index)||lesson.index<0||lesson.index>=200)continue;
+  const {topic,index}=lesson;
+  // Preserve exclusions for retired layouts before comparing version numbers.
+  if(version===1&&[0,1,3].includes(topic))continue;
+  if(version===2&&[0,1,3,4,5,6,7,8].includes(topic))continue;
+  if((version===2||version===3)&&topic===2)continue;
+  if(version<14&&[5,8].includes(topic))continue;
+  const mappedTopic=version===1?topic+1:topic;
+  const id=mappedTopic*200+index;
+  const prior=winners.get(id);
+  if(!prior||version>prior.version||(version===prior.version&&row.key>prior.key)){
+   winners.set(id,{version,key:row.key,lesson:{...lesson,topic:mappedTopic}});
+  }
+ }
+ return [...winners.entries()].sort(([a],[b])=>a-b).map(([,value])=>value.lesson);
+}
 async function publishedCurriculum(env,req){
  const origin=new URL(req.url).origin;
  const read=async path=>{const request=new Request(origin+path);const response=await api(request,env,new URL(request.url));if(!response.ok)throw Error('Catálogo indisponível.');return response.json()};
@@ -154,24 +181,111 @@ async function ensureSponsors(env){await env.DB.prepare("CREATE TABLE IF NOT EXI
 const SPONSOR_DEFAULT_PLANS={apoiador:{price:2,days:15},patrocinador:{price:10,days:15},master:{price:25,days:15}};
 async function sponsorPlans(env){const row=await env.DB.prepare("SELECT value FROM settings WHERE key='sponsor_plans'").first();if(!row)return SPONSOR_DEFAULT_PLANS;try{const data=JSON.parse(row.value);return Object.fromEntries(Object.entries(SPONSOR_DEFAULT_PLANS).map(([tier,defaults])=>[tier,{price:Number.isFinite(Number(data[tier]?.price))?Number(data[tier].price):defaults.price,days:Number.isInteger(Number(data[tier]?.days))?Number(data[tier].days):defaults.days}]))}catch{return SPONSOR_DEFAULT_PLANS}}
 function sponsorSafeUrl(v,allowInternalMedia=false){const s=String(v||'').trim();if(!s)return '';if(allowInternalMedia&&/^\/media\/[A-Za-z0-9._/-]+$/.test(s)&&!s.includes('..'))return s;try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?s:''}catch{return ''}}
+const SPONSOR_COLUMNS='id,name,tier,image_url AS imageUrl,target_url AS targetUrl,starts_at AS startsAt,ends_at AS endsAt';
+const SPONSOR_PRIORITY={master:0,patrocinador:1,apoiador:2};
+function legacySponsorUrl(value,internal=false){
+ if(internal&&/^\/(assets|media)\/[\w./-]+$/.test(value)&&!value.includes('..'))return value;
+ try{
+  const url=new URL(value);
+  return ['https:','http:'].includes(url.protocol)&&!url.username&&!url.password?url.href:'';
+ }catch{return ''}
+}
+async function readSponsors(env,includeHistory=false){
+ await ensureSponsors(env);
+ const [current,legacy,archives]=await Promise.all([
+  env.DB.prepare('SELECT '+SPONSOR_COLUMNS+' FROM academy_sponsors').all(),
+  env.DB.prepare("SELECT key,value FROM settings WHERE key GLOB 'sponsor:*'").all(),
+  env.DB.prepare("SELECT key FROM settings WHERE key GLOB 'sponsor_archived:*'").all()
+ ]);
+ // A row in the current table owns its identifier, including outside its validity window.
+ const records=new Map((current.results||[]).map(row=>[row.id,row]));
+ for(const row of legacy.results||[]){
+  const id=row.key.slice('sponsor:'.length);
+  if(!id||records.has(id))continue;
+  let record;
+  try{record=JSON.parse(row.value)}catch{continue}
+  if(typeof record?.title!=='string'||!record.title.trim())continue;
+  const startsAt=record.startAt?Date.parse(record.startAt):null;
+  const endsAt=record.endAt?Date.parse(record.endAt):null;
+  const tier=['master','patrocinador','apoiador'][record.position]||'apoiador';
+  records.set(id,{id,name:record.title,tier,imageUrl:legacySponsorUrl(record.image,true),
+   targetUrl:legacySponsorUrl(record.url),startsAt,endsAt,legacy:true,active:record.active!==false,
+   description:typeof record.description==='string'?record.description:''});
+ }
+ const archived=new Set((archives.results||[]).map(row=>row.key.slice('sponsor_archived:'.length)));
+ for(const id of archived){
+  const item=records.get(id);
+  if(item)records.set(id,{...item,archived:true,active:false});
+ }
+ const now=Date.now();
+ const items=[...records.values()].filter(item=>includeHistory||(
+  item.active!==false&&(item.startsAt===null||item.startsAt<=now)&&
+  (item.endsAt===null||item.endsAt>now)));
+ items.sort((a,b)=>SPONSOR_PRIORITY[a.tier]-SPONSOR_PRIORITY[b.tier]||
+  (b.startsAt??0)-(a.startsAt??0)||a.id.localeCompare(b.id));
+ return includeHistory?items:items.slice(0,50);
+}
+async function releaseMetadata(env){
+ let commit=null;
+ try{
+  const response=await env.ASSETS.fetch(new Request('https://academy.internal/build-revision.json'));
+  if(response.ok){
+   const value=await response.json();
+   if(/^[a-f0-9]{40}$/.test(value.commit))commit=value.commit;
+  }
+ }catch{}
+ const metadata=env.WORKER_VERSION;
+ return {release:'2.0.0-rc.1',commit,publishedSha:metadata?.id?commit:null,
+  workerVersionId:metadata?.id??null,versionCreatedAt:metadata?.timestamp??null,
+  environment:env.ACADEMY_ENVIRONMENT??null,certificate:'imperial-pdf'};
+}
+const USAGE_LIMIT=120;
+const SESSION_ID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+const CALCULATOR_IDS=new Set(['skills','xp','account','factory','work','construction','army','profit']);
+async function allowMetric(env,req,session){
+ const ip=req.headers.get('CF-Connecting-IP');
+ const key='metrics:'+await sha(ip?'ip:'+ip:'session:'+session);
+ const now=Date.now(),cutoff=now-60000;
+ const row=await env.DB.prepare(`INSERT INTO login_attempts(key,count,window_start) VALUES(?,1,?)
+ ON CONFLICT(key) DO UPDATE SET
+ count=CASE WHEN window_start<=? THEN 1 ELSE count+1 END,
+ window_start=CASE WHEN window_start<=? THEN excluded.window_start ELSE window_start END
+ WHERE window_start<=? OR count<?
+ RETURNING count`).bind(key,now,cutoff,cutoff,cutoff,USAGE_LIMIT).first();
+ return !!row;
+}
+async function ensureUsageEvents(env){
+ await env.DB.batch([
+  env.DB.prepare('CREATE TABLE IF NOT EXISTS academy_usage_events (kind TEXT NOT NULL,item TEXT NOT NULL,session_id TEXT NOT NULL,occurred_at INTEGER NOT NULL)'),
+  env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_academy_usage_time ON academy_usage_events(occurred_at)')
+ ]);
+}
 async function api(req,env,url){const path=url.pathname,method=req.method;
  if(method!=='GET'&&!originOK(req))return fail('Origem não autorizada.',403);
- if(path==='/api/release'&&method==='GET')return json({release:'homologacao-20261027-catalog-v3',baseRevision:'bbb5d65cbf8c65b5aece562d2b471b9563e0bd80',certificate:'imperial-pdf'});
+ if(path==='/api/release'&&method==='GET')return json(await releaseMetadata(env));
  if(path==='/api/curriculum'&&method==='GET')return json(await publishedCurriculum(env,req));
  if(path==='/api/sponsor-plans'&&method==='GET')return json({plans:await sponsorPlans(env)});
- if(path==='/api/sponsors'&&method==='GET'){await ensureSponsors(env);const rows=await env.DB.prepare("SELECT id,name,tier,image_url AS imageUrl,target_url AS targetUrl,starts_at AS startsAt,ends_at AS endsAt FROM academy_sponsors WHERE starts_at<=? AND ends_at>? ORDER BY CASE tier WHEN 'master' THEN 0 WHEN 'patrocinador' THEN 1 ELSE 2 END,starts_at DESC LIMIT 50").bind(Date.now(),Date.now()).all();return json({items:rows.results||[]})}
+ if(path==='/api/sponsors'&&method==='GET')return json({items:await readSponsors(env)});
  if(path==='/api/usage-event'&&method==='POST'){
   const b=await body(req),session=String(b?.session||''),kind=String(b?.kind||''),item=String(b?.item||'');
-  if(!/^[a-f0-9-]{36}$/.test(session)||!['calculator','topic','lesson'].includes(kind))return fail('Evento inválido.',400);
-  if(kind==='calculator'&&!/^(skills|xp|account|factory|work|construction|army|profit)$/.test(item))return fail('Calculadora inválida.',400);
-  if(kind==='topic'&&!/^[0-8]$/.test(item))return fail('Tópico inválido.',400);
-  if(kind==='lesson'&&!/^[0-8]:[0-9]{1,3}$/.test(item))return fail('Aula inválida.',400);
-  await env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_usage_events (kind TEXT NOT NULL,item TEXT NOT NULL,session_id TEXT NOT NULL,occurred_at INTEGER NOT NULL)").run();
+  if(!SESSION_ID.test(session)||!['calculator','topic','lesson'].includes(kind))return fail('Evento inválido.');
+  if(kind==='calculator'&&!CALCULATOR_IDS.has(item))return fail('Calculadora inválida.');
+  if(kind==='topic'&&!/^[0-8]$/.test(item))return fail('Tópico inválido.');
+  if(kind==='lesson'&&!/^[0-8]:[0-9]{1,3}$/.test(item))return fail('Aula inválida.');
+  if(!await allowMetric(env,req,session))return fail('Limite de métricas atingido.',429);
+  if(kind!=='calculator'){
+   const catalog=await publishedCurriculum(env,req);
+   const valid=kind==='topic'
+    ?catalog.topics.some(({topic})=>String(topic)===item)
+    :catalog.keys.includes('t'+item.replace(':','-l'));
+   if(!valid)return fail('Conteúdo indisponível.');
+  }
+  await ensureUsageEvents(env);
   await env.DB.prepare('INSERT INTO academy_usage_events(kind,item,session_id,occurred_at) VALUES(?,?,?,?)').bind(kind,item,session,Date.now()).run();
   return json({ok:true});
  }
- if(path==='/api/section-view'&&method==='POST'){const b=await body(req);const id=String(b?.session||''),section=String(b?.section||'');if(!/^[a-f0-9-]{36}$/.test(id)||!['inicio','topicos','minha-academia','sobre','calculadoras','ferramentas'].includes(section))return fail('Dados de navegação inválidos.',400);await env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_section_views (session_id TEXT NOT NULL,section TEXT NOT NULL,view_day TEXT NOT NULL,first_seen INTEGER NOT NULL,PRIMARY KEY(session_id,section,view_day))").run();const now=Date.now(),day=new Date(now).toISOString().slice(0,10);await env.DB.prepare('INSERT OR IGNORE INTO academy_section_views(session_id,section,view_day,first_seen) VALUES(?,?,?,?)').bind(id,section,day,now).run();return json({ok:true})}
- if(path==='/api/visit'&&method==='POST'){const b=await body(req),id=String(b?.session||'');if(!/^[a-f0-9-]{36}$/.test(id))return fail('Sessão inválida.');await env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_site_visits (session_id TEXT PRIMARY KEY,created_at INTEGER NOT NULL)").run();await env.DB.prepare('INSERT OR IGNORE INTO academy_site_visits(session_id,created_at) VALUES(?,?)').bind(id,Date.now()).run();return json({ok:true})}
+ if(path==='/api/section-view'&&method==='POST'){const b=await body(req);const id=String(b?.session||''),section=String(b?.section||'');if(!SESSION_ID.test(id)||!['inicio','topicos','minha-academia','sobre','calculadoras','ferramentas'].includes(section))return fail('Dados de navegação inválidos.',400);if(!await allowMetric(env,req,id))return fail('Limite de métricas atingido.',429);await env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_section_views (session_id TEXT NOT NULL,section TEXT NOT NULL,view_day TEXT NOT NULL,first_seen INTEGER NOT NULL,PRIMARY KEY(session_id,section,view_day))").run();const now=Date.now(),day=new Date(now).toISOString().slice(0,10);await env.DB.prepare('INSERT OR IGNORE INTO academy_section_views(session_id,section,view_day,first_seen) VALUES(?,?,?,?)').bind(id,section,day,now).run();return json({ok:true})}
+ if(path==='/api/visit'&&method==='POST'){const b=await body(req),id=String(b?.session||'');if(!SESSION_ID.test(id))return fail('Sessão inválida.');if(!await allowMetric(env,req,id))return fail('Limite de métricas atingido.',429);await env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_site_visits (session_id TEXT PRIMARY KEY,created_at INTEGER NOT NULL)").run();await env.DB.prepare('INSERT OR IGNORE INTO academy_site_visits(session_id,created_at) VALUES(?,?)').bind(id,Date.now()).run();return json({ok:true})}
  if(path==='/api/bootstrap'&&method==='POST'){
   if(!env.ADMIN_SETUP_TOKEN)return fail('Configure o segredo ADMIN_SETUP_TOKEN antes.',503);
   const b=await body(req);if(!b||b.setupToken!==env.ADMIN_SETUP_TOKEN)return fail('Token de configuração inválido.',403);
@@ -316,7 +430,7 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
  if(path==='/api/topic-videos'&&method==='GET'){const rows=await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'topic_video:%'").all();return json({items:(rows.results||[]).map(x=>{try{return {topic:Number(x.key.split(':')[1]),videoUrl:JSON.parse(x.value)}}catch{return null}}).filter(Boolean)})}
  if(path==='/api/topic-order'&&method==='GET'){const row=await env.DB.prepare("SELECT value FROM settings WHERE key='topic_display_order'").first();let order=[];try{order=JSON.parse(row?.value||'[]')}catch{}return json({order:Array.isArray(order)?order:[],configured:!!row})}
  if(path==='/api/lesson-order'&&method==='GET'){const rows=await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'lesson_order:%' OR key LIKE 'lesson_order_v2:%'").all();const items=new Map();for(const x of rows.results||[]){try{const old=x.key.startsWith('lesson_order:');const n=Number(x.key.split(':')[1]);if(old&&n===0)continue;const topic=old?n+1:n;if(old&&items.has(topic))continue;items.set(topic,{topic,order:JSON.parse(x.value)})}catch{}}return json({items:[...items.values()]})}
- if(path==='/api/lessons'&&method==='GET'){const rows=await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'lesson:%' OR key LIKE 'lesson_v2:%' OR key LIKE 'lesson_v3:%' OR key LIKE 'lesson_v4:%' OR key LIKE 'lesson_v5:%' OR key LIKE 'lesson_v6:%' OR key LIKE 'lesson_v7:%' OR key LIKE 'lesson_v8:%' OR key LIKE 'lesson_v9:%' OR key LIKE 'lesson_v10:%' OR key LIKE 'lesson_v11:%' OR key LIKE 'lesson_v12:%' OR key LIKE 'lesson_v13:%' OR key LIKE 'lesson_v14:%'").all();const items=new Map();for(const x of rows.results||[]){try{const v=JSON.parse(x.value);const old=x.key.startsWith('lesson:');if(old&&(v.topic===0||v.topic===1||v.topic===3))continue;if((x.key.startsWith('lesson_v2:')||x.key.startsWith('lesson_v3:'))&&v.topic===2)continue;if(x.key.startsWith('lesson_v9:')&&v.topic===5)continue;if((v.topic===5||v.topic===8)&&!x.key.startsWith('lesson_v14:'))continue;if(x.key.startsWith('lesson_v2:')&&(v.topic===1||v.topic===0||v.topic===3||v.topic===4||v.topic===5||v.topic===6||v.topic===7||v.topic===8))continue;const topic=old?v.topic+1:v.topic;items.set(topic+':'+v.index,{...v,topic})}catch{}}return json({items:[...items.values()]})}
+ if(path==='/api/lessons'&&method==='GET')return json({items:await lessonOverrides(env)});
  if(path==='/api/catalog'&&method==='GET'){const rows=await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'catalog:%'").all();return json({items:rows.results||[]})}
  if(path==='/api/public'&&method==='GET'){const s=await env.DB.prepare('SELECT key,value FROM settings').all();const c=await env.DB.prepare("SELECT id,kind,title,summary,body,video_url AS videoUrl,image_url AS imageUrl FROM content WHERE status='published' ORDER BY updated_at DESC").all();return json({settings:Object.fromEntries((s.results||[]).filter(x=>PUBLIC_SETTING_KEYS.has(x.key)).map(x=>[x.key,x.value])),content:(c.results||[]).map(x=>{const m=(s.results||[]).find(z=>z.key==='content_meta:'+x.id);let meta={};try{meta=JSON.parse(m?.value||'{}')}catch{}return {...x,...meta}})})}
  if(path==='/api/academy/notices'&&method==='GET'){await ensureHub(env);const rows=await env.DB.prepare('SELECT id,title,body,created_at AS createdAt FROM academy_notices WHERE active=1 ORDER BY created_at DESC LIMIT 10').all();return json({items:rows.results||[]})}
@@ -342,13 +456,22 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
   await env.DB.prepare('INSERT INTO site_comments(id,user_id,body,created_at) VALUES(?,?,?,?)').bind(random(),author.id,comment,Date.now()).run();
   return json({ok:true},201);
  }
- if(path==='/api/sponsors'&&method==='GET'){const rows=await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'sponsor:%'").all();const now=Date.now();const items=(rows.results||[]).flatMap(x=>{try{const a=JSON.parse(x.value);return a.active!==false&&(!a.startAt||Date.parse(a.startAt)<=now)&&(!a.endAt||Date.parse(a.endAt)>=now)?[a]:[]}catch{return []}}).sort((a,b)=>(a.position??1)-(b.position??1));return json({items})}
  const user=await current(req,env);if(!user||user.role!=='admin')return fail('Acesso restrito ao administrador.',403);
  const permissions=await adminPermissions(env,user);
  if(path==='/api/admin/sponsor-plans'&&method==='PUT'){if(!permissions.settings)return fail('Sem permissão.',403);const b=await body(req),plans={};for(const tier of Object.keys(SPONSOR_DEFAULT_PLANS)){const price=Number(b?.[tier]?.price),days=Number(b?.[tier]?.days);if(!Number.isFinite(price)||price<0||price>1000000||!Number.isInteger(days)||days<1||days>365)return fail('Informe preços válidos e vigência de 1 a 365 dias.',400);plans[tier]={price,days}}await env.DB.prepare("INSERT INTO settings(key,value) VALUES('sponsor_plans',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify(plans)).run();return json({plans})}
- if(path==='/api/admin/sponsors'&&method==='GET'){if(!permissions.settings)return fail('Sem permissão.',403);await ensureSponsors(env);const rows=await env.DB.prepare('SELECT id,name,tier,image_url AS imageUrl,target_url AS targetUrl,starts_at AS startsAt,ends_at AS endsAt FROM academy_sponsors ORDER BY created_at DESC LIMIT 200').all();return json({items:rows.results||[]})}
+ if(path==='/api/admin/sponsors'&&method==='GET'){if(!permissions.settings)return fail('Sem permissão.',403);return json({items:await readSponsors(env,true)})}
  if(path==='/api/admin/sponsors'&&method==='POST'){if(!permissions.settings)return fail('Sem permissão.',403);await ensureSponsors(env);const b=await body(req),name=String(b?.name||'').trim(),tier=String(b?.tier||''),imageUrl=sponsorSafeUrl(b?.imageUrl,true),targetUrl=sponsorSafeUrl(b?.targetUrl),startsAt=Number(b?.startsAt),id=String(b?.id||'');if(name.length<2||name.length>100||!['apoiador','patrocinador','master'].includes(tier)||!Number.isSafeInteger(startsAt)||startsAt<1700000000000||startsAt>4102444800000||String(b?.imageUrl||'').trim()!==imageUrl||String(b?.targetUrl||'').trim()!==targetUrl||!imageUrl||(tier!=='apoiador'&&!targetUrl))return fail('Dados inválidos: informe nome, imagem interna /media/ ou URL HTTPS e link HTTPS para os planos com link.');const plans=await sponsorPlans(env);const duration=plans[tier].days;const endsAt=startsAt+duration*86400000;if(id){const old=await env.DB.prepare('SELECT id FROM academy_sponsors WHERE id=?').bind(id).first();if(!old)return fail('Patrocinador não encontrado.',404);await env.DB.prepare('UPDATE academy_sponsors SET name=?,tier=?,image_url=?,target_url=?,starts_at=?,ends_at=? WHERE id=?').bind(name,tier,imageUrl,targetUrl,startsAt,endsAt,id).run()}else await env.DB.prepare('INSERT INTO academy_sponsors(id,name,tier,image_url,target_url,starts_at,ends_at,created_at) VALUES(?,?,?,?,?,?,?,?)').bind(random(),name,tier,imageUrl,targetUrl,startsAt,endsAt,Date.now()).run();return json({ok:true})}
- if(path==='/api/admin/sponsors/delete'&&method==='POST'){if(!permissions.settings)return fail('Sem permissão.',403);await ensureSponsors(env);const b=await body(req);await env.DB.prepare('DELETE FROM academy_sponsors WHERE id=?').bind(String(b?.id||'')).run();return json({ok:true})}
+ if((path==='/api/admin/sponsors/delete'&&method==='POST')||
+    (path==='/api/admin/sponsors'&&method==='DELETE')){
+  if(!permissions.settings)return fail('Sem permissão.',403);
+  const b=await body(req),id=String(b?.id||'');
+  if(!/^[a-zA-Z0-9-]{1,64}$/.test(id))return fail('Identificador inválido.');
+  if((await readSponsors(env,true)).some(item=>item.id===id)){
+   await env.DB.prepare('INSERT OR IGNORE INTO settings(key,value) VALUES(?,?)')
+    .bind('sponsor_archived:'+id,String(Date.now())).run();
+  }
+  return json({ok:true});
+ }
  if(path==='/api/admin/tracks'&&method==='GET'){if(!permissions.content)return fail('Sem permissão.',403);const data=await trackPayload(env,req,null,true);const pending=await env.DB.prepare("SELECT x.id,x.track_id,x.user_id,x.status,x.requested_at,u.username,t.title FROM academy_track_unlocks x JOIN users u ON u.id=x.user_id JOIN academy_tracks t ON t.id=x.track_id ORDER BY x.requested_at DESC LIMIT 150").all();return json({...data,requests:pending.results||[]})}
  if(path==='/api/admin/tracks'&&method==='POST'){if(!permissions.content)return fail('Sem permissão.',403);await ensureTracks(env);const b=await body(req),id=String(b?.id||''),title=String(b?.title||'').trim(),description=String(b?.description||'').trim(),fee=Number(b?.fee),active=b?.active===true;const catalog=await publishedCurriculum(env,req),valid=new Set(catalog.keys);const keys=[...new Set(Array.isArray(b?.lessonKeys)?b.lessonKeys:[])];if(title.length<3||title.length>120||description.length>600||!Number.isSafeInteger(fee)||fee<0||fee>1000000000||keys.length>150||keys.some(k=>!valid.has(k)))return fail('Dados inválidos. Selecione aulas publicadas e um valor válido.');if(id){const old=await env.DB.prepare('SELECT id FROM academy_tracks WHERE id=?').bind(id).first();if(!old)return fail('Trilha não encontrada.',404);await env.DB.prepare('UPDATE academy_tracks SET title=?,description=?,fee=?,lesson_keys=?,active=?,updated_at=? WHERE id=?').bind(title,description,fee,JSON.stringify(keys),active?1:0,Date.now(),id).run()}else await env.DB.prepare('INSERT INTO academy_tracks(id,title,description,fee,lesson_keys,active,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)').bind(random(),title,description,fee,JSON.stringify(keys),active?1:0,Date.now(),Date.now()).run();return json({ok:true})}
  if(path==='/api/admin/tracks/review'&&method==='POST'){if(!permissions.students)return fail('Sem permissão para alunos.',403);await ensureTracks(env);const b=await body(req),id=String(b?.id||''),status=String(b?.status||'');if(!['approved','rejected'].includes(status))return fail('Decisão inválida.');const row=await env.DB.prepare("SELECT id FROM academy_track_unlocks WHERE id=? AND status='pending'").bind(id).first();if(!row)return fail('Solicitação pendente não encontrada.',404);await env.DB.prepare("UPDATE academy_track_unlocks SET status=?,reviewed_at=?,reviewed_by=? WHERE id=? AND status='pending'").bind(status,Date.now(),user.id,id).run();return json({ok:true})}
@@ -420,12 +543,12 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
  if(path==='/api/admin/engagement'&&method==='GET'){
   if(!permissions.reports&&!permissions.settings)return fail('Sem permissão para relatórios.',403);
   const period=url.searchParams.get('period')||'monthly';
-  const days={daily:1,weekly:7,monthly:30,yearly:365}[period];
+  const days=new Map([['daily',1],['weekly',7],['monthly',30],['yearly',365]]).get(period);
   if(!days)return fail('Período inválido.',400);
   const now=Date.now(),span=days*86400000,start=now-span,previous=start-span;
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_site_visits (session_id TEXT PRIMARY KEY,created_at INTEGER NOT NULL)").run();
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_section_views (session_id TEXT NOT NULL,section TEXT NOT NULL,view_day TEXT NOT NULL,first_seen INTEGER NOT NULL,PRIMARY KEY(session_id,section,view_day))").run();
-  await env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_usage_events (kind TEXT NOT NULL,item TEXT NOT NULL,session_id TEXT NOT NULL,occurred_at INTEGER NOT NULL)").run();
+  await ensureUsageEvents(env);
   const visits=await env.DB.prepare("SELECT SUM(CASE WHEN created_at>=? THEN 1 ELSE 0 END) AS current,SUM(CASE WHEN created_at>=? AND created_at<? THEN 1 ELSE 0 END) AS previous FROM academy_site_visits WHERE created_at>=?").bind(start,previous,start,previous).first();
   const sectionRows=await env.DB.prepare("SELECT section,COUNT(*) AS views,COUNT(DISTINCT session_id) AS sessions FROM academy_section_views WHERE first_seen>=? GROUP BY section ORDER BY views DESC").bind(start).all();
   const usageRows=await env.DB.prepare("SELECT kind,item,COUNT(*) AS actions,COUNT(DISTINCT session_id) AS sessions FROM academy_usage_events WHERE occurred_at>=? GROUP BY kind,item ORDER BY actions DESC").bind(start).all();
@@ -508,9 +631,6 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
   return json({settings,content:content.map(x=>{const row=settingsRows.find(z=>z.key==='content_meta:'+x.id);let meta={};try{meta=JSON.parse(row?.value||'{}')}catch{}return {...x,...meta}}),media});
  }
  if(path==='/api/admin/history'&&method==='GET'){const rows=await env.DB.prepare("SELECT value FROM settings WHERE key LIKE 'history:%' LIMIT 200").all();return json({items:(rows.results||[]).map(x=>JSON.parse(x.value))})}
- if(path==='/api/admin/sponsors'&&method==='GET'){const rows=await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'sponsor:%'").all();return json({items:(rows.results||[]).flatMap(x=>{try{return [JSON.parse(x.value)]}catch{return []}}).sort((a,b)=>(a.position||1)-(b.position||1))})}
- if(path==='/api/admin/sponsors'&&method==='POST'){const b=await body(req);const id=String(b?.id||crypto.randomUUID());if(!/^[a-zA-Z0-9-]{1,64}$/.test(id))return fail('Identificador inválido.');const title=String(b?.title||'').trim().slice(0,100),description=String(b?.description||'').trim().slice(0,350),url=String(b?.url||'').trim().slice(0,500),image=String(b?.image||'').trim().slice(0,500);if(!title||!url)return fail('Informe título e link.');const safeUrl=x=>{if(!x)return true;try{const u=new URL(x, 'https://academia.velarian.workers.dev');return (u.protocol==='https:'||u.protocol==='http:')&&(x.startsWith('https://')||x.startsWith('http://')||x.startsWith('/media/')||x.startsWith('/assets/'))}catch{return false}};if(!safeUrl(url)||!safeUrl(image))return fail('Use links HTTPS/HTTP ou imagens da biblioteca.');const startAt=String(b?.startAt||'').slice(0,10),endAt=String(b?.endAt||'').slice(0,10);if(startAt&&!Number.isFinite(Date.parse(startAt))||endAt&&!Number.isFinite(Date.parse(endAt))||startAt&&endAt&&startAt>endAt)return fail('Datas inválidas.');const item={id,title,description,url,image,position:b?.position==='master'?0:b?.position==='patrocinador'?1:b?.position==='principal'?0:2,active:b?.active!==false,startAt:startAt||'',endAt:endAt?endAt+'T23:59:59':'',updatedAt:Date.now()};await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('sponsor:'+id,JSON.stringify(item)).run();return json({ok:true,item})}
- if(path==='/api/admin/sponsors'&&method==='DELETE'){const b=await body(req);const id=String(b?.id||'');if(!/^[a-zA-Z0-9-]{1,64}$/.test(id))return fail('Identificador inválido.');await env.DB.prepare('DELETE FROM settings WHERE key=?').bind('sponsor:'+id).run();return json({ok:true})}
  if(path==='/api/admin/topic'&&method==='POST'){const b=await body(req);const index=Number(b?.index);if(!Number.isInteger(index)||index<0||index>8)return fail('Topico invalido.');const item={index,title:String(b.title||'').trim().slice(0,140),desc:String(b.desc||'').trim().slice(0,900),level:String(b.level||'Iniciante'),icon:String(b.icon||'✦').slice(0,8)};if(!item.title||!['Iniciante','Intermediário','Avançado'].includes(item.level))return fail('Dados do topico invalidos.');await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('topic_v2:'+index,JSON.stringify(item)).run();return json({ok:true})}
  if(path==='/api/admin/topic-video'&&method==='POST'){const b=await body(req),topic=Number(b?.topic),videoUrl=String(b?.videoUrl||'').trim();if(!Number.isInteger(topic)||topic<0||topic>8||videoUrl.length>400)return fail('Dados do vídeo inválidos.');if(videoUrl&&!youtubeId(videoUrl))return fail('Informe um link válido do YouTube.');await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('topic_video:'+topic,JSON.stringify(videoUrl)).run();return json({ok:true})}
  if(path==='/api/admin/topic-order'&&method==='POST'){const b=await body(req),order=b?.order;if(!Array.isArray(order)||order.length>9||order.some(x=>!Number.isInteger(x)||x<0||x>8)||new Set(order).size!==order.length)return fail('Ordem dos tópicos inválida.',400);await env.DB.prepare("INSERT INTO settings(key,value) VALUES('topic_display_order',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify(order)).run();return json({ok:true})}
