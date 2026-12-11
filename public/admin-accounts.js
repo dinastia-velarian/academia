@@ -25,7 +25,7 @@ async function refresh(){
  name.textContent=account.username;
  row.append(name);
  if(!account.owner){
- const names={content:'Tópicos, aulas e conteúdo',students:'Alunos',certificates:'Certificados',comments:'Comentários',notices:'Avisos',suggestions:'Sugestões',reports:'Relatórios e histórico',settings:'Configurações',media:'Biblioteca de imagens'};
+ const names={content:'Tópicos, aulas e conteúdo',students:'Alunos',certificates:'Certificados',comments:'Comentários',notices:'Avisos',suggestions:'Sugestões',reports:'Relatórios e histórico',settings:'Configurações',media:'Biblioteca de imagens',exams:'Avaliações e questões',grants:'Bolsas e pagamentos'};
  const wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-wrap:wrap;gap:12px;margin:12px 0';
  const checks={};
  for(const [key,label] of Object.entries(names)){

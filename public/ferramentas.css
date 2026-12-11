@@ -797,3 +797,5 @@ footer {
     transition: none;
   }
 }
+
+.calc-note { border-inline-start: 2px solid #c4a469; padding-inline-start: .8rem; font-size: .94rem; }

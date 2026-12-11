@@ -1,7 +1,7 @@
 // Only explicitly public settings may leave the authenticated API.
 const PUBLIC_SETTING_KEYS=new Set(["heroTitle","heroText","aboutText","donationAccountUrl","certificateFee","heroImage","supportImage","brandName","brandMotto","heroEyebrow","heroPrimaryButton","heroSecondaryButton","heroFact1","heroFact2","heroFact3","introFact1","introFact2","introFact3","guidesEyebrow","guidesTitle","guidesDescription","topicsEyebrow","topicsTitle","topicsDescription","certEyebrow","certTitle","certDescription","certButton","certTelegramUrl","aboutEyebrow","aboutTitle","aboutText2","aboutButton","aboutImage","aboutMotto","supportEyebrow","supportTitle","supportDescription","supportNote","supportFinalNote","donationButton","footerMotto","footerDescription","footerSupport","footerTelegramLabel","footerTelegramUrl","brandImage","guidesImage","topicsImage","tradeEnabled","tradePremium1","tradePremium6","tradeDiamonds1k","tradeDiamonds5k","tradeDiamonds15k","tradeDiamonds50k","tradeTelegram","tradePromo","tradeAvailability"]);
 const FINANCIAL_SETTING_KEYS=new Set(["financeDonations","financeCertificates","financeSales"]);
-const ADMIN_PERMISSION_KEYS=['content','students','certificates','comments','notices','suggestions','reports','settings','media'];
+const ADMIN_PERMISSION_KEYS=['content','students','certificates','comments','notices','suggestions','reports','settings','media','exams','grants'];
 const adminOwner=u=>usernameKey(u?.username)==='victor velarian';
 async function adminPermissions(env,u){
  if(adminOwner(u))return Object.fromEntries(ADMIN_PERMISSION_KEYS.map(k=>[k,true]));
@@ -314,7 +314,7 @@ async function releaseMetadata(env,url){
  const metadata=env.WORKER_VERSION;
  const local=['localhost','127.0.0.1','[::1]'].includes(url.hostname)||
   /(?:^|-)local$/.test(env.ACADEMY_ENVIRONMENT??'');
- return {release:'2.0.0-rc.1',commit,publishedSha:metadata?.id&&!local?commit:null,
+ return {release:'2.1.0-rc.1',commit,publishedSha:metadata?.id&&!local?commit:null,
   workerVersionId:metadata?.id??null,versionCreatedAt:metadata?.timestamp??null,
   environment:env.ACADEMY_ENVIRONMENT??null,certificate:'imperial-pdf'};
 }
@@ -339,8 +339,273 @@ async function ensureUsageEvents(env){
   env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_academy_usage_time ON academy_usage_events(occurred_at)')
  ]);
 }
+const academicActive = "('requested','review','approved','scheduled','applying')";
+async function ensureAcademic(env){
+ const sql=[
+  `CREATE TABLE IF NOT EXISTS academic_policy (
+   id INTEGER PRIMARY KEY CHECK(id=1), exams INTEGER NOT NULL CHECK(exams IN (0,1)),
+   grants INTEGER NOT NULL CHECK(grants IN (0,1) AND grants<=exams),
+   paused INTEGER NOT NULL CHECK(paused IN (0,1)), budget INTEGER NOT NULL CHECK(budget>=0),
+   nationality TEXT NOT NULL, funding TEXT NOT NULL, regulation TEXT NOT NULL,
+   actor TEXT NOT NULL, reason TEXT NOT NULL, changed INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS academic_questions (
+   id TEXT PRIMARY KEY, lesson TEXT NOT NULL, prompt TEXT NOT NULL, answer TEXT NOT NULL,
+   difficulty TEXT NOT NULL CHECK(difficulty IN ('basic','intermediate','advanced')),
+   source TEXT NOT NULL, version INTEGER NOT NULL, active INTEGER NOT NULL CHECK(active IN (0,1)),
+   actor TEXT NOT NULL, reason TEXT NOT NULL, changed INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS academic_attempts (
+   id TEXT PRIMARY KEY, student TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN
+   ('requested','review','approved','scheduled','applying','completed','rejected','cancelled')),
+   curriculum TEXT NOT NULL, contact TEXT NOT NULL, availability TEXT NOT NULL,
+   schedule TEXT, questions TEXT, answers TEXT, score INTEGER CHECK(score BETWEEN 0 AND 12),
+   actor TEXT NOT NULL, reason TEXT NOT NULL, changed INTEGER NOT NULL, created INTEGER NOT NULL,
+   revision INTEGER NOT NULL DEFAULT 1)`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS academic_one_active ON academic_attempts(student) WHERE status IN ${academicActive}`,
+  'CREATE INDEX IF NOT EXISTS academic_attempts_student ON academic_attempts(student,created)',
+  `CREATE TABLE IF NOT EXISTS academic_grants (
+   id TEXT PRIMARY KEY, student TEXT NOT NULL UNIQUE, player TEXT NOT NULL UNIQUE,
+   value INTEGER NOT NULL CHECK(value IN (3000000,4000000,5000000)),
+   status TEXT NOT NULL CHECK(status IN ('pending','paid','cancelled')), reference TEXT UNIQUE,
+   paid_at INTEGER, actor TEXT NOT NULL, reason TEXT NOT NULL, changed INTEGER NOT NULL, created INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS academic_retry_reviews (
+   id TEXT PRIMARY KEY, attempt TEXT NOT NULL UNIQUE, actor TEXT NOT NULL,
+   reason TEXT NOT NULL, changed INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS academic_history (
+   sequence INTEGER PRIMARY KEY, entity TEXT NOT NULL, record TEXT NOT NULL, state TEXT NOT NULL,
+   actor TEXT NOT NULL, reason TEXT NOT NULL, changed INTEGER NOT NULL, revision INTEGER)`
+ ];
+ for(const [entity,key,state,revision] of [
+  ['academic_policy','id',"'configuração'",'NULL'],
+  ['academic_questions','id','CAST(NEW.active AS TEXT)','NEW.version'],
+  ['academic_attempts','id','NEW.status','NEW.revision'],
+  ['academic_grants','id','NEW.status','NULL']
+ ]){
+  for(const verb of ['INSERT','UPDATE'])sql.push(`CREATE TRIGGER IF NOT EXISTS ${entity}_audit_${verb}
+   AFTER ${verb} ON ${entity} BEGIN
+    INSERT INTO academic_history(entity,record,state,actor,reason,changed,revision)
+    VALUES('${entity}',NEW.${key},${state},NEW.actor,NEW.reason,NEW.changed,${revision});
+   END`);
+ }
+ await env.DB.batch(sql.map(statement=>env.DB.prepare(statement)));
+}
+function scoreAcademic(score){
+ if(!Number.isInteger(score)||score<0||score>12)return null;
+ const [classification,value]=score===12?['Excelência acadêmica',5000000]:
+  score>=10?['Alto desempenho',4000000]:score>=8?['Aprovação',3000000]:
+  score>=5?['Recuperação',0]:['Reprovação',0];
+ return {score,percent:Math.round(score*10000/12)/100,classification,value};
+}
+const academicText=(v,max)=>typeof v==='string'&&v.trim().length<=max?v.trim():'';
+const academicId=v=>typeof v==='string'&&/^[0-9a-f-]{36}$/.test(v);
+async function academicEligibility(env,req,student){
+ const catalog=await publishedCurriculum(env,req);
+ const keys=catalog.keys;
+ const progress=await env.DB.prepare('SELECT lesson_key FROM student_progress WHERE user_id=?').bind(student).all();
+ const completed=progress.results.filter(row=>keys.includes(row.lesson_key)).length;
+ return {keys,version:await sha(JSON.stringify(catalog.topics)),total:keys.length,completed,eligible:keys.length>0&&completed===keys.length};
+}
+async function academicApi(req,env,url,user,permissions){
+ const {pathname:path}=url;
+ const method=req.method;
+ const student=path==='/api/student/academic';
+ const finance=path==='/api/admin/academic/finance';
+ const questions=path==='/api/admin/academic/questions';
+ const history=path==='/api/admin/academic/history';
+ if(!student&&!finance&&!questions&&!history&&path!=='/api/admin/academic')return fail('Rota inexistente.',404);
+ if(!user)return fail('Entre na sua conta.',401);
+ if(!student&&!(history?(permissions.exams||permissions.grants):finance?permissions.grants:permissions.exams)){
+  return fail('Sem permissão para este módulo.',403);
+ }
+ if(!['GET','POST'].includes(method)||history&&method!=='GET')return fail('Método inválido.',405);
+ await ensureAcademic(env);
+ const db=env.DB;
+ const policy=await db.prepare('SELECT * FROM academic_policy WHERE id=1').first();
+ if(student&&method==='GET'){
+  const {results}=await db.prepare('SELECT id,status,schedule,score,created,changed FROM academic_attempts WHERE student=? ORDER BY created DESC').bind(user.id).all();
+  const grant=await db.prepare('SELECT value,status,paid_at,changed FROM academic_grants WHERE student=?').bind(user.id).first();
+  const grantHistory=grant?(await db.prepare(`SELECT h.state,h.changed
+   FROM academic_history h JOIN academic_grants g ON g.id=h.record
+   WHERE h.entity='academic_grants' AND g.student=? ORDER BY h.sequence DESC`).bind(user.id).all()).results:[];
+  return json({enabled:!!policy?.exams,grantsEnabled:!!policy?.grants,grantHistory,
+   eligibility:policy?.exams?await academicEligibility(env,req,user.id):null,grant,
+   attempts:results.map(a=>{
+    const schedule=a.schedule?JSON.parse(a.schedule):null;
+    const result=a.score===null?null:scoreAcademic(a.score);
+    return {...a,schedule,result:result?{score:result.score,percent:result.percent,classification:result.classification,
+     calculated:policy?.grants?result.value:null}:null};
+   })});
+ }
+ if(history){
+  const id=url.searchParams.get('id');
+  const entity=url.searchParams.get('entity');
+  if(!academicId(id)||!(entity==='academic_grants'?permissions.grants:
+   ['academic_attempts','academic_questions'].includes(entity)&&permissions.exams))return fail('Histórico indisponível.',403);
+  const {results}=await db.prepare('SELECT * FROM academic_history WHERE entity=? AND record=? ORDER BY sequence DESC').bind(entity,id).all();
+  return json({items:results});
+ }
+ if(method==='GET'){
+  if(questions){
+   const {results}=await db.prepare('SELECT * FROM academic_questions ORDER BY changed DESC').all();
+   return json({items:results});
+  }
+  const filter=(url.searchParams.get('student')??'').slice(0,100);
+  const status=(url.searchParams.get('status')??'').slice(0,20);
+  const from=Number(url.searchParams.get('from')??0);
+  const until=Number(url.searchParams.get('until')??Date.now()+1);
+  if(!Number.isSafeInteger(from)||!Number.isSafeInteger(until)||until<=from)return fail('Período inválido.');
+  if(finance){
+   const args=[from,until,filter,filter];
+   const [attempts,grants,totals]=await Promise.all([
+    db.prepare(`SELECT a.id,a.student,u.username,a.status,a.score,a.created FROM academic_attempts a
+     LEFT JOIN users u ON u.id=a.student WHERE a.created>=? AND a.created<?
+     AND (?='' OR instr(lower(coalesce(u.username,a.student)),lower(?))>0) ORDER BY a.created DESC`).bind(...args).all(),
+    db.prepare(`SELECT g.*,u.username FROM academic_grants g LEFT JOIN users u ON u.id=g.student
+     WHERE g.created>=? AND g.created<? AND (?='' OR instr(lower(coalesce(u.username,g.student)),lower(?))>0)
+     AND (?='' OR g.status=?) ORDER BY g.created DESC`).bind(...args,status,status).all(),
+    db.prepare("SELECT status,SUM(value) AS value FROM academic_grants GROUP BY status").all()
+   ]);
+   const outstanding=attempts.results.filter(a=>a.status==='completed'&&a.score>=8);
+   const spent=totals.results.filter(x=>x.status!=='cancelled').reduce((total,x)=>total+x.value,0);
+   return json({policy,attempts:attempts.results,eligible:outstanding,items:grants.results,totals:totals.results,spent});
+  }
+  const {results}=await db.prepare(`SELECT a.*,u.username FROM academic_attempts a LEFT JOIN users u ON u.id=a.student
+   WHERE a.created>=? AND a.created<? AND (?='' OR instr(lower(coalesce(u.username,a.student)),lower(?))>0)
+   AND (?='' OR a.status=?) ORDER BY a.created DESC LIMIT 200`).bind(from,until,filter,filter,status,status).all();
+  return json({enabled:!!policy?.exams,items:results});
+ }
+ const b=await body(req);
+ if(!b||typeof b!=='object')return fail('Dados inválidos.');
+ const now=Date.now(), actor=user.id;
+ if(student){
+  if(!policy?.exams)return fail('Avaliações desativadas.',409);
+  const contact=academicText(b.contact,120),availability=academicText(b.availability,300);
+  if(!contact||!availability)return fail('Informe contato e disponibilidade.');
+  const snapshot=await academicEligibility(env,req,user.id);
+  if(!snapshot.eligible)return fail('Conclua todas as aulas obrigatórias.',409);
+  const id=random();
+  const {meta}=await db.prepare(`INSERT OR IGNORE INTO academic_attempts
+   (id,student,status,curriculum,contact,availability,actor,reason,changed,created)
+   SELECT ?,?,'requested',?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM academic_policy WHERE exams=1)
+   AND NOT EXISTS(SELECT 1 FROM academic_attempts WHERE student=?)`).bind(id,user.id,JSON.stringify(snapshot),
+   contact,availability,actor,'Solicitação',now,now,user.id).run();
+  return meta.changes?json({id},201):fail('Já existe uma solicitação. Novas tentativas aguardam regulamentação.',409);
+ }
+ const reason=academicText(b.reason,800);
+ if(!reason)return fail('Informe a justificativa.');
+ if(finance&&b.action==='policy'){
+  const regulation=academicText(b.regulation,500),funding=academicText(b.funding,300),nationality=b.nationality;
+  if(!adminOwner(user))return fail('Apenas o proprietário configura o programa.',403);
+  if(!['exams','grants','paused'].every(k=>typeof b[k]==='boolean')||
+   !['all','kingdom'].includes(nationality)||!Number.isSafeInteger(b.budget)||b.budget<0||
+   b.exams&&!regulation||b.grants&&(!b.exams||!funding||!b.budget))return fail('Confira regulamento, público, financiamento e orçamento.');
+  await db.prepare(`INSERT INTO academic_policy VALUES(1,?,?,?,?,?,?,?,?,?,?)
+   ON CONFLICT(id) DO UPDATE SET exams=excluded.exams,grants=excluded.grants,paused=excluded.paused,
+   budget=excluded.budget,nationality=excluded.nationality,funding=excluded.funding,
+   regulation=excluded.regulation,actor=excluded.actor,reason=excluded.reason,changed=excluded.changed`)
+   .bind(+b.exams,+b.grants,+b.paused,b.budget,nationality,funding,regulation,actor,reason,now).run();
+  return json({ok:true});
+ }
+ if(questions){
+  const lesson=academicText(b.lesson,20),prompt=academicText(b.prompt,2000),
+   answer=academicText(b.answer,2000),source=academicText(b.source,500);
+  const difficulty=b.difficulty,active=b.active===true;
+  if(!prompt||!answer||!source||!['basic','intermediate','advanced'].includes(difficulty)||
+   typeof b.active!=='boolean'||active&&b.reviewed!==true||
+   !(await publishedCurriculum(env,req)).keys.includes(lesson))return fail('Confira a aula pública, a fonte e a revisão humana.');
+  if(b.id){
+   if(!academicId(b.id)||!Number.isInteger(b.version))return fail('Versão inválida.');
+   const {meta}=await db.prepare(`UPDATE academic_questions SET lesson=?,prompt=?,answer=?,difficulty=?,source=?,
+    active=?,version=version+1,actor=?,reason=?,changed=? WHERE id=? AND version=?`)
+    .bind(lesson,prompt,answer,difficulty,source,+active,actor,reason,now,b.id,b.version).run();
+   return meta.changes?json({ok:true}):fail('A questão foi alterada. Atualize a lista.',409);
+  }
+  await db.prepare('INSERT INTO academic_questions VALUES(?,?,?,?,?,?,1,?,?,?,?)')
+   .bind(random(),lesson,prompt,answer,difficulty,source,+active,actor,reason,now).run();
+  return json({ok:true},201);
+ }
+ if(!academicId(b.id))return fail('Identificador inválido.');
+ if(finance){
+  if(b.action==='authorize'){
+   const player=academicText(b.player,120).normalize('NFKC').toLowerCase();
+   const attempt=await db.prepare("SELECT student,score FROM academic_attempts WHERE id=? AND status='completed'").bind(b.id).first();
+   const value=scoreAcademic(attempt?.score)?.value;
+   if(!player||b.verified!==true||!value||!policy?.grants||
+    policy.nationality==='kingdom'&&b.citizenshipVerified!==true)return fail('Verifique o jogador, a elegibilidade e o programa.');
+   const {meta}=await db.prepare(`INSERT OR IGNORE INTO academic_grants
+    (id,student,player,value,status,actor,reason,changed,created)
+    SELECT ?,?,?,?,'pending',?,?,?,? FROM academic_policy WHERE id=1 AND grants=1 AND paused=0
+    AND nationality=? AND ?+coalesce((SELECT sum(value) FROM academic_grants WHERE status!='cancelled'),0)<=budget`)
+    .bind(b.id,attempt.student,player,value,actor,reason,now,now,policy.nationality,value).run();
+   return meta.changes?json({ok:true}):fail('Prêmio já registrado, orçamento insuficiente ou concessões pausadas.',409);
+  }
+  if(b.action==='correct'){
+   const {meta}=await db.prepare(`UPDATE academic_grants SET actor=?,reason=?,changed=?
+    WHERE id=? AND status='paid'`).bind(actor,'Retificação: '+reason,now,b.id).run();
+   return meta.changes?json({ok:true}):fail('Pagamento registrado não encontrado.',409);
+  }
+  if(!['pay','cancel'].includes(b.action))return fail('Ação financeira inválida.');
+  const paid=b.action==='pay',reference=academicText(b.reference,120),paidAt=b.paidAt;
+  if(paid&&(!reference||!Number.isSafeInteger(paidAt)||paidAt<=0||paidAt>now))return fail('Informe referência e data do pagamento manual.');
+  const {meta}=await db.prepare(`UPDATE OR IGNORE academic_grants SET status=?,reference=?,paid_at=?,actor=?,reason=?,changed=?
+   WHERE id=? AND status='pending'`).bind(paid?'paid':'cancelled',paid?reference:null,paid?paidAt:null,actor,reason,now,b.id).run();
+  return meta.changes?json({ok:true}):fail('Pagamento ou situação já registrados.',409);
+ }
+ const attempt=await db.prepare('SELECT * FROM academic_attempts WHERE id=?').bind(b.id).first();
+ if(!attempt)return fail('Avaliação inexistente.',404);
+ if(b.action==='retry-review'){
+  if(!['completed','cancelled','rejected'].includes(attempt.status)||attempt.score>=8)return fail('Tentativa inelegível.',409);
+  const {meta}=await db.prepare('INSERT OR IGNORE INTO academic_retry_reviews VALUES(?,?,?,?,?)')
+   .bind(random(),attempt.id,actor,reason,now).run();
+  return meta.changes?json({pendingRegulation:true},201):fail('Autorização individual já registrada.',409);
+ }
+ if(b.action==='retry')return fail('Novas tentativas e recuperação aguardam regulamentação.',409);
+ if(b.revision!==attempt.revision)return fail('Avaliação atualizada. Recarregue.',409);
+ const transitions={
+  review:[['requested'],'review'],approve:[['review'],'approved'],reject:[['review'],'rejected'],
+  schedule:[['approved','scheduled'],'scheduled'],start:[['scheduled'],'applying'],
+  finish:[['applying'],'completed'],cancel:[['requested','review','approved','scheduled','applying'],'cancelled']
+ };
+ const transition=Object.hasOwn(transitions,b.action)?transitions[b.action]:null;
+ if(!transition?.[0].includes(attempt.status))return fail('Transição inválida.',409);
+ if(!policy?.exams&&b.action!=='cancel')return fail('Avaliações desativadas.',409);
+ let schedule=attempt.schedule, selected=attempt.questions, answers=null, score=null;
+ if(b.action==='approve'&&!(await academicEligibility(env,req,attempt.student)).eligible)return fail('O currículo vigente ainda não foi concluído.',409);
+ if(b.action==='schedule'){
+  const examiner=academicText(b.examiner,100),timezone=academicText(b.timezone,80);
+  const channels=['telegram','whatsapp','ligacao','mensagens'];
+  try{new Intl.DateTimeFormat('pt-BR',{timeZone:timezone})}catch{return fail('Fuso inválido.');}
+  if(!examiner||!channels.includes(b.channel)||!Number.isSafeInteger(b.at)||b.at<=now||
+   b.deadline!=null&&(!Number.isSafeInteger(b.deadline)||b.deadline<=0||b.channel!=='mensagens'))return fail('Confira examinador, horário, canal e prazo.');
+  schedule=JSON.stringify({examiner,timezone,channel:b.channel,at:b.at,deadline:b.deadline??null});
+ }
+ if(b.action==='start'){
+  const {keys}=await publishedCurriculum(env,req);
+  const {results}=await db.prepare('SELECT * FROM academic_questions WHERE active=1 ORDER BY random()').all();
+  const available=results.filter(q=>keys.includes(q.lesson));
+  const ids=b.questionIds??available.slice(0,12).map(q=>q.id);
+  if(!Array.isArray(ids)||ids.length!==12||new Set(ids).size!==12||!ids.every(id=>available.some(q=>q.id===id)))return fail('Selecione 12 questões distintas, publicadas e revisadas.');
+  selected=JSON.stringify(ids.map(id=>available.find(q=>q.id===id)));
+ }
+ if(b.action==='finish'){
+  if(!Array.isArray(b.answers)||b.answers.length!==12||
+   !b.answers.every(a=>a&&typeof a.correct==='boolean'&&(a.note===undefined||
+    typeof a.note==='string'&&a.note.length<=500)))return fail('Registre as 12 correções.');
+  answers=JSON.stringify(b.answers.map(a=>({correct:a.correct,note:academicText(a.note,500)})));
+  score=b.answers.filter(a=>a.correct).length;
+ }
+ const {meta}=await db.prepare(`UPDATE academic_attempts SET status=?,schedule=?,questions=?,answers=?,score=?,
+  actor=?,reason=?,changed=?,revision=revision+1 WHERE id=? AND revision=?
+  AND (?='cancelled' OR EXISTS(SELECT 1 FROM academic_policy WHERE exams=1))`)
+  .bind(transition[1],schedule,selected,answers,score,actor,reason,now,b.id,b.revision,transition[1]).run();
+ return meta.changes?json({ok:true}):fail('Avaliação atualizada. Recarregue.',409);
+}
 async function api(req,env,url){const path=url.pathname,method=req.method;
  if(method!=='GET'&&!originOK(req))return fail('Origem não autorizada.',403);
+ if(path==='/api/academic/program'&&method==='GET'){
+  const table=await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='academic_policy'").first();
+  const policy=table?await env.DB.prepare('SELECT exams,grants,paused FROM academic_policy WHERE id=1').first():null;
+  return json({exams:!!policy?.exams,grants:!!policy?.grants&&!policy.paused});
+ }
  if(path==='/api/release'&&method==='GET')return json(await releaseMetadata(env,url));
  if(path==='/api/curriculum'&&method==='GET')return json(await publishedCurriculum(env,req));
  if(path==='/api/sponsor-plans'&&method==='GET')return json({plans:await sponsorPlans(env)});
@@ -442,6 +707,7 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
    return json({ok:true},200,{'set-cookie':studentCookie('',0)});
   }
   const u=await student();if(!u)return fail('Entre na sua conta para salvar o progresso.',401);
+  if(path==='/api/student/academic')return academicApi(req,env,url,await student(),{});
   if(path==='/api/student/certificate-eligibility'&&method==='GET'){await env.DB.prepare('CREATE TABLE IF NOT EXISTS student_progress (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, lesson_key TEXT NOT NULL, completed_at INTEGER NOT NULL, PRIMARY KEY(user_id,lesson_key))').run();return json(await certificateEligibility(env,u.id))}
   if(path==='/api/student/hub'&&method==='GET'){await ensureHub(env);const messages=await env.DB.prepare('SELECT id,kind,body,status,reply,created_at AS createdAt FROM academy_messages WHERE user_id=? ORDER BY created_at DESC LIMIT 30').bind(u.id).all();const cert=await env.DB.prepare('SELECT code,status,created_at AS createdAt,updated_at AS updatedAt FROM academy_certificates WHERE user_id=?').bind(u.id).first();await ensureCertificateImages(env);const img=await env.DB.prepare('SELECT user_id FROM academy_certificate_images WHERE user_id=?').bind(u.id).first();return json({messages:messages.results||[],certificate:cert?{...cert,hasImage:!!img||cert.status==='approved',generated:!img&&cert.status==='approved'}:null})}
   if(path==='/api/student/hub'&&method==='POST'){
@@ -537,6 +803,7 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
  }
  const user=await current(req,env);if(!user||user.role!=='admin')return fail('Acesso restrito ao administrador.',403);
  const permissions=await adminPermissions(env,user);
+ if(path==='/api/admin/academic'||path.startsWith('/api/admin/academic/'))return academicApi(req,env,url,user,permissions);
  if(path==='/api/admin/sponsor-plans'&&method==='PUT'){if(!permissions.settings)return fail('Sem permissão.',403);const b=await body(req),plans={};for(const tier of Object.keys(SPONSOR_DEFAULT_PLANS)){const price=Number(b?.[tier]?.price),days=Number(b?.[tier]?.days);if(!Number.isFinite(price)||price<0||price>1000000||!Number.isInteger(days)||days<1||days>365)return fail('Informe preços válidos e vigência de 1 a 365 dias.',400);plans[tier]={price,days}}await env.DB.prepare("INSERT INTO settings(key,value) VALUES('sponsor_plans',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify(plans)).run();return json({plans})}
  if(path==='/api/admin/sponsors'&&method==='GET'){if(!permissions.settings)return fail('Sem permissão.',403);return json({items:await readSponsors(env,true)})}
  if(path==='/api/admin/sponsors'&&method==='POST'){if(!permissions.settings)return fail('Sem permissão.',403);await ensureSponsors(env);const b=await body(req),name=String(b?.name||'').trim(),tier=String(b?.tier||''),imageUrl=sponsorSafeUrl(b?.imageUrl,true),targetUrl=sponsorSafeUrl(b?.targetUrl),startsAt=Number(b?.startsAt),id=String(b?.id||'');if(name.length<2||name.length>100||!['apoiador','patrocinador','master'].includes(tier)||!Number.isSafeInteger(startsAt)||startsAt<1700000000000||startsAt>4102444800000||String(b?.imageUrl||'').trim()!==imageUrl||String(b?.targetUrl||'').trim()!==targetUrl||!imageUrl||(tier!=='apoiador'&&!targetUrl))return fail('Dados inválidos: informe nome, imagem interna /media/ ou URL HTTPS e link HTTPS para os planos com link.');const plans=await sponsorPlans(env);const duration=plans[tier].days;const endsAt=startsAt+duration*86400000;if(id){const old=await env.DB.prepare('SELECT id FROM academy_sponsors WHERE id=?').bind(id).first();if(!old)return fail('Patrocinador não encontrado.',404);await env.DB.prepare('UPDATE academy_sponsors SET name=?,tier=?,image_url=?,target_url=?,starts_at=?,ends_at=? WHERE id=?').bind(name,tier,imageUrl,targetUrl,startsAt,endsAt,id).run()}else await env.DB.prepare('INSERT INTO academy_sponsors(id,name,tier,image_url,target_url,starts_at,ends_at,created_at) VALUES(?,?,?,?,?,?,?,?)').bind(random(),name,tier,imageUrl,targetUrl,startsAt,endsAt,Date.now()).run();return json({ok:true})}
@@ -560,7 +827,7 @@ async function api(req,env,url){const path=url.pathname,method=req.method;
 
  if(path==='/api/admin/administrators'&&method==='GET'){if(!adminOwner(user))return fail('Acesso exclusivo do administrador principal.',403);const rows=await env.DB.prepare("SELECT id,username FROM users WHERE role='admin' ORDER BY username").all();const items=await Promise.all((rows.results||[]).map(async u=>({...u,permissions:await adminPermissions(env,u),owner:adminOwner(u)})));return json({items,permissionKeys:ADMIN_PERMISSION_KEYS})}
  if(path==='/api/admin/administrators'&&method==='POST'){if(usernameKey(user.username)!==usernameKey('Victor Velarian'))return fail('Somente o administrador principal pode gerenciar administradores.',403);const b=await body(req);const name=normalize(b?.username),password=b?.password;if(!validName(name)||typeof password!=='string'||password.length<6||password.length>128)return fail('Informe nome válido e senha de 6 a 128 caracteres.');if(await env.DB.prepare('SELECT id FROM users WHERE username_key=?').bind(usernameKey(name)).first())return fail('Nome de usuário já cadastrado.',409);const salt=token(),hash=await derive(password,salt);try{await env.DB.prepare("INSERT INTO users(id,username,username_key,password_hash,salt,iterations,role) VALUES(?,?,?,?,?,?,'admin')").bind(random(),name,usernameKey(name),hash,salt,iter).run()}catch(e){if(/UNIQUE|CONSTRAINT/i.test(String(e.message)))return fail('Nome já cadastrado.',409);throw e}await hubLog(env,user.id,user.username,'admin_created',name);return json({ok:true},201)}
- if(path.startsWith('/api/admin/administrators/')&&method==='PUT'){if(!adminOwner(user))return fail('Acesso exclusivo do administrador principal.',403);const id=path.split('/').pop();const target=await env.DB.prepare("SELECT id,username FROM users WHERE id=? AND role='admin'").bind(id).first();if(!target)return fail('Administrador não encontrado.',404);if(adminOwner(target))return fail('Não é permitido restringir o administrador principal.',403);const b=await body(req);if(!b||typeof b.permissions!=='object'||!b.permissions||Array.isArray(b.permissions)||Object.keys(b.permissions).some(k=>!ADMIN_PERMISSION_KEYS.includes(k))||ADMIN_PERMISSION_KEYS.some(k=>typeof b.permissions[k]!=='boolean'))return fail('Permissões inválidas.',400);await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('admin_permissions:'+id,JSON.stringify(b.permissions)).run();await hubLog(env,user.id,user.username,'admin_permissions_updated',target.username);return json({ok:true,permissions:b.permissions})}
+ if(path.startsWith('/api/admin/administrators/')&&method==='PUT'){if(!adminOwner(user))return fail('Acesso exclusivo do administrador principal.',403);const id=path.split('/').pop();const target=await env.DB.prepare("SELECT id,username FROM users WHERE id=? AND role='admin'").bind(id).first();if(!target)return fail('Administrador não encontrado.',404);if(adminOwner(target))return fail('Não é permitido restringir o administrador principal.',403);const b=await body(req);if(!b||typeof b.permissions!=='object'||!b.permissions||Array.isArray(b.permissions)||Object.keys(b.permissions).some(k=>!ADMIN_PERMISSION_KEYS.includes(k))||Object.values(b.permissions).some(v=>typeof v!=='boolean'))return fail('Permissões inválidas.',400);await env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('admin_permissions:'+id,JSON.stringify(Object.fromEntries(ADMIN_PERMISSION_KEYS.map(k=>[k,b.permissions[k]===true])))).run();await hubLog(env,user.id,user.username,'admin_permissions_updated',target.username);return json({ok:true,permissions:b.permissions})}
  if(path.startsWith('/api/admin/administrators/')&&method==='DELETE'){if(usernameKey(user.username)!==usernameKey('Victor Velarian'))return fail('Somente o administrador principal pode gerenciar administradores.',403);const id=path.split('/').pop();if(!/^[a-f0-9-]{36}$/.test(id))return fail('Identificador inválido.');const target=await env.DB.prepare("SELECT username FROM users WHERE id=? AND role='admin'").bind(id).first();if(!target)return fail('Administrador não encontrado.',404);if(usernameKey(target.username)===usernameKey('Victor Velarian')||id===user.id)return fail('Não é permitido remover o administrador principal.',403);await env.DB.batch([env.DB.prepare('DELETE FROM sessions WHERE user_id=?').bind(id),env.DB.prepare("DELETE FROM users WHERE id=? AND role='admin'").bind(id)]);await hubLog(env,user.id,user.username,'admin_removed',target.username);return json({ok:true})}
  if(path==='/api/admin/certificate-template'&&method==='GET'){await env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_certificate_template (id INTEGER PRIMARY KEY CHECK(id=1), mime TEXT NOT NULL, data BLOB NOT NULL, filename TEXT NOT NULL, updated_at INTEGER NOT NULL)").run();const item=await env.DB.prepare('SELECT filename,updated_at FROM academy_certificate_template WHERE id=1').first();return json({template:item||null})}
  if(path==='/api/admin/certificate-template'&&method==='POST'){const form=await req.formData(),file=form.get('file');if(!(file instanceof File)||file.type!=='application/pdf'||file.size<1||file.size>5*1024*1024)return fail('Selecione um PDF de até 5 MB.');const bytes=await file.arrayBuffer();if(new TextDecoder().decode(bytes.slice(0,5))!=='%PDF-')return fail('O arquivo não parece ser um PDF válido.');await env.DB.prepare("CREATE TABLE IF NOT EXISTS academy_certificate_template (id INTEGER PRIMARY KEY CHECK(id=1), mime TEXT NOT NULL, data BLOB NOT NULL, filename TEXT NOT NULL, updated_at INTEGER NOT NULL)").run();await env.DB.prepare('INSERT INTO academy_certificate_template(id,mime,data,filename,updated_at) VALUES(1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET mime=excluded.mime,data=excluded.data,filename=excluded.filename,updated_at=excluded.updated_at').bind('application/pdf',bytes,String(file.name).slice(0,120),Date.now()).run();return json({ok:true})}
