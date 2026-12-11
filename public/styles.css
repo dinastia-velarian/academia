@@ -2977,3 +2977,14 @@ body[data-admin-page="true"] main {
   object-position: center;
   background: #17191d;
 }
+
+/* Academia 2.1 */
+.academic-form { display: grid; gap: .65rem; margin-block: 1rem; max-width: 45rem; }
+.academic-form label { display: grid; gap: .3rem; }
+.academic-form label:has(input[type="checkbox"]) { display: flex; align-items: baseline; gap: .7rem; }
+.academic-form input:not([type="checkbox"]), .academic-form textarea, .academic-form select { min-width: 0; width: 100%; }
+[hidden][data-student-view], #academicAdmin[hidden] { display: none !important; }
+#academicAdmin, .academic-public { overflow-wrap: anywhere; }
+#academicAdmin .hub-card + .hub-card { margin-top: 1rem; }
+.student-quick-nav { flex-wrap: wrap; }
+.student-quick-nav button:focus-visible, #academicAdmin :focus-visible { outline: 2px solid #edcc82; outline-offset: 3px; }

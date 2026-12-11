@@ -4,10 +4,14 @@ const $=id=>document.getElementById(id);
 let user=null,completed=new Set(),curriculum=null,certificateEligibility=null;
 function organizeStudentDashboard(){
  const dashboard=$('studentDashboard');if(!dashboard||dashboard.dataset.organized)return;
- const views={study:$('studentViewStudy'),certificate:$('studentViewCertificate'),community:$('studentViewCommunity'),account:$('studentViewAccount')};
+ const views={study:$('studentViewStudy'),lessons:$('studentViewLessons'),progress:$('studentViewProgress'),exam:$('studentViewExam'),grant:$('studentViewGrant'),certificate:$('studentViewCertificate'),community:$('studentViewCommunity'),account:$('studentViewAccount')};
  if(Object.values(views).some(x=>!x))return;
  const move=(selector,to)=>{const node=dashboard.querySelector(selector);if(node)views[to].appendChild(node)};
- ['.student-dash-hero','.student-overview-label','.student-dash-stats','#studentStats','.student-track','.student-lessons-heading','#studentCourseList'].forEach(x=>move(x,'study'));
+ move('.student-dash-hero','study');
+ for(const node of ['.student-overview-label','.student-dash-stats','#studentStats','.student-track'])move(node,'progress');
+ for(const node of ['.student-lessons-heading','#studentCourseList'])move(node,'lessons');
+ const summary=document.createElement('p');summary.id='academicOverviewProgress';views.study.append(summary);
+ const lessonsLink=document.createElement('a');lessonsLink.href='#studentLessonsHeading';lessonsLink.textContent='Abrir minhas aulas';views.study.append(lessonsLink);
  move('.student-certificate','certificate');
 
  const hub=$('studentHubExtras');
@@ -20,8 +24,8 @@ function organizeStudentDashboard(){
  nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Áreas de Minha Academia');
  for(const button of nav.querySelectorAll('[data-student-view]')){const name=button.dataset.studentView;button.id='studentTab-'+name;button.setAttribute('role','tab');button.removeAttribute('aria-pressed');button.setAttribute('aria-controls',views[name].id);views[name].setAttribute('role','tabpanel');views[name].setAttribute('aria-labelledby',button.id)}
  const select=name=>{if(!views[name])return;for(const [key,view]of Object.entries(views))view.hidden=key!==name;nav.querySelectorAll('[data-student-view]').forEach(button=>{const active=button.dataset.studentView===name;button.classList.toggle('is-active',active);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1})};
- nav.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;const tabs=[...nav.querySelectorAll('[data-student-view]')],index=tabs.indexOf(document.activeElement);if(index<0)return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;select(tabs[next].dataset.studentView);tabs[next].focus()});
- nav.addEventListener('click',event=>{const button=event.target.closest('[data-student-view]');if(button)select(button.dataset.studentView)});
+ nav.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;const tabs=[...nav.querySelectorAll('[data-student-view]:not([hidden])')],index=tabs.indexOf(document.activeElement);if(index<0)return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;select(tabs[next].dataset.studentView);tabs[next].focus()});
+ nav.addEventListener('click',event=>{const button=event.target.closest('[data-student-view]');if(button){select(button.dataset.studentView);if(['exam','grant'].includes(button.dataset.studentView))window.refreshAcademicStudent?.(!!user)}});
  dashboard.addEventListener('click',event=>{const link=event.target.closest('a[href^="#student"]');if(!link)return;const id=link.getAttribute('href').slice(1);const target=document.getElementById(id);if(!target)return;for(const [name,view]of Object.entries(views))if(view.contains(target)){event.preventDefault();select(name);nav.querySelector('[data-student-view='+name+']')?.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'smooth'});break}});
  dashboard.dataset.organized='true';select('study');window.academiaSelectStudentView=select;
 }
@@ -32,13 +36,13 @@ window.addEventListener('hashchange',route);route();
 async function api(path,method='GET',data){const r=await fetch('/api/student/'+path,{method,credentials:'same-origin',headers:data?{'content-type':'application/json'}:{},body:data?JSON.stringify(data):undefined});const b=await r.json();if(!r.ok)throw Error(b.error||'Erro na solicitação');return b}
 function message(t){$('studentMessage').textContent=t}
 function safeText(el,value){el.textContent=value}
-async function refresh(){try{const me=await api('me');user=me.user;completed=new Set();if(user){const [p,eligibility]=await Promise.all([api('progress'),api('certificate-eligibility')]);completed=new Set((p.items||[]).map(x=>x.lesson_key));certificateEligibility=eligibility}else certificateEligibility=null;}catch(e){message('Não foi possível carregar sua conta: '+e.message)}await refreshCurriculum();render();window.academiaRefreshStudentHub?.()}
+async function refresh(){try{const me=await api('me');user=me.user;completed=new Set();if(user){const [p,eligibility]=await Promise.all([api('progress'),api('certificate-eligibility')]);completed=new Set((p.items||[]).map(x=>x.lesson_key));certificateEligibility=eligibility}else certificateEligibility=null;}catch(e){message('Não foi possível carregar sua conta: '+e.message)}await refreshCurriculum();render();window.academiaRefreshStudentHub?.();window.refreshAcademicStudent?.(!!user)}
 function visibleCourses(){const available=typeof courses!=='undefined'?courses:window.courses;return Array.isArray(available)?available.map((c,i)=>({c,i})).filter(x=>[0,1,2,4,5,8].includes(x.i)):[]}
 async function refreshCurriculum(){try{const catalog=await fetch('/api/curriculum').then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()});curriculum=catalog.topics.map(t=>({c:(typeof courses!=='undefined'?courses:window.courses)[t.topic],i:t.topic,lessons:t.lessons}));}catch{curriculum=[];message('Catálogo indisponível. Atualize a página para tentar novamente.')}}
 function activeCourses(){return curriculum||visibleCourses().map(({c,i})=>({c,i,lessons:c.lessons.map((title,index)=>({title,index}))}))}
 function total(){return activeCourses().reduce((n,x)=>n+x.lessons.length,0)}
 
-function render(){root.classList.toggle('is-authenticated',!!user); $('studentAuth').hidden=!!user;$('studentDashboard').hidden=!user;$('studentLogout').hidden=!user;if(!user)return;
+function render(){Promise.resolve().then(()=>{const target=$('academicOverviewProgress');if(target)target.textContent=user?$('studentStats').textContent:''});root.classList.toggle('is-authenticated',!!user); $('studentAuth').hidden=!!user;$('studentDashboard').hidden=!user;$('studentLogout').hidden=!user;if(!user)return;
 safeText($('studentWelcome'),'Bem-vindo(a), '+user.username);if($('studentAccountName'))safeText($('studentAccountName'),'Jogador: '+user.username);
 const count=activeCourses().reduce((n,{lessons,i})=>n+lessons.filter(x=>completed.has('t'+i+'-l'+x.index)).length,0);
 safeText($('studentStats'),count+' de '+total()+' aulas concluídas · '+Math.round(100*count/Math.max(1,total()))+'% do conteúdo');

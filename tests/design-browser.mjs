@@ -145,6 +145,8 @@ try {
     });
     for (const name of [
       "study",
+      "lessons",
+      "progress",
       "certificate",
       "community",
       "account",
@@ -159,7 +161,7 @@ try {
   await studentPage.keyboard.press("ArrowRight");
   assert.equal(
     await studentPage
-      .locator("[data-student-view=certificate]")
+      .locator("[data-student-view=lessons]")
       .getAttribute("aria-selected"),
     "true",
   );
@@ -168,6 +170,7 @@ try {
     false,
   );
   await studentPage.locator("[data-student-view=study]").click();
+  await studentPage.locator("[data-student-view=lessons]").click();
   const before = h.db
     .prepare("SELECT COUNT(*) n FROM student_progress WHERE user_id=?")
     .get(student.id).n;
@@ -206,7 +209,7 @@ try {
     await screenshot(studentPage, "aluno-" + name);
   }
   pass(
-    "four student tabs, keyboard selection, single certificate action and persisted progress",
+    "student dashboard tabs, keyboard selection, single certificate action and persisted progress",
   );
 
   const calculators = await pageFor();
@@ -293,7 +296,7 @@ try {
     await adminPage.locator("[data-tab=certificateTemplate]").count(),
     0,
   );
-  assert.equal(await adminPage.locator(".admin-nav-group").count(), 5);
+  assert.equal(await adminPage.locator(".admin-nav-group").count(), 6);
   for (const tab of [
     "overview",
     "pages",
@@ -395,6 +398,27 @@ try {
   pass(
     "served administrative HTML, all grouped tools, reports, responsive drawer and keyboard focus trap",
   );
+  assert.equal((await h.request('/api/admin/academic/finance',{
+    cookie:admin.cookie,method:'POST',data:{action:'policy',exams:true,grants:true,paused:false,
+      budget:5000000,nationality:'all',funding:'QA',regulation:'QA fictício',reason:'Teste'},
+  })).status,200);
+  await studentPage.reload();
+  await studentPage.locator('[data-student-view=exam]').click();
+  await studentPage.getByRole('heading',{name:'Avaliação final',exact:true}).waitFor();
+  await audit(studentPage,'activated assessment');
+  await studentPage.locator('[data-student-view=grant]').click();
+  await studentPage.getByText('Nenhuma bolsa autorizada.').waitFor();
+  await audit(studentPage,'activated scholarships');
+  await adminPage.setViewportSize({width:1440,height:1000});
+  await adminPage.locator('[data-tab=academicExams]').click();
+  await adminPage.getByRole('heading',{name:'Banco privado de questões'}).waitFor();
+  await audit(adminPage,'academic exam administration');
+  await screenshot(adminPage,'admin-avaliacoes-desktop');
+  await adminPage.locator('[data-tab=academicFinance]').click();
+  await adminPage.getByRole('heading',{name:'Orçamento e acompanhamento'}).waitFor();
+  await audit(adminPage,'academic finance administration');
+  await screenshot(adminPage,'admin-bolsas-desktop');
+  pass('program activation exposes private student and administration panels');
   assert.deepEqual(errors, []);
   pass("no uncaught JavaScript errors across the three applications");
   console.log(
