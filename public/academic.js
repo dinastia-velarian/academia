@@ -107,6 +107,64 @@
    ['active','Questão ativa','checkbox',q.active],['reviewed','Confirmei a aula e a fonte','checkbox'],reason
   ],async data=>{await request('/api/admin/academic/questions',{...data,id:q.id,version:q.version});await openAdmin(selectedAdmin)});
  }
+ // Private files are parsed locally; only validated drafts go to the existing authenticated API.
+ function questionImport(host){
+  const box=card(host,'Importar banco privado (JSON)');
+  const label=node('label','Arquivo JSON de questões'),input=node('input');
+  input.type='file';input.accept='.json,application/json';label.append(input);
+  const prepare=node('button','Conferir arquivo'),commit=node('button','Importar rascunhos'),status=node('p');
+  prepare.type=commit.type='button';prepare.className=commit.className='secondary';
+  commit.disabled=true;status.setAttribute('role','status');
+  box.append(node('p','O arquivo permanece privado. Questões importadas ficam inativas, sem revisão ou ativação automática. Aulas ausentes e duplicidades são ignoradas.'),label,prepare,commit,status);
+  let pending=[],busy=false;
+  const key=q=>q.lesson+'\n'+q.prompt.trim().replace(/\s+/g,' ');
+  const validText=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;
+  input.onchange=()=>{pending=[];commit.disabled=true;status.textContent='Confira o arquivo antes de importar.'};
+  prepare.onclick=async()=>{
+   if(busy)return;
+   busy=true;prepare.disabled=input.disabled=commit.disabled=true;pending=[];
+   try{
+    const file=input.files[0];
+    if(!file||file.size>1048576)throw Error('Escolha um JSON de até 1 MB.');
+    const raw=JSON.parse(await file.text()),rows=Array.isArray(raw)?raw:raw?.items;
+    if(!Array.isArray(rows)||!rows.length||rows.length>500)throw Error('O arquivo deve conter de 1 a 500 questões.');
+    const [catalog,existing]=await Promise.all([request('/api/curriculum'),request('/api/admin/academic/questions')]);
+    const allowed=new Set(catalog.keys),seen=new Set(existing.items.map(key));
+    let invalid=0,missing=0,duplicate=0;
+    for(const row of rows){
+     const q=row?.payload??row;
+     if(!q||!validText(q.lesson,20)||!validText(q.prompt,2000)||!validText(q.answer,2000)||!validText(q.source,500)||
+        !['basic','intermediate','advanced'].includes(q.difficulty)){invalid++;continue}
+     const draft={lesson:q.lesson.trim(),prompt:q.prompt.trim(),answer:q.answer.trim(),difficulty:q.difficulty,source:q.source.trim(),
+       active:false,reviewed:false,reason:'Importação privada em rascunho; aguarda revisão humana.'};
+     if(!allowed.has(draft.lesson)){missing++;continue}
+     const fingerprint=key(draft);
+     if(seen.has(fingerprint)){duplicate++;continue}
+     seen.add(fingerprint);pending.push(draft);
+    }
+    status.textContent=pending.length+' aptas para cadastro; '+missing+' aulas não publicadas; '+duplicate+' duplicadas; '+invalid+' inválidas. Nenhuma alteração foi realizada.';
+   }catch(e){status.textContent='Não foi possível conferir: '+e.message}
+   finally{busy=false;prepare.disabled=input.disabled=false;commit.disabled=!pending.length}
+  };
+  commit.onclick=async()=>{
+   if(busy||!pending.length)return;
+   busy=true;prepare.disabled=input.disabled=commit.disabled=true;
+   let saved=0,skipped=0;const batch=pending;pending=[];
+   try{
+    const [catalog,existing]=await Promise.all([request('/api/curriculum'),request('/api/admin/academic/questions')]);
+    const allowed=new Set(catalog.keys),seen=new Set(existing.items.map(key));
+    for(const q of batch){
+     const fingerprint=key(q);
+     if(!allowed.has(q.lesson)||seen.has(fingerprint)){skipped++;continue}
+     await request('/api/admin/academic/questions',q);seen.add(fingerprint);saved++;
+     status.textContent='Importando: '+saved+' cadastradas; '+skipped+' ignoradas.';
+    }
+    status.textContent='Importação concluída: '+saved+' cadastradas como inativas; '+skipped+' ignoradas. Reabra Avaliações para revisar as questões.';
+   }catch(e){
+    status.textContent='Importação interrompida após '+saved+' cadastros confirmados. Confira novamente o arquivo para retomar sem repetir as questões já cadastradas. '+e.message;
+   }finally{busy=false;prepare.disabled=input.disabled=false;commit.disabled=true}
+  };
+ }
  function attempts(host,data){
   for(const a of data.items){
    const item=card(host,(a.username||a.student)+' · '+states[a.status]);
@@ -219,6 +277,7 @@
     host.append(node('p',data.enabled?'Avaliações habilitadas.':'Avaliações desativadas.'));
     attempts(host,data);
     const questions=card(host,'Banco privado de questões');
+    questionImport(questions);
     questionForm(questions);
     const list=await request('/api/admin/academic/questions');
     for(const q of list.items){
