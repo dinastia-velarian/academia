@@ -101,6 +101,8 @@ try {
   await home.locator(".course button").first().waitFor();
   for (const [name, width] of [
     ["desktop", 1440],
+    ["tablet-wide", 1024],
+    ["mobile-compact", 360],
     ["tablet", 768],
     ["mobile", 390],
     ["small", 320],
@@ -136,7 +138,7 @@ try {
   await studentPage.locator("#studentDashboard").waitFor({ state: "visible" });
   assert.equal(await studentPage.locator('[data-student-view=trade]').count(), 0);
   assert.equal(await studentPage.locator('a[href*="banco.velarian.workers.dev"]').count(), 0);
-  for (const width of [1440, 768, 390, 320]) {
+  for (const width of [1440, 1024, 768, 390, 360, 320]) {
     await studentPage.setViewportSize({
       width,
       height: width < 500 ? 844 : 1000,
@@ -193,6 +195,8 @@ try {
   );
   for (const [name, width] of [
     ["desktop", 1440],
+    ["tablet-wide", 1024],
+    ["mobile-compact", 360],
     ["mobile", 390],
   ]) {
     await studentPage.setViewportSize({
@@ -246,7 +250,7 @@ try {
   await calculators
     .getByRole("searchbox", { name: "Buscar calculadora" })
     .fill("");
-  for (const width of [1440, 768, 390, 320]) {
+  for (const width of [1440, 1024, 768, 390, 360, 320]) {
     await calculators.setViewportSize({
       width,
       height: width < 500 ? 844 : 1000,
@@ -268,6 +272,8 @@ try {
     .click();
   for (const [name, width] of [
     ["desktop", 1440],
+    ["tablet-wide", 1024],
+    ["mobile-compact", 360],
     ["mobile", 390],
   ]) {
     await calculators.setViewportSize({
@@ -310,7 +316,7 @@ try {
       await screenshot(adminPage, "admin-" + tab + "-desktop");
     }
   }
-  for (const width of [768, 390, 320]) {
+  for (const width of [1024, 768, 390, 360, 320]) {
     await adminPage.setViewportSize({ width, height: 900 });
     for (const tab of [
       "overview",
@@ -326,7 +332,8 @@ try {
       "history",
       "general",
     ]) {
-      await adminPage.locator("#adminMobileMenu").click();
+      const adminMenu = adminPage.locator("#adminMobileMenu");
+      if (await adminMenu.isVisible()) await adminMenu.click();
       await adminPage
         .locator('.admin-sidebar [data-tab="' + tab + '"]')
         .click();
@@ -341,6 +348,8 @@ try {
   await adminPage.locator("[data-tab=overview]").click();
   for (const [name, width] of [
     ["desktop", 1440],
+    ["tablet-wide", 1024],
+    ["mobile-compact", 360],
     ["tablet", 768],
     ["mobile", 390],
     ["small", 320],

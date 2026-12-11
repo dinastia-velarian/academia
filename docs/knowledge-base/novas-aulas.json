@@ -1,0 +1,282 @@
+[
+  [
+    "Cadastro, regras e segurança",
+    "Primeiros Passos",
+    "Iniciante",
+    "Nenhum",
+    "Acessar e proteger a conta sem infringir regras",
+    "Google/Apple,13+,uma conta,nomes,recursosiniciais,contatooficial",
+    "Registration & Login",
+    "P1"
+  ],
+  [
+    "Missões, recompensas e relógios do jogo",
+    "Rotinas e Planejamento",
+    "Iniciante",
+    "Introdução",
+    "Distinguir missões iniciais e diárias",
+    "Sequência6passos,resgate,UTC versusUTC+3,rotinassemnacionalidadeobrigatória",
+    "Daily Routine",
+    "P1"
+  ],
+  [
+    "Nível, XP e fontes de progressão",
+    "Desenvolvimento de Jogadores",
+    "Intermediário",
+    "Quatro habilidades",
+    "Planejar XP sem misturar labor,XPdefábrica eXPdeconta",
+    "Curva,XPdotrabalho,guerra,missões,bônus,limitesdocalculador",
+    "Level System",
+    "P1"
+  ],
+  [
+    "Carreira acadêmica e engenharia",
+    "Desenvolvimento de Jogadores",
+    "Intermediário",
+    "Habilidades e índices",
+    "Escolher redutores com condições explícitas",
+    "Provínciavinculada,educação,engenharia,Premium,classe,ordemdeaplicação",
+    "Skill System",
+    "P1"
+  ],
+  [
+    "Equipamentos, inventário e bônus",
+    "Desenvolvimento de Jogadores",
+    "Intermediário",
+    "Perfil e habilidades",
+    "Distinguir bônus documentados de lacunas",
+    "Armas,broche,edito,raridade,expiração;demaisitenssócomfonte",
+    "Units & Weapons",
+    "P2"
+  ],
+  [
+    "Salário, produção e impostos sequenciais",
+    "Economia e Trabalho",
+    "Intermediário",
+    "Trabalho e HP",
+    "Reconciliar uma previsão de ganhos",
+    "Gross/net,nacionaldepoisprovincial,TaxExpert,saláriofixo/percentual,bônus",
+    "Factory Types",
+    "P1"
+  ],
+  [
+    "Mercado, estoque e leilões de diamantes",
+    "Comércio e recursos",
+    "Intermediário",
+    "Mercado e Comércio",
+    "Usar mercado com limites e sem taxas fictícias",
+    "4recursos,ofertas,capacidade,embargo,leilãonível30",
+    "Market",
+    "P2"
+  ],
+  [
+    "Abrir e administrar uma fábrica",
+    "Indústria e Empresas",
+    "Intermediário",
+    "Economia e trabalho",
+    "Planejar operação de proprietário",
+    "Abertura,localização,contratações,tesouro,estoques,fixed/percent,capacidade",
+    "Building & Managing Factories",
+    "P1"
+  ],
+  [
+    "Evolução, fechamento e leilão de fábricas",
+    "Indústria e Empresas",
+    "Avançado",
+    "Gestão de fábrica",
+    "Comparar investimento e desinvestimento",
+    "Níveisaté200,XP,diamantes,75%retorno,leilão95% e travas",
+    "Building & Managing Factories",
+    "P1"
+  ],
+  [
+    "Capacidade militar, reserva e reposição",
+    "Guerras e Estratégia Militar",
+    "Intermediário",
+    "Quartel",
+    "Distinguir dano de quantidade e reserva",
+    "400+B,reservametade,tipos,desbloqueios,reposição,força-base",
+    "Barracks",
+    "P1"
+  ],
+  [
+    "Dano militar e composição de bônus",
+    "Guerras e Estratégia Militar",
+    "Avançado",
+    "Tropas e habilidades",
+    "Calcular cenário sem somar multiplicadores indevidos",
+    "Bônussomáveis,índice,classe,nação,Defesa,Premiumcondicional,arredondamento",
+    "Units & Weapons",
+    "P1"
+  ],
+  [
+    "Declaração, autorização e participação em fronts",
+    "Guerras e Estratégia Militar",
+    "Intermediário",
+    "Cargos e mapa",
+    "Executar sequência institucional correta",
+    "Atoresporregime,voto,adjacência,presença,1ofensiva/alvo,preparo e24h",
+    "War Mechanics",
+    "P1"
+  ],
+  [
+    "Ataques, operações, HP e perdas",
+    "Guerras e Estratégia Militar",
+    "Intermediário",
+    "Trabalho e HP; fronts",
+    "Distinguir operação de guerra real",
+    "Grátishorário,Normal/FullFocus,Premiumsóoperação,perdas,missões",
+    "War Mechanics",
+    "P1"
+  ],
+  [
+    "Independências e revoltas",
+    "Guerras e Estratégia Militar",
+    "Avançado",
+    "Cidadania; fronts",
+    "Comparar gatilhos e consequências",
+    "Felicidades,índices,3assinaturas,48h,distância,cidadania,paz e fundação",
+    "War Mechanics",
+    "P1"
+  ],
+  [
+    "Conquistas, transferência de guerras e buffers",
+    "Guerras e Estratégia Militar",
+    "Avançado",
+    "Fronts; independências",
+    "Avaliar táticas sem garantias inventadas",
+    "Dono,herança,danoacumulado,ordemdodesfecho,anulaçãoporautoconflito,tática",
+    "How Provinces Change Hands",
+    "P1"
+  ],
+  [
+    "Orçamento de campanha e contingência",
+    "Guerras e Estratégia Militar",
+    "Especialista",
+    "Dano e custos verificados",
+    "Planejar campanha fictícia com reservas",
+    "Reposição,cotações,escassez,cronograma,risco,prestação decontas",
+    "Units & Weapons",
+    "P2"
+  ],
+  [
+    "Províncias, infraestrutura e índices relativos",
+    "Política e Governo",
+    "Intermediário",
+    "Mapa",
+    "Relacionar edifícios a bônus sem metasfixas falsas",
+    "Ranking,empate,10+,4índices,custosprogressivos,semmanutenção",
+    "Buildings & Infrastructure",
+    "P1"
+  ],
+  [
+    "Tesouros, impostos e felicidade",
+    "Política e Governo",
+    "Avançado",
+    "Economia; províncias",
+    "Planejar finanças e risco de instabilidade",
+    "Provincial/nacional,alíquotas,felicidade,transferências,competências",
+    "Map & Provinces",
+    "P1"
+  ],
+  [
+    "Parlamento, maiorias e leis executáveis",
+    "Política e Governo",
+    "Avançado",
+    "Cargos",
+    "Distinguir aprovação de efeito no sistema",
+    "Simples/absoluta,70/80%,24h/1h,votosdecisivos,veto,RP",
+    "Parliament",
+    "P1"
+  ],
+  [
+    "Eleições, cidadania e representação",
+    "Política e Governo",
+    "Intermediário",
+    "Partidos e mapa",
+    "Entender elegibilidade e assentos",
+    "Ciclo7dias+24h,candidatos,Hamilton,MP20,voto15,carências",
+    "Elections",
+    "P1"
+  ],
+  [
+    "Regimes políticos e competências",
+    "Política e Governo",
+    "Especialista",
+    "Parlamento; eleições",
+    "Operar os quatro regimes atuais",
+    "Presidente/PM,Interior,ditadura,monarquia,travas7dias/72h,rebelião",
+    "Forms of Government",
+    "P1"
+  ],
+  [
+    "Monarquia, prestígio e sucessão",
+    "Política e Governo",
+    "Especialista",
+    "Regimes políticos",
+    "Compreender continuidade e riscos dinásticos",
+    "Herdeiros,regência48h,sucessão7dias,prestígio,títulos,semefeitosinventados",
+    "Forms of Government",
+    "P2"
+  ],
+  [
+    "Gestão partidária e membros centrais",
+    "Cargos e Responsabilidades",
+    "Avançado",
+    "Liderança partidária",
+    "Administrar partido com condições oficiais",
+    "Cargos,3dias/70/login,salários,prédios,manutenção0,5%,sede",
+    "Political Parties",
+    "P1"
+  ],
+  [
+    "Diplomacia oficial, vistos e embargo",
+    "Diplomacia Internacional",
+    "Intermediário",
+    "Cargos e cidadania",
+    "Distinguir tratados narrativos de ações oficiais",
+    "Aliança,aceite,cancelamento,embargo,vistos,cessar-fogo",
+    "Cabinet",
+    "P1"
+  ],
+  [
+    "Blocos e coordenação entre países",
+    "Diplomacia Internacional",
+    "Especialista",
+    "Diplomacia oficial",
+    "Organizar cooperação sem atribuir poderes não comprovados",
+    "MapamodoBLOC,coalizões,limites;regrasformaispendentes",
+    "Map & Provinces",
+    "P2"
+  ],
+  [
+    "Jornais, reputação e publicidade",
+    "Roleplay",
+    "Intermediário",
+    "RP jornalístico",
+    "Usar ferramentas oficiais de imprensa com narrativa responsável",
+    "Jornais,equipe,artigos,Propaganda,prêmios,censura,publicidade",
+    "Press & Newspapers",
+    "P2"
+  ],
+  [
+    "Viagens, cidadania e planejamento territorial",
+    "Rotinas e Planejamento",
+    "Intermediário",
+    "Mapa e trabalho",
+    "Evitar interrupção de automações e perda de elegibilidade",
+    "Distância,5000km/h,50/km,vistos,restrições,efeitosdecidadania",
+    "Travel",
+    "P2"
+  ],
+  [
+    "Planejamento integrado e revisão de evidências",
+    "Rotinas e Planejamento",
+    "Especialista",
+    "Economia, indústria e militar",
+    "Justificar plano com dados e premissas rastreáveis",
+    "Cenáriofictício,KB,fontes,cálculos,risco,conciliação,semtestesdestrutivos",
+    "Daily Routine",
+    "P2"
+  ]
+]

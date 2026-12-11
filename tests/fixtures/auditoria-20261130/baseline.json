@@ -1,0 +1,646 @@
+{
+  "summary": {
+    "skills": {
+      "passed": 9,
+      "failed": 3
+    },
+    "xp": {
+      "passed": 18,
+      "failed": 0
+    },
+    "account": {
+      "passed": 8,
+      "failed": 1
+    },
+    "factory": {
+      "passed": 8,
+      "failed": 5
+    },
+    "work": {
+      "passed": 10,
+      "failed": 0
+    },
+    "construction": {
+      "passed": 13,
+      "failed": 0
+    },
+    "army": {
+      "passed": 9,
+      "failed": 5
+    },
+    "factoryEarnings": {
+      "passed": 10,
+      "failed": 0
+    }
+  },
+  "results": [
+    {
+      "tool": "skills",
+      "name": "Valores normais finitos",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "skills",
+      "name": "Intervalo ou quantidade zero",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "skills",
+      "name": "Rejeita vazio",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "skills",
+      "name": "Rejeita negativo",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "skills",
+      "name": "Rejeita NaN",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "skills",
+      "name": "Rejeita infinito",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "skills",
+      "name": "Rejeita booleano",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Valores normais finitos",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Intervalo ou quantidade zero",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Rejeita vazio",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Rejeita negativo",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Rejeita NaN",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Rejeita infinito",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Rejeita booleano",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "account",
+      "name": "Valores normais finitos",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "account",
+      "name": "Intervalo ou quantidade zero",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "account",
+      "name": "Rejeita vazio",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "account",
+      "name": "Rejeita negativo",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "account",
+      "name": "Rejeita NaN",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "account",
+      "name": "Rejeita infinito",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "account",
+      "name": "Rejeita booleano",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "factory",
+      "name": "Valores normais finitos",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "factory",
+      "name": "Intervalo ou quantidade zero",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "factory",
+      "name": "Rejeita vazio",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "factory",
+      "name": "Rejeita negativo",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "factory",
+      "name": "Rejeita NaN",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "factory",
+      "name": "Rejeita infinito",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "factory",
+      "name": "Rejeita booleano",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "work",
+      "name": "Valores normais finitos",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "work",
+      "name": "Intervalo ou quantidade zero",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "work",
+      "name": "Rejeita vazio",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "work",
+      "name": "Rejeita negativo",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "work",
+      "name": "Rejeita NaN",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "work",
+      "name": "Rejeita infinito",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "work",
+      "name": "Rejeita booleano",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Valores normais finitos",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Intervalo ou quantidade zero",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Rejeita vazio",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Rejeita negativo",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Rejeita NaN",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Rejeita infinito",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Rejeita booleano",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "army",
+      "name": "Valores normais finitos",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "army",
+      "name": "Intervalo ou quantidade zero",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "army",
+      "name": "Rejeita vazio",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "army",
+      "name": "Rejeita negativo",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "army",
+      "name": "Rejeita NaN",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "army",
+      "name": "Rejeita infinito",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "army",
+      "name": "Rejeita booleano",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "factoryEarnings",
+      "name": "Valores normais finitos",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "factoryEarnings",
+      "name": "Intervalo ou quantidade zero",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "factoryEarnings",
+      "name": "Rejeita vazio",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "factoryEarnings",
+      "name": "Rejeita negativo",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "factoryEarnings",
+      "name": "Rejeita NaN",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "factoryEarnings",
+      "name": "Rejeita infinito",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "factoryEarnings",
+      "name": "Rejeita booleano",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "skills",
+      "name": "Tarifa moeda nível100",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "skills",
+      "name": "Tarifa diamantes nível50",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "skills",
+      "name": "Mínimo diamante1min semdescontos",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly equal:\n\n15 !== 60\n"
+    },
+    {
+      "tool": "skills",
+      "name": "Premium25% isolado",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly equal:\n\n39 !== 45\n"
+    },
+    {
+      "tool": "skills",
+      "name": "Educação10 Premium Acadêmico exemplo",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(m.skills({...s,current:100,target:101,education:10,premium:true,class:'academico'}).seconds-102*60*.55*.9)<60)\n"
+    },
+    {
+      "tool": "account",
+      "name": "Agregação correta quatro tarifas",
+      "kind": "aritmética",
+      "passed": true
+    },
+    {
+      "tool": "account",
+      "name": "Tempo herda Premium25%",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly equal:\n\n156 !== 180\n"
+    },
+    {
+      "tool": "xp",
+      "name": "Tabela oficial até nível2",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Tabela oficial até nível5",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Tabela oficial até nível10",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Tabela oficial até nível15",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Tabela oficial até nível20",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Tabela oficial até nível30",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Tabela oficial até nível40",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Tabela oficial até nível50",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Tabela oficial até nível80",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Tabela oficial até nível90",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "xp",
+      "name": "Tabela oficial até nível100",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "factory",
+      "name": "XP oficial diamantes 10",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly equal:\n\n844 !== 845\n"
+    },
+    {
+      "tool": "factory",
+      "name": "XP oficial couro 1",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly equal:\n\n150 !== 149\n"
+    },
+    {
+      "tool": "factory",
+      "name": "XP oficial couro 10",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly equal:\n\n253 !== 254\n"
+    },
+    {
+      "tool": "factory",
+      "name": "XP oficial diamantes 100",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly equal:\n\n160048 !== 160049\n"
+    },
+    {
+      "tool": "factory",
+      "name": "Nível máximo oficial200",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Nível atual: informe um inteiro entre 1 e 150."
+    },
+    {
+      "tool": "factory",
+      "name": "Diamantes10→11",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Tabela oficial escola",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Tabela oficial base",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Tabela oficial estrada",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Tabela oficial hospital",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "101a escola oficial",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "construction",
+      "name": "Sem saídas manutenção",
+      "kind": "decisão do proprietário/oficial",
+      "passed": true
+    },
+    {
+      "tool": "army",
+      "name": "Tabela oficial infantry",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   5000,\n+   100,\n+   50,\n-   5250,\n-   122,\n-   61,\n    0,\n    0\n  ]\n"
+    },
+    {
+      "tool": "army",
+      "name": "Tabela oficial tank",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   10000,\n-   10500,\n    0,\n    0,\n+   150,\n+   100\n-   182,\n-   122\n  ]\n"
+    },
+    {
+      "tool": "army",
+      "name": "Tabela oficial ship",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   20000,\n-   21000,\n    0,\n+   100,\n+   100,\n-   122,\n-   122,\n    0\n  ]\n"
+    },
+    {
+      "tool": "army",
+      "name": "Tabela oficial plane",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   40000,\n+   200,\n-   42000,\n-   243,\n    0,\n    0,\n+   100\n-   122\n  ]\n"
+    },
+    {
+      "tool": "army",
+      "name": "Tabela oficial missile",
+      "kind": "oficial",
+      "passed": false,
+      "detail": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   80000,\n-   94500,\n    0,\n+   0,\n+   300,\n+   500\n-   60,\n-   380,\n-   540\n  ]\n"
+    },
+    {
+      "tool": "army",
+      "name": "Suprimentos999 desconto49.95",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "army",
+      "name": "Suprimentos1000 rejeitado",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "work",
+      "name": "20diamantes por turno",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "work",
+      "name": "HP a cada6min7",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "work",
+      "name": "Quantidade máxima evita perda precisão",
+      "kind": "validação",
+      "passed": true
+    },
+    {
+      "tool": "factoryEarnings",
+      "name": "20diamantes por turno",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "factoryEarnings",
+      "name": "HP a cada6min7",
+      "kind": "oficial",
+      "passed": true
+    },
+    {
+      "tool": "factoryEarnings",
+      "name": "Quantidade máxima evita perda precisão",
+      "kind": "validação",
+      "passed": true
+    }
+  ]
+}
