@@ -413,6 +413,24 @@ try {
   await adminPage.locator('[data-tab=academicExams]').click();
   await adminPage.getByRole('heading',{name:'Banco privado de questões'}).waitFor();
   await audit(adminPage,'academic exam administration');
+  const privateDraft={lesson:curriculum.keys[0],prompt:'Questão fictícia para teste de importação',answer:'Resposta fictícia',source:'Teste local',difficulty:'basic',active:true,reviewed:true};
+  await adminPage.getByLabel('Arquivo JSON de questões').setInputFiles({
+    name:'questoes-ficticias.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({items:[
+      {payload:privateDraft},{payload:privateDraft},{payload:{...privateDraft,lesson:'t99-l99'}},{payload:{...privateDraft,answer:''}}
+    ]}))
+  });
+  await adminPage.getByRole('button',{name:'Conferir arquivo'}).click();
+  await adminPage.getByText('1 aptas para cadastro; 1 aulas não publicadas; 1 duplicadas; 1 inválidas.',{exact:false}).waitFor();
+  await adminPage.getByRole('button',{name:'Importar rascunhos'}).click();
+  await adminPage.getByText('Importação concluída: 1 cadastradas como inativas; 0 ignoradas.',{exact:false}).waitFor();
+  const imported=(await (await h.request('/api/admin/academic/questions',{cookie:admin.cookie})).json()).items;
+  assert.equal(imported.filter(q=>q.prompt===privateDraft.prompt).length,1);
+  assert.equal(imported.find(q=>q.prompt===privateDraft.prompt).active,0);
+  await adminPage.getByRole('button',{name:'Conferir arquivo'}).click();
+  await adminPage.getByText('0 aptas para cadastro; 1 aulas não publicadas; 2 duplicadas; 1 inválidas.',{exact:false}).waitFor();
+  assert.equal(await adminPage.getByRole('button',{name:'Importar rascunhos'}).isDisabled(),true);
+  pass('private JSON import validates catalog, skips duplicates and never activates questions');
+
   await screenshot(adminPage,'admin-avaliacoes-desktop');
   await adminPage.locator('[data-tab=academicFinance]').click();
   await adminPage.getByRole('heading',{name:'Orçamento e acompanhamento'}).waitFor();
