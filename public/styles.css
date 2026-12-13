@@ -3120,3 +3120,15 @@ body.campus-rubi #studentViewStudy > a { display:inline-flex; align-items:center
  body.campus-rubi #courseCards .course { grid-template-columns:52px minmax(0,1fr); }
  body.campus-rubi .hero-art { background-image:linear-gradient(180deg,#39181e33,transparent 40%),url("/assets/campus-academia.webp"); }
 }
+
+body.campus-rubi .campus-icon { width:20px; height:20px; stroke:currentColor; stroke-width:1.65; fill:none; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+body.campus-rubi .top nav a { gap:11px; }
+body.campus-rubi .campus-panelhead h3 { font-size:1.05rem; }
+body.campus-rubi .student-quick-nav { display:flex; gap:8px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:12px; }
+body.campus-rubi .student-view-tab { flex:0 1 auto; background:var(--panel); border:1px solid var(--line); }
+body.campus-rubi .student-view-tab.is-active { background:#65182b; border-color:#925044; }
+body.campus-rubi .student-auth { align-items:start; }
+.admin-stat-grid article,.admin-analytics-grid article { border-top:2px solid #925044; background:linear-gradient(155deg,var(--panel),var(--bg)); }
+.admin-page-head h1 { font-size:clamp(1.7rem,3vw,2.5rem); }
+.admin-analytics-panels > article { border-radius:18px; }
+@media(max-width:480px) { body.campus-rubi .student-view-tab { flex:1 1 40%; font-size:.78rem; min-height:44px; padding:8px; } }
