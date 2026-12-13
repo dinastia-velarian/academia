@@ -99,6 +99,19 @@ try {
   const home = await pageFor();
   await home.goto("https://academy.test/");
   await home.locator(".course button").first().waitFor();
+  await home.setViewportSize({width:1440,height:1000});
+  assert.equal(await home.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(24, 9, 13)");
+  assert.equal(await home.locator("#nav").evaluate(el=>getComputedStyle(el).position),"fixed");
+  assert.equal(await home.locator("#nav").isVisible(),true);
+  await home.keyboard.press("Control+k");
+  await home.waitForFunction(()=>document.activeElement?.id==="search");
+  assert.equal(await home.locator('#nav a[href="#topicos"]').getAttribute("aria-current"),"location");
+  await home.locator("#search").fill("sem-resultados-campus");
+  await home.getByText("Nenhum tópico encontrado.",{exact:true}).waitFor();
+  await home.locator("#search").fill("");
+  await home.locator(".course button").first().waitFor();
+  await home.locator('#nav a[href="#inicio"]').click();
+
   for (const [name, width] of [
     ["desktop", 1440],
     ["tablet-wide", 1024],
