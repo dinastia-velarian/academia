@@ -802,3 +802,10 @@ footer {
 
 /* Campus Rubi & Ouro */
 body{font-family:"Segoe UI",Inter,system-ui,sans-serif} h1{font-family:inherit;font-weight:720} header{background:linear-gradient(110deg,#410e1b,#271116);border-radius:0 0 16px 16px} .calc-tool.selected,.choices button.active{background:#65182b;border-color:#925044} .panel{border-radius:18px}
+
+.calc-selector{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+.calc-results{border-radius:16px;border-color:#925044;background:linear-gradient(145deg,#410e1b,#271116)}
+.calc-actions button:not(.calc-reset){background:linear-gradient(115deg,#f8d790,#d6a756);color:#291109}
+.calc-results:empty{border-color:#80505a}
+.calc-toolbar{border-top:0;background:var(--panel);padding:16px;border:1px solid var(--line);border-radius:14px}
+@media(max-width:800px){.calc-selector{padding:8px}.calc-toolbar{padding:12px}}
