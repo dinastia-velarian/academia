@@ -3086,3 +3086,37 @@ body.campus-rubi .top { backdrop-filter:none; }
  body.campus-rubi .hero-content { grid-column:1; grid-row:1; }
  body.campus-rubi .hero-art { grid-column:1; grid-row:2; min-height:240px; max-height:320px; }
 }
+
+/* Final Campus composition, using the approved prototype artwork. */
+body.campus-rubi .hero { background: #271116; border-color:var(--line); }
+body.campus-rubi .hero-content { background:linear-gradient(110deg,#210c12,#39181e); align-self:stretch; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+body.campus-rubi .hero-art { background-image:linear-gradient(90deg,#39181e 0%,transparent 29%),linear-gradient(0deg,#18090d69,transparent 45%),url("/assets/campus-academia.webp"); background-position:49% center; }
+body.campus-rubi .hero-facts { width:100%; }
+body.campus-rubi .hero-glow { display:none; }
+body.campus-rubi .campus-homegrid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr); gap:18px; align-items:start; }
+body.campus-rubi .campus-catalog,body.campus-rubi .campus-feature { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px; min-width:0; }
+body.campus-rubi .campus-panelhead { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:15px; }
+body.campus-rubi .campus-panelhead h3 { margin:0; }
+body.campus-rubi .campus-panelhead span { color:var(--gold); background:var(--gold-soft); border-radius:8px; padding:4px 8px; font-size:.7rem; }
+body.campus-rubi #courseCards { border:0; border-radius:0; }
+body.campus-rubi #courseCards .course-body { padding-right:4px; }
+body.campus-rubi #courseCards .course-top { margin-left:0; }
+body.campus-rubi .campus-feature img { width:100%; height:auto; aspect-ratio:2.5/1; object-fit:cover; border-radius:12px; margin-bottom:17px; }
+body.campus-rubi .campus-feature > h3 { font-size:1.2rem; margin-bottom:8px; }
+body.campus-rubi .campus-feature > p { font-size:.9rem; margin-bottom:15px; }
+body.campus-rubi .campus-feature > small { display:block; color:var(--muted); margin-top:12px; }
+body.campus-rubi .campus-mobilebar { display:none; }
+body.campus-rubi .student-dash-hero { background:linear-gradient(110deg,#410e1b,#65182b); }
+body.campus-rubi #academicOverviewProgress { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin:20px 0 12px; color:var(--cream); }
+body.campus-rubi #studentViewStudy > a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
+@media(max-width:1150px) { body.campus-rubi .campus-homegrid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:680px) {
+ body.campus-rubi { padding-bottom:calc(66px + env(safe-area-inset-bottom)); }
+ body.campus-rubi .campus-catalog,body.campus-rubi .campus-feature { padding:14px; }
+ body.campus-rubi .campus-mobilebar { position:fixed; bottom:0; left:0; right:0; z-index:35; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:#271116; border-top:1px solid var(--line); padding:5px 4px calc(5px + env(safe-area-inset-bottom)); }
+ body.campus-rubi .campus-mobilebar a { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:48px; color:var(--muted); text-decoration:none; font-size:.67rem; line-height:1.2; border-radius:8px; }
+ body.campus-rubi .campus-mobilebar a span { color:var(--gold); font-size:1.25rem; }
+ body.campus-rubi .campus-mobilebar a[aria-current="location"] { background:var(--gold-soft); color:var(--gold); }
+ body.campus-rubi #courseCards .course { grid-template-columns:52px minmax(0,1fr); }
+ body.campus-rubi .hero-art { background-image:linear-gradient(180deg,#39181e33,transparent 40%),url("/assets/campus-academia.webp"); }
+}
