@@ -118,3 +118,67 @@ test('all scoring thresholds and fractional inputs',async()=>{
  assert.equal(scoreAcademic(8).percent,66.67);
  for(const value of [-1,13,4.5,'8',null])assert.equal(scoreAcademic(value),null);
 });
+
+test('regulated retry: owner switch, review, seven days, revalidation, atomic limit and new questions',async()=>{
+ const {h,s,other,owner,examiner,finance,send,policy,curriculum,complete}=await setup();
+ const data={contact:'Contato QA',availability:'Dias úteis'};
+ const q={lesson:curriculum.keys[0],difficulty:'basic',source:'Aula QA',answer:'Resposta QA',active:true,reviewed:true,reason};
+ const action=(id,action,who=examiner,extra={})=>send(root,who,{id,action,reason,...extra});
+ const schedule={examiner:'Examinador QA',at:Date.now()+600000,timezone:'America/Sao_Paulo',channel:'mensagens'};
+ const run=async(id,score)=>{
+  let revision=1;
+  for(const [name,extra] of [['review',{}],['approve',{}],['schedule',schedule],['start',{}],['finish',{answers:Array.from({length:12},(_,i)=>({correct:i<score}))}]]){
+   assert.equal((await action(id,name,examiner,{revision,...extra})).status,200,name);
+   revision++;
+  }
+ };
+ const submit=async who=>{
+  const res=await send(studentPath,who,data);
+  assert.equal(res.status,201);
+  return (await res.json()).id;
+ };
+ assert.equal((await policy()).status,200);
+ complete(s);complete(other);
+ for(let i=0;i<24;i++)assert.equal((await send(root+'/questions',examiner,{...q,prompt:'Questão de retentativa '+i})).status,201);
+ const first=await submit(s),passed=await submit(other);
+ await run(first,5);await run(passed,8);
+ assert.equal((await action(first,'retry-authorize')).status,409);
+ assert.equal((await action(first,'retry-review')).status,201);
+ assert.equal((await policy({retryEnabled:true,exams:false,grants:false})).status,400);
+ assert.equal((await policy({retryEnabled:true})).status,200);
+ assert.equal((await send(studentPath,s,data)).status,409,'legacy review is not authorization');
+ assert.equal((await action(first,'retry-authorize',finance)).status,403);
+ assert.equal((await action(first,'retry-authorize',s)).status,403);
+ assert.equal((await action(passed,'retry-authorize')).status,409);
+ assert.equal((await action(first,'retry-authorize')).status,201);
+ assert.equal((await action(first,'retry-authorize')).status,409);
+ let view=await (await send(studentPath,s)).json();
+ assert.equal(view.retry.authorized,true);
+ assert.equal(view.retry.canRequest,false);
+ assert.equal((await send(studentPath,s,data)).status,409,'waiting period');
+ h.db.prepare('UPDATE academic_attempts SET changed=? WHERE id=?').run(Date.now()-7*86400000-1000,first);
+ view=await (await send(studentPath,s)).json();
+ assert.equal(view.retry.canRequest,true);
+ assert.equal((await policy({retryEnabled:false})).status,200);
+ assert.equal((await send(studentPath,s,data)).status,409);
+ assert.equal((await policy({retryEnabled:true})).status,200);
+ h.db.prepare('DELETE FROM student_progress WHERE user_id=? AND lesson_key=?').run(s.id,curriculum.keys[0]);
+ assert.equal((await send(studentPath,s,data)).status,409,'curriculum revalidation');
+ complete(s);
+ const responses=await Promise.all([send(studentPath,s,data),send(studentPath,s,data)]);
+ assert.deepEqual(responses.map(r=>r.status).sort(),[201,409]);
+ const second=(await responses.find(r=>r.status===201).json()).id;
+ await run(second,12);
+ const questions=id=>JSON.parse(h.db.prepare('SELECT questions FROM academic_attempts WHERE id=?').get(id).questions).map(q=>q.id);
+ assert.equal(questions(second).filter(id=>questions(first).includes(id)).length,0);
+ assert.equal((await action(second,'retry-authorize')).status,409);
+ assert.equal((await send(studentPath,s,data)).status,409);
+ assert.equal((await send(studentPath,other,data)).status,409);
+ assert.equal((await (await send(studentPath,s)).json()).attempts.length,2);
+ assert.equal((await send(root+'/finance',finance,{action:'authorize',id:second,player:'QA-retry',verified:true,reason})).status,200);
+ assert.equal((await send(root+'/finance',finance,{action:'authorize',id:second,player:'QA-retry',verified:true,reason})).status,409);
+ assert.equal((await send(root+'/finance',finance,{action:'pay',id:second,reference:'QA-retry-payment',paidAt:Date.now(),reason})).status,200);
+ assert.equal((await (await send(studentPath,s)).json()).grant.status,'paid');
+ assert.equal(h.db.prepare("SELECT count(*) n FROM academic_history WHERE record=? AND state='retry-authorized'").get(first).n,1);
+ h.db.close();
+});
