@@ -3074,3 +3074,15 @@ body.campus-rubi .top nav a[aria-current="location"] { background:#65182b; color
  body.campus-rubi #courseCards .course-body { grid-template-columns:minmax(0,1fr); padding:12px; }
  body.campus-rubi #courseCards .bottom { grid-column:1; grid-row:auto; flex-direction:row; align-items:center; gap:8px; flex-wrap:wrap; }
 }
+
+/* Fixed campus rail must be relative to viewport, not a filtered sticky header. */
+body.campus-rubi .top { backdrop-filter:none; }
+@media (min-width:1051px) {
+ body.campus-rubi .top nav { height:calc(100dvh - 75px); bottom:auto; }
+ body.campus-rubi > footer { width:auto; max-width:none; }
+}
+@media (min-width:681px) and (max-width:800px) {
+ body.campus-rubi .hero { grid-template-columns:minmax(0,1fr); }
+ body.campus-rubi .hero-content { grid-column:1; grid-row:1; }
+ body.campus-rubi .hero-art { grid-column:1; grid-row:2; min-height:240px; max-height:320px; }
+}
