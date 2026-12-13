@@ -16,7 +16,7 @@
  });
  function update(){
   const hash=location.hash||'#inicio';
-  for(const a of nav.querySelectorAll('a[href^="#"]')){
+  for(const a of document.querySelectorAll('#nav a[href^="#"], .campus-mobilebar a[href^="#"]')){
    if(a.getAttribute('href')===hash)a.setAttribute('aria-current','location');
    else a.removeAttribute('aria-current');
   }
