@@ -7,7 +7,7 @@
   {dateStyle:'short',timeStyle:'short',timeZone:zone}).format(ms);
  const states={requested:'Solicitada',review:'Em análise',approved:'Aprovada para agendamento',
   scheduled:'Agendada',applying:'Em aplicação',completed:'Resultado registrado',rejected:'Rejeitada',
-  cancelled:'Cancelada',pending:'Pendente de pagamento',paid:'Pago'};
+  cancelled:'Cancelada',pending:'Pendente de pagamento',paid:'Pago','retry-authorized':'Nova tentativa autorizada'};
  async function request(path,data){
   const response=await fetch(path,data?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)}:{});
   const payload=await response.json();
@@ -65,12 +65,17 @@
      const entry=card(e,states[a.status]);
      if(a.schedule)entry.append(node('p',formatDate(a.schedule.at,a.schedule.timezone)+' · '+a.schedule.timezone+' · '+a.schedule.channel+' · '+a.schedule.examiner));
      if(a.result)entry.append(node('p',a.result.classification+' · '+a.result.score+'/12 · '+a.result.percent.toLocaleString('pt-BR')+'%'));
-     if(a.result?.score<8)entry.append(node('p','Recuperação e repetição aguardam regulamentação.'));
     }
-   }else if(data.enabled&&data.eligibility?.eligible)form(e,'Solicitar avaliação',[
+    if(data.retry){
+     const r=data.retry;
+     e.append(node('p',!r.enabled?'Nova tentativa desativada.':!r.authorized?'Aguardando autorização do examinador.':
+      r.canRequest?'Nova tentativa autorizada.':'Nova tentativa autorizada a partir de '+formatDate(r.availableAt)+'.'));
+    }
+   }
+   if(data.enabled&&data.eligibility?.eligible&&(!latest||data.retry?.canRequest))form(e,latest?'Solicitar nova tentativa':'Solicitar avaliação',[
     ['contact','Contato mínimo para agendamento'],['availability','Disponibilidade e fuso']
    ],async values=>{await request('/api/student/academic',values);await window.refreshAcademicStudent(true)});
-   else e.append(node('p','Conclua todas as aulas obrigatórias para solicitar a avaliação.'));
+   else if(data.enabled&&!data.eligibility?.eligible)e.append(node('p','Conclua todas as aulas obrigatórias para solicitar a avaliação.'));
    const g=card(grant,'Bolsas');
    g.append(node('p',data.grant?states[data.grant.status]+' · '+money(data.grant.value):
     latest?.result?.calculated>0?'Valor calculado: '+money(latest.result.calculated)+' · Aguardando autorização.':'Nenhuma bolsa autorizada.'));
@@ -201,8 +206,10 @@
      answers:questions.map((_,i)=>({correct:v['q'+i],note:v['note'+i]}))
     },v));
    }
-   if(['completed','cancelled','rejected'].includes(a.status)&&!(a.score>=8)){
-    form(item,'Autorizar individualmente após regulamentação',[reason],v=>send('retry-review',{},v));
+   if(a.status==='completed'&&a.score!==null&&a.score<8&&a.attempt_count===1){
+    if(a.retry_authorized)item.append(node('p','Nova tentativa autorizada · disponível a partir de '+formatDate(a.changed+7*24*60*60*1000)+'.'));
+    else if(data.retryEnabled)form(item,'Autorizar nova tentativa (sete dias após o resultado)',[reason],v=>send('retry-authorize',{},v));
+    else item.append(node('p','Novas tentativas desativadas pela política acadêmica.'));
    }
    if(!['completed','cancelled','rejected'].includes(a.status))form(item,'Cancelar avaliação',[reason],v=>send('cancel',{},v));
   }
@@ -226,7 +233,7 @@
    ['regulation','Referência da regulamentação aprovada','text',p.regulation],['funding','Fonte de financiamento','text',p.funding],
    ['nationality','Público elegível','text',p.nationality||'all',[['all','Todos os jogadores'],['kingdom','Cidadãos do Reino']]],
    ['budget','Orçamento em moedas do jogo','number',p.budget||0],['exams','Ativar avaliação','checkbox',p.exams],
-   ['grants','Ativar bolsas','checkbox',p.grants],['paused','Pausar novas concessões','checkbox',p.paused],reason
+   ['grants','Ativar bolsas','checkbox',p.grants],['retryEnabled','Ativar uma nova tentativa autorizada após sete dias','checkbox',p.retryEnabled],['paused','Pausar novas concessões','checkbox',p.paused],reason
   ],async data=>{await request('/api/admin/academic/finance',{...data,action:'policy'});await openAdmin(selectedAdmin)});
   const existing=new Set(data.items.map(x=>x.student));
   for(const x of data.eligible.filter(a=>!existing.has(a.student))){

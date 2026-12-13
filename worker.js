@@ -339,6 +339,7 @@ async function ensureUsageEvents(env){
   env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_academy_usage_time ON academy_usage_events(occurred_at)')
  ]);
 }
+const academicRetryDelay=7*24*60*60*1000;
 const academicActive = "('requested','review','approved','scheduled','applying')";
 async function ensureAcademic(env){
  const sql=[
@@ -367,6 +368,16 @@ async function ensureAcademic(env){
    value INTEGER NOT NULL CHECK(value IN (3000000,4000000,5000000)),
    status TEXT NOT NULL CHECK(status IN ('pending','paid','cancelled')), reference TEXT UNIQUE,
    paid_at INTEGER, actor TEXT NOT NULL, reason TEXT NOT NULL, changed INTEGER NOT NULL, created INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS academic_retry_policy (
+   id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL CHECK(enabled IN (0,1)),
+   actor TEXT NOT NULL, reason TEXT NOT NULL, changed INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS academic_retry_authorizations (
+   attempt TEXT PRIMARY KEY, actor TEXT NOT NULL, reason TEXT NOT NULL, changed INTEGER NOT NULL)`,
+  `CREATE TRIGGER IF NOT EXISTS academic_retry_authorization_audit
+   AFTER INSERT ON academic_retry_authorizations BEGIN
+    INSERT INTO academic_history(entity,record,state,actor,reason,changed,revision)
+    VALUES('academic_attempts',NEW.attempt,'retry-authorized',NEW.actor,NEW.reason,NEW.changed,NULL);
+   END`,
   `CREATE TABLE IF NOT EXISTS academic_retry_reviews (
    id TEXT PRIMARY KEY, attempt TEXT NOT NULL UNIQUE, actor TEXT NOT NULL,
    reason TEXT NOT NULL, changed INTEGER NOT NULL)`,
@@ -376,6 +387,7 @@ async function ensureAcademic(env){
  ];
  for(const [entity,key,state,revision] of [
   ['academic_policy','id',"'configuração'",'NULL'],
+  ['academic_retry_policy','id',"'configuração de retentativa'",'NULL'],
   ['academic_questions','id','CAST(NEW.active AS TEXT)','NEW.version'],
   ['academic_attempts','id','NEW.status','NEW.revision'],
   ['academic_grants','id','NEW.status','NULL']
@@ -420,13 +432,19 @@ async function academicApi(req,env,url,user,permissions){
  await ensureAcademic(env);
  const db=env.DB;
  const policy=await db.prepare('SELECT * FROM academic_policy WHERE id=1').first();
+ const retryPolicy=await db.prepare('SELECT enabled FROM academic_retry_policy WHERE id=1').first();
+ const retryEnabled=!!(policy?.exams&&retryPolicy?.enabled);
  if(student&&method==='GET'){
   const {results}=await db.prepare('SELECT id,status,schedule,score,created,changed FROM academic_attempts WHERE student=? ORDER BY created DESC').bind(user.id).all();
   const grant=await db.prepare('SELECT value,status,paid_at,changed FROM academic_grants WHERE student=?').bind(user.id).first();
   const grantHistory=grant?(await db.prepare(`SELECT h.state,h.changed
    FROM academic_history h JOIN academic_grants g ON g.id=h.record
    WHERE h.entity='academic_grants' AND g.student=? ORDER BY h.sequence DESC`).bind(user.id).all()).results:[];
-  return json({enabled:!!policy?.exams,grantsEnabled:!!policy?.grants,grantHistory,
+  const prior=results.length===1&&results[0].status==='completed'&&results[0].score!==null&&results[0].score<8?results[0]:null;
+  const authorization=prior?await db.prepare('SELECT attempt FROM academic_retry_authorizations WHERE attempt=?').bind(prior.id).first():null;
+  const retry=prior?{enabled:retryEnabled,authorized:!!authorization,availableAt:prior.changed+academicRetryDelay,
+   canRequest:retryEnabled&&!!authorization&&Date.now()>=prior.changed+academicRetryDelay}:null;
+  return json({enabled:!!policy?.exams,grantsEnabled:!!policy?.grants,grantHistory,retry,
    eligibility:policy?.exams?await academicEligibility(env,req,user.id):null,grant,
    attempts:results.map(a=>{
     const schedule=a.schedule?JSON.parse(a.schedule):null;
@@ -466,12 +484,15 @@ async function academicApi(req,env,url,user,permissions){
    ]);
    const outstanding=attempts.results.filter(a=>a.status==='completed'&&a.score>=8);
    const spent=totals.results.filter(x=>x.status!=='cancelled').reduce((total,x)=>total+x.value,0);
-   return json({policy,attempts:attempts.results,eligible:outstanding,items:grants.results,totals:totals.results,spent});
+   return json({policy:policy?{...policy,retryEnabled}:null,attempts:attempts.results,eligible:outstanding,items:grants.results,totals:totals.results,spent});
   }
-  const {results}=await db.prepare(`SELECT a.*,u.username FROM academic_attempts a LEFT JOIN users u ON u.id=a.student
+  const {results}=await db.prepare(`SELECT a.*,u.username,
+   EXISTS(SELECT 1 FROM academic_retry_authorizations r WHERE r.attempt=a.id) AS retry_authorized,
+   (SELECT count(*) FROM academic_attempts prior WHERE prior.student=a.student) AS attempt_count
+   FROM academic_attempts a LEFT JOIN users u ON u.id=a.student
    WHERE a.created>=? AND a.created<? AND (?='' OR instr(lower(coalesce(u.username,a.student)),lower(?))>0)
    AND (?='' OR a.status=?) ORDER BY a.created DESC LIMIT 200`).bind(from,until,filter,filter,status,status).all();
-  return json({enabled:!!policy?.exams,items:results});
+  return json({enabled:!!policy?.exams,retryEnabled,items:results});
  }
  const b=await body(req);
  if(!b||typeof b!=='object')return fail('Dados inválidos.');
@@ -486,9 +507,14 @@ async function academicApi(req,env,url,user,permissions){
   const {meta}=await db.prepare(`INSERT OR IGNORE INTO academic_attempts
    (id,student,status,curriculum,contact,availability,actor,reason,changed,created)
    SELECT ?,?,'requested',?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM academic_policy WHERE exams=1)
-   AND NOT EXISTS(SELECT 1 FROM academic_attempts WHERE student=?)`).bind(id,user.id,JSON.stringify(snapshot),
-   contact,availability,actor,'Solicitação',now,now,user.id).run();
-  return meta.changes?json({id},201):fail('Já existe uma solicitação. Novas tentativas aguardam regulamentação.',409);
+   AND (NOT EXISTS(SELECT 1 FROM academic_attempts WHERE student=?) OR (
+    EXISTS(SELECT 1 FROM academic_retry_policy WHERE id=1 AND enabled=1)
+    AND (SELECT count(*) FROM academic_attempts WHERE student=?)=1
+    AND EXISTS(SELECT 1 FROM academic_attempts previous JOIN academic_retry_authorizations auth ON auth.attempt=previous.id
+     WHERE previous.student=? AND previous.status='completed' AND previous.score BETWEEN 0 AND 7
+     AND previous.changed<=?)))`).bind(id,user.id,JSON.stringify(snapshot),
+   contact,availability,actor,'Solicitação',now,now,user.id,user.id,user.id,now-academicRetryDelay).run();
+  return meta.changes?json({id},201):fail('Solicitação existente ou nova tentativa indisponível. Confira autorização, prazo e limite.',409);
  }
  const reason=academicText(b.reason,800);
  if(!reason)return fail('Informe a justificativa.');
@@ -497,12 +523,19 @@ async function academicApi(req,env,url,user,permissions){
   if(!adminOwner(user))return fail('Apenas o proprietário configura o programa.',403);
   if(!['exams','grants','paused'].every(k=>typeof b[k]==='boolean')||
    !['all','kingdom'].includes(nationality)||!Number.isSafeInteger(b.budget)||b.budget<0||
-   b.exams&&!regulation||b.grants&&(!b.exams||!funding||!b.budget))return fail('Confira regulamento, público, financiamento e orçamento.');
-  await db.prepare(`INSERT INTO academic_policy VALUES(1,?,?,?,?,?,?,?,?,?,?)
+   b.exams&&!regulation||b.grants&&(!b.exams||!funding||!b.budget)||
+   b.retryEnabled!==undefined&&typeof b.retryEnabled!=='boolean'||b.retryEnabled===true&&!b.exams)
+   return fail('Confira regulamento, público, financiamento e orçamento.');
+  const policyUpdate=db.prepare(`INSERT INTO academic_policy VALUES(1,?,?,?,?,?,?,?,?,?,?)
    ON CONFLICT(id) DO UPDATE SET exams=excluded.exams,grants=excluded.grants,paused=excluded.paused,
    budget=excluded.budget,nationality=excluded.nationality,funding=excluded.funding,
    regulation=excluded.regulation,actor=excluded.actor,reason=excluded.reason,changed=excluded.changed`)
-   .bind(+b.exams,+b.grants,+b.paused,b.budget,nationality,funding,regulation,actor,reason,now).run();
+   .bind(+b.exams,+b.grants,+b.paused,b.budget,nationality,funding,regulation,actor,reason,now);
+  if(b.retryEnabled!==undefined||!b.exams){
+   await db.batch([policyUpdate,db.prepare(`INSERT INTO academic_retry_policy VALUES(1,?,?,?,?)
+    ON CONFLICT(id) DO UPDATE SET enabled=excluded.enabled,actor=excluded.actor,reason=excluded.reason,changed=excluded.changed`)
+    .bind(+(b.exams&&b.retryEnabled===true),actor,reason,now)]);
+  }else await policyUpdate.run();
   return json({ok:true});
  }
  if(questions){
@@ -558,7 +591,16 @@ async function academicApi(req,env,url,user,permissions){
    .bind(random(),attempt.id,actor,reason,now).run();
   return meta.changes?json({pendingRegulation:true},201):fail('Autorização individual já registrada.',409);
  }
- if(b.action==='retry')return fail('Novas tentativas e recuperação aguardam regulamentação.',409);
+ if(b.action==='retry-authorize'){
+  if(!retryEnabled)return fail('Novas tentativas desativadas.',409);
+  const {meta}=await db.prepare(`INSERT OR IGNORE INTO academic_retry_authorizations(attempt,actor,reason,changed)
+   SELECT a.id,?,?,? FROM academic_attempts a WHERE a.id=? AND a.status='completed' AND a.score BETWEEN 0 AND 7
+   AND (SELECT count(*) FROM academic_attempts WHERE student=a.student)=1
+   AND EXISTS(SELECT 1 FROM academic_policy WHERE id=1 AND exams=1)
+   AND EXISTS(SELECT 1 FROM academic_retry_policy WHERE id=1 AND enabled=1)`).bind(actor,reason,now,b.id).run();
+  return meta.changes?json({ok:true},201):fail('Tentativa inelegível ou já autorizada.',409);
+ }
+ if(b.action==='retry')return fail('A nova tentativa deve ser solicitada pelo aluno após autorização e sete dias.',409);
  if(b.revision!==attempt.revision)return fail('Avaliação atualizada. Recarregue.',409);
  const transitions={
   review:[['requested'],'review'],approve:[['review'],'approved'],reject:[['review'],'rejected'],
@@ -582,7 +624,11 @@ async function academicApi(req,env,url,user,permissions){
   const {keys}=await publishedCurriculum(env,req);
   const {results}=await db.prepare('SELECT * FROM academic_questions WHERE active=1 ORDER BY random()').all();
   const available=results.filter(q=>keys.includes(q.lesson));
-  const ids=b.questionIds??available.slice(0,12).map(q=>q.id);
+  const previous=await db.prepare("SELECT questions FROM academic_attempts WHERE student=? AND id<>? AND status='completed' ORDER BY created DESC LIMIT 1").bind(attempt.student,attempt.id).first();
+  const previousIds=new Set(previous?.questions?JSON.parse(previous.questions).map(q=>q.id):[]);
+  const fresh=available.filter(q=>!previousIds.has(q.id));
+  const preferred=[...fresh,...available.filter(q=>previousIds.has(q.id))];
+  const ids=b.questionIds??preferred.slice(0,12).map(q=>q.id);
   if(!Array.isArray(ids)||ids.length!==12||new Set(ids).size!==12||!ids.every(id=>available.some(q=>q.id===id)))return fail('Selecione 12 questões distintas, publicadas e revisadas.');
   selected=JSON.stringify(ids.map(id=>available.find(q=>q.id===id)));
  }
