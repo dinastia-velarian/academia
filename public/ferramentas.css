@@ -1,13 +1,13 @@
 /* Calculators share the public palette, with a dedicated compact workspace. */
 :root {
   color-scheme: dark;
-  --bg: #0d0f12;
-  --panel: #15181d;
-  --panel2: #1b1f25;
-  --gold: #e3c383;
-  --text: #f3f0e7;
-  --muted: #a9adb7;
-  --line: #30343c;
+  --bg: #18090d;
+  --panel: #271116;
+  --panel2: #39181e;
+  --gold: #efc46f;
+  --text: #fff2dd;
+  --muted: #cdb5ae;
+  --line: #583038;
 }
 * {
   box-sizing: border-box;
@@ -150,7 +150,7 @@ main > section {
   min-height: 42px;
   padding: 10px 13px;
   background: var(--panel);
-  border: 1px solid #414750;
+  border: 1px solid #80505a;
   border-radius: 8px;
   color: var(--text);
   font-size: 0.78rem;
@@ -170,7 +170,7 @@ main > section {
   font-size: 0.72rem;
 }
 .choices button.active {
-  background: #2d281e;
+  background: #472319;
   border-color: #5d5039;
   color: var(--gold);
 }
@@ -216,14 +216,14 @@ main > section {
   border: 1px solid transparent;
   border-radius: 9px;
   background: transparent;
-  color: #bec4ce;
+  color: #e2cec4;
   text-align: left;
   font-size: 0.8rem;
   line-height: 1.45;
 }
 .calc-number {
   font-size: 0.6rem;
-  color: #8d95a4;
+  color: #c0a49e;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
@@ -297,7 +297,7 @@ summary {
 }
 .calc-fields label {
   font-size: 0.75rem;
-  color: #c4cad4;
+  color: #e2cec4;
   line-height: 1.5;
   min-width: 0;
 }
@@ -309,19 +309,19 @@ summary {
   min-height: 44px;
   margin-top: 7px;
   padding: 10px 11px;
-  border: 1px solid #414750;
+  border: 1px solid #80505a;
   border-radius: 8px;
-  background: #101318;
+  background: #210c12;
   color: var(--text);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
 .calc-fields input:hover,
 .calc-fields select:hover {
-  border-color: #727987;
+  border-color: #a87d81;
 }
 input::placeholder {
-  color: #9299a6;
+  color: #c0a49e;
 }
 .calc-fields .calc-checkbox {
   display: flex;
@@ -350,12 +350,12 @@ input::placeholder {
   border: 1px solid var(--gold);
   border-radius: 8px;
   background: var(--gold);
-  color: #171611;
+  color: #291109;
   font-size: 0.78rem;
   font-weight: 650;
 }
 .calc-actions button:hover {
-  background: #f1d6a0;
+  background: #f8d790;
 }
 .calc-actions .calc-reset {
   border-color: var(--line);
@@ -387,7 +387,7 @@ input::placeholder {
 .calc-results {
   border: 1px solid #65573e;
   border-radius: 12px;
-  background: linear-gradient(140deg, #25261f, #181d22);
+  background: linear-gradient(140deg, #472319, #32131c);
   padding: 22px;
   min-width: 0;
   position: sticky;
@@ -401,7 +401,7 @@ input::placeholder {
   align-items: center;
   text-align: center;
   border-style: dashed;
-  background: #101318;
+  background: #210c12;
   color: var(--muted);
   padding: 30px 18px;
 }
@@ -433,7 +433,7 @@ input::placeholder {
 }
 .calc-results dt {
   font-size: 0.68rem;
-  color: #b9bfc8;
+  color: #e2cec4;
   line-height: 1.5;
 }
 .calc-results dd {
@@ -581,7 +581,7 @@ footer {
   }
   .calc-tool.selected {
     border-color: var(--gold);
-    background: #29261e;
+    background: #472319;
   }
   .calc-body {
     grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
@@ -676,7 +676,7 @@ footer {
     width: 100%;
     min-height: 48px;
     padding: 12px 15px;
-    background: #29261e;
+    background: #472319;
     border: 1px solid #665639;
     border-radius: 9px;
     color: var(--gold);
@@ -799,3 +799,6 @@ footer {
 }
 
 .calc-note { border-inline-start: 2px solid #c4a469; padding-inline-start: .8rem; font-size: .94rem; }
+
+/* Campus Rubi & Ouro */
+body{font-family:"Segoe UI",Inter,system-ui,sans-serif} h1{font-family:inherit;font-weight:720} header{background:linear-gradient(110deg,#410e1b,#271116);border-radius:0 0 16px 16px} .calc-tool.selected,.choices button.active{background:#65182b;border-color:#925044} .panel{border-radius:18px}
