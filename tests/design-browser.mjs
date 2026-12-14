@@ -286,35 +286,19 @@ try {
     true,
   );
   await calculators.keyboard.press("Enter");
-  await calculators
-    .getByRole("searchbox", { name: "Buscar calculadora" })
-    .fill("exercito");
-  assert.equal(await calculators.locator(".calc-tool").count(), 1);
-  assert.match(
-    await calculators.locator(".calc-form h3").innerText(),
-    /exército/,
-  );
-  await calculators
-    .getByRole("searchbox", { name: "Buscar calculadora" })
-    .fill("sem-resultados-qa");
-  assert.equal(await calculators.locator(".calc-tool").count(), 0);
-  await calculators
-    .getByRole("searchbox", { name: "Buscar calculadora" })
-    .fill("");
+  assert.match(await calculators.locator(".calc-form h3").innerText(), /Projeção de ganhos do trabalhador/);
+  assert.equal(await calculators.locator(".calc-toolbar,.calc-toggle,.choices").count(),0);
   for (const width of [1440, 1024, 768, 390, 360, 320]) {
-    await calculators.setViewportSize({
-      width,
-      height: width < 500 ? 844 : 1000,
-    });
-    await audit(calculators, "calculators " + width);
-    if (width === 390) {
-      await calculators.locator(".calc-toggle").click();
-      await calculators.locator(".calc-tool").nth(1).click();
-      assert.equal(
-        await calculators.locator(".calc-toggle").getAttribute("aria-expanded"),
-        "false",
-      );
+    await calculators.setViewportSize({width,height:width<500?844:1000});
+    assert.equal(await calculators.locator(".calc-tool:visible").count(),8);
+    for (let index=0;index<8;index++){
+      await calculators.locator(".calc-tool").nth(index).click();
+      assert.equal(await calculators.locator(".calc-tool[aria-pressed=true]").count(),1);
+      assert.equal(await calculators.locator(".calc-tool").nth(index).getAttribute("aria-pressed"),"true");
+      assert.equal(await calculators.locator(".calc-tool:visible").count(),8);
+      assert.equal(await calculators.locator(".calc-form h3").innerText(),await calculators.locator(".calc-tool").nth(index).locator("span").last().innerText());
     }
+    await audit(calculators,"calculators " + width);
   }
   await calculators.setViewportSize({ width: 1440, height: 1000 });
   await calculators.locator(".calc-tool").first().click();
@@ -334,7 +318,7 @@ try {
     await screenshot(calculators, "calculadoras-" + name);
   }
   pass(
-    "eight calculators calculate/reset, accent-insensitive search, empty state and keyboard/mobile selection",
+    "eight calculators calculate/reset, always-visible selection on all six viewports, no filters and keyboard navigation",
   );
 
   const adminPage = await pageFor(admin);
