@@ -9,5 +9,7 @@ async function load(){
   for(const c of d.items){const card=create('article','comment-card'),header=create('div','comment-card-head');header.append(create('strong','',c.username),create('time','',new Date(c.createdAt).toLocaleDateString('pt-BR')));card.append(header,create('p','',c.body));list.append(card)}
  }catch(e){list.replaceChildren(create('p','comment-empty',e.message))}
 }
-$('commentRefresh').addEventListener('click',load);load();
+window.academiaRefreshComments=load;
+$('commentRefresh')?.addEventListener('click',load);
+load();
 })();
