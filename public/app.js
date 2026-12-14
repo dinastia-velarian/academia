@@ -4,7 +4,7 @@ async function api(path,method='GET',data){const opt={method,credentials:'same-o
 function text(node,value){if(node)node.textContent=value===null||value===undefined?'':String(value)}
 function make(tag,cls,content){const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el}
 function validImage(url){try{const u=new URL(url,location.href);return ['https:','http:'].includes(u.protocol)}catch{return false}}
-function updatePublic(data){const s=data.settings||{};applyPageSettings(s);if(s.heroTitle)text(document.querySelector('.hero-content h1'),s.heroTitle);if(s.heroText)text(document.querySelector('.hero-content > p'),s.heroText);if(s.aboutText)text(document.querySelector('.about-copy > p'),s.aboutText);if(s.heroImage&&validImage(s.heroImage))document.querySelector('.hero-art').style.backgroundImage=`url(${JSON.stringify(s.heroImage)})`;if(s.supportImage&&validImage(s.supportImage))document.querySelector('.support-illustration img').src=s.supportImage;
+function updatePublic(data){const s=data.settings||{};applyPageSettings(s);if(s.heroTitle)text(document.querySelector('.hero-content h1'),s.heroTitle);if(s.heroText)text(document.querySelector('.hero-content > p'),s.heroText);if(s.aboutText)text(document.querySelector('.about-copy > p'),s.aboutText);if(s.campusHeroImage&&validImage(s.campusHeroImage))document.querySelector('.hero-art').style.backgroundImage=`url(${JSON.stringify(s.campusHeroImage)})`;if(s.supportImage&&validImage(s.supportImage))document.querySelector('.support-illustration img').src=s.supportImage;
 const link=$('donationLink'),account=$('donationAccount');if(s.donationAccountUrl){try{const u=new URL(s.donationAccountUrl);if(u.protocol==='https:'){link.href=u.href;link.hidden=false;text(account,u.hostname)}}catch{}}else if(window.ACADEMIA_CONFIG?.donationAccountUrl){/* configuração estática */}else{link.hidden=true;text(account,'Aguardando link da conta')}
 if(s.certificateFee!==undefined)text($('certificateFee'),s.certificateFee?s.certificateFee+' (moeda do jogo)':'A definir pelo administrador');
 const guideCards=$('guideCards');if(guideCards){guideCards.replaceChildren();const guides=(data.content||[]).filter(x=>x.kind==='guide');if(!guides.length){const e=make('article','guide');e.append(make('h3','', 'Guias em preparação'),make('p','', 'Em breve, dicas iniciais escritas pela Academia.'));guideCards.append(e)}for(const g of guides.sort((a,b)=>(a.sortOrder??100)-(b.sortOrder??100)))guideCards.append(contentCard(g))}
@@ -174,7 +174,7 @@ const pageFields={
   ['brandImage','Brasão do cabeçalho','.brand img','image'],
   ['heroEyebrow','Frase pequena acima do título','.hero .eyebrow'],
   ['heroTitle','Título principal','.hero-content h1'],['heroText','Texto de apresentação','.hero-content > p','textarea'],
-  ['heroImage','Imagem grande da página inicial','.hero-art','image'],
+  ['campusHeroImage','Imagem grande da página inicial','.hero-art','image'],
   ['heroPrimaryButton','Texto do botão principal','.hero .actions .primary'],['heroSecondaryButton','Texto do segundo botão','.hero .actions .secondary'],
   ['heroFact1','Primeira informação de destaque','.hero-facts > div:nth-child(1) small'],
   ['heroFact2','Segunda informação de destaque','.hero-facts > div:nth-child(2) small'],
@@ -209,7 +209,7 @@ const pageFields={
 const pageNames={inicio:'Página inicial',topicos:'Tópicos e aulas (apresentação)',sobre:'Sobre a Academia',rodape:'Rodapé'};
 let selectedPage='inicio';
 const originalPageValues={};
-for(const fields of Object.values(pageFields))for(const [key,,selector,type]of fields){if(key in originalPageValues)continue;const el=document.querySelector(selector);if(!el)continue;if(type==='image'){if(key==='heroImage')originalPageValues[key]='/assets/academia-imperial.webp';else if(key==='guidesImage')originalPageValues[key]='/assets/guias-imperiais.webp';else if(key==='topicsImage')originalPageValues[key]='/assets/topicos-imperiais.webp';else originalPageValues[key]=(el.getAttribute('src')||'').replace(/^assets\//,'/assets/')}else if(type==='url')originalPageValues[key]=el.getAttribute('href')||'';else originalPageValues[key]=el.textContent.trim();}
+for(const fields of Object.values(pageFields))for(const [key,,selector,type]of fields){if(key in originalPageValues)continue;const el=document.querySelector(selector);if(!el)continue;if(type==='image'){if(key==='campusHeroImage')originalPageValues[key]='/assets/campus-academia.webp';else if(key==='guidesImage')originalPageValues[key]='/assets/guias-imperiais.webp';else if(key==='topicsImage')originalPageValues[key]='/assets/topicos-imperiais.webp';else originalPageValues[key]=(el.getAttribute('src')||'').replace(/^assets\//,'/assets/')}else if(type==='url')originalPageValues[key]=el.getAttribute('href')||'';else originalPageValues[key]=el.textContent.trim();}
 function applyPageSettings(settings){
  for(const [key,value]of Object.entries(settings||{})){
   if(value===undefined||value===null||value==='')continue;
@@ -217,7 +217,7 @@ function applyPageSettings(settings){
   const [,label,selector,type]=def;const el=document.querySelector(selector);if(!el)continue;
   if(type==='image'){
    if(!validImage(value))continue;
-   if(key==='heroImage')el.style.backgroundImage='url('+JSON.stringify(value)+')';
+   if(key==='campusHeroImage')el.style.backgroundImage='url('+JSON.stringify(value)+')';
    else if(key==='guidesImage'||key==='topicsImage'){
     const id='custom-'+key;let style=$(id);if(!style){style=make('style');style.id=id;document.head.append(style)}
     style.textContent=(key==='guidesImage'?'#guideCards .guide:before':'#courseCards .course-top')+'{background-image:url('+JSON.stringify(value)+')!important;background-size:cover!important}';
