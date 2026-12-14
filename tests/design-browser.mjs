@@ -99,6 +99,17 @@ try {
   const home = await pageFor();
   await home.goto("https://academy.test/");
   await home.locator(".course button").first().waitFor();
+  assert.equal(await home.getByRole("heading",{name:"Seu próximo objetivo",exact:true}).count(),0);
+  assert.equal(await home.locator("#comentarios").isVisible(),false);
+  assert.equal(await home.locator("#studentCertificateTitle").isVisible(),false);
+  await home.evaluate(()=>{
+   const legacy=document.createElement('section');
+   legacy.id='qa-legacy-recognition';
+   const heading=document.createElement('h2');heading.textContent='Certificação e reconhecimento';
+   legacy.append(heading);document.querySelector('main').append(legacy);
+  });
+  await home.locator('#qa-legacy-recognition').waitFor({state:'hidden'});
+  assert.equal(await home.locator('#courseCards').isVisible(),true);
   await home.setViewportSize({width:1440,height:1000});
   assert.equal(await home.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(24, 9, 13)");
   assert.equal(await home.locator("#nav").evaluate(el=>getComputedStyle(el).position),"fixed");
@@ -169,6 +180,15 @@ try {
 
     }
   }
+  await studentPage.locator('[data-student-view=certificate]').click();
+  assert.equal(await studentPage.locator('#studentCertificateTitle').isVisible(),true);
+  await studentPage.locator('[data-student-view=community]').click();
+  assert.equal(await studentPage.locator('#studentViewCommunity #comentarios').isVisible(),true);
+  await studentPage.locator('#studentCommentBody').fill('Comentário de teste da comunidade 2.2.1');
+  const posted=studentPage.waitForResponse(r=>r.url().endsWith('/api/student/comments')&&r.request().method()==='POST');
+  await studentPage.locator('#studentCommentForm button[type=submit]').click();
+  assert.equal((await posted).ok(),true);
+  await studentPage.locator('#commentList').getByText('Comentário de teste da comunidade 2.2.1',{exact:true}).waitFor();
   await studentPage.locator("[data-student-view=study]").click();
   await studentPage.locator("[data-student-view=study]").focus();
   await studentPage.keyboard.press("ArrowRight");
