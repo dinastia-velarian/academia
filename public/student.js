@@ -16,7 +16,7 @@ function organizeStudentDashboard(){
 
  const hub=$('studentHubExtras');
  if(hub){const cert=hub.querySelector('.student-hub-cert'),main=views.certificate.querySelector('.student-certificate');if(cert&&main){while(cert.firstChild)main.appendChild(cert.firstChild);cert.remove()}else if(cert)views.certificate.appendChild(cert)}
- move('#studentNotices','community');move('#studentHubExtras','community');move('#studentCommentSection','community');
+ move('#studentNotices','community');move('#studentHubExtras','community');move('#studentCommentSection','community');move('#comentarios','community');
  move('.student-password-settings','account');
  const accountHeading=document.createElement('div');accountHeading.className='student-account-intro';const accountTitle=document.createElement('h3');accountTitle.textContent='Minha conta';const accountName=document.createElement('p');accountName.id='studentAccountName';accountName.textContent='Gerencie sua conta da Academia.';accountHeading.append(accountTitle,accountName);views.account.prepend(accountHeading);
  const logout=$('studentLogout');if(logout){logout.classList.add('student-account-logout');views.account.appendChild(logout)}
@@ -58,7 +58,7 @@ $('studentCommentForm').addEventListener('submit',async e=>{
  if(!user){status.textContent='Entre na sua conta para publicar.';return}
  if(body.length<3){status.textContent='Escreva pelo menos 3 caracteres.';return}
  const button=form.querySelector('button[type="submit"]');button.disabled=true;status.textContent='Publicando...';
- try{await api('comments','POST',{body});input.value='';status.textContent='Comentário publicado! Ele já pode ser visto na página principal.'}
+ try{await api('comments','POST',{body});input.value='';status.textContent='Comentário publicado na comunidade da Minha Academia.';window.academiaRefreshComments?.()}
  catch(err){status.textContent=err.message}finally{button.disabled=false}
 });
 $('studentRegister').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const d=Object.fromEntries(new FormData(form));if(d.password!==d.confirm){message('As senhas não coincidem.');return}try{await api('register','POST',{username:d.username,password:d.password});form.reset();message('Conta criada!');await refresh()}catch(err){message(err.message)}});

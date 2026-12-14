@@ -3090,7 +3090,7 @@ body.campus-rubi .top { backdrop-filter:none; }
 /* Final Campus composition, using the approved prototype artwork. */
 body.campus-rubi .hero { background: #271116; border-color:var(--line); }
 body.campus-rubi .hero-content { background:linear-gradient(110deg,#210c12,#39181e); align-self:stretch; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
-body.campus-rubi .hero-art { background-image:linear-gradient(90deg,#39181e 0%,transparent 29%),linear-gradient(0deg,#18090d69,transparent 45%),url("/assets/campus-academia.webp"); background-position:49% center; }
+body.campus-rubi .hero-art { background-image:linear-gradient(90deg,#39181e 0%,transparent 29%),linear-gradient(0deg,#18090d69,transparent 45%),var(--campus-hero-image, url("/assets/campus-academia.webp")); background-position:49% center; }
 body.campus-rubi .hero-facts { width:100%; }
 body.campus-rubi .hero-glow { display:none; }
 body.campus-rubi .campus-homegrid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr); gap:18px; align-items:start; }
@@ -3118,7 +3118,7 @@ body.campus-rubi #studentViewStudy > a { display:inline-flex; align-items:center
  body.campus-rubi .campus-mobilebar a span { color:var(--gold); font-size:1.25rem; }
  body.campus-rubi .campus-mobilebar a[aria-current="location"] { background:var(--gold-soft); color:var(--gold); }
  body.campus-rubi #courseCards .course { grid-template-columns:52px minmax(0,1fr); }
- body.campus-rubi .hero-art { background-image:linear-gradient(180deg,#39181e33,transparent 40%),url("/assets/campus-academia.webp"); }
+ body.campus-rubi .hero-art { background-image:linear-gradient(180deg,#39181e33,transparent 40%),var(--campus-hero-image, url("/assets/campus-academia.webp")); }
 }
 
 body.campus-rubi .campus-icon { width:20px; height:20px; stroke:currentColor; stroke-width:1.65; fill:none; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
@@ -3132,3 +3132,7 @@ body.campus-rubi .student-auth { align-items:start; }
 .admin-page-head h1 { font-size:clamp(1.7rem,3vw,2.5rem); }
 .admin-analytics-panels > article { border-radius:18px; }
 @media(max-width:480px) { body.campus-rubi .student-view-tab { flex:1 1 40%; font-size:.78rem; min-height:44px; padding:8px; } }
+
+/* 2.2.1: public home without the promotional sidebar or legacy certificates. */
+body.campus-rubi .campus-homegrid { grid-template-columns:minmax(0,1fr); }
+body.campus-rubi > main > #certificados { display:none !important; }

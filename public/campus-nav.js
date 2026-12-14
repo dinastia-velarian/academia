@@ -31,4 +31,19 @@
   }
  }
  window.addEventListener('hashchange',update);update();
+ // Legacy/editor-injected promotional certification blocks are not part of the public home.
+ const main=document.querySelector('body.campus-rubi > main');
+ if(main){
+  const protectedIds=new Set(['inicio','topicos','ferramentas-destaque','patrocinios','sobre','consulta','studentArea']);
+  const cleanHome=()=>{
+   for(const block of main.querySelectorAll('section, article, aside')){
+    if(block.closest('#studentArea')||protectedIds.has(block.id))continue;
+    const heading=block.querySelector('h1,h2,h3');
+    if(heading&&heading.closest('section,article,aside')===block&&heading.textContent.trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR')==='certificação e reconhecimento')block.hidden=true;
+   }
+  };
+  cleanHome();
+  new MutationObserver(cleanHome).observe(main,{childList:true,subtree:true,characterData:true});
+ }
+
 })();

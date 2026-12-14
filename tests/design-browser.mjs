@@ -8,6 +8,8 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const h = localWorker();
 const admin = await h.account({ name: "Victor Velarian", role: "admin" });
 const student = await h.account({ name: "Marina Velarian" });
+// Reproduce the old saved hero that used to replace the new artwork after loading.
+h.db.prepare("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").run("heroImage","/assets/academia-imperial.webp");
 const curriculum = await (await h.request("/api/curriculum")).json();
 for (const key of curriculum.keys.slice(0, 12))
   h.db
@@ -99,6 +101,30 @@ try {
   const home = await pageFor();
   await home.goto("https://academy.test/");
   await home.locator(".course button").first().waitFor();
+  await home.waitForFunction(()=>getComputedStyle(document.querySelector('.hero-art')).backgroundImage.includes('campus-academia.webp'));
+  await home.waitForFunction(()=>typeof updatePublic==='function');
+  await home.evaluate(async()=>{await refreshPublic()});
+  assert.match(await home.locator('.hero-art').evaluate(el=>getComputedStyle(el).backgroundImage),/campus-academia\.webp/);
+  assert.equal(await home.locator('.hero-art').evaluate(el=>el.style.backgroundImage),'');
+  const updateArt=await h.request('/api/admin/settings',{cookie:admin.cookie,method:'PUT',data:{campusHeroImage:'/assets/campus-reino.webp'}});
+  assert.equal(updateArt.status,200);
+  await home.evaluate(async()=>{await refreshPublic()});
+  await home.waitForFunction(()=>getComputedStyle(document.querySelector('.hero-art')).backgroundImage.includes('campus-reino.webp'));
+  assert.equal((await h.request('/api/admin/settings',{cookie:admin.cookie,method:'PUT',data:{campusHeroImage:''}})).status,200);
+  await home.evaluate(async()=>{await refreshPublic()});
+  await home.waitForFunction(()=>getComputedStyle(document.querySelector('.hero-art')).backgroundImage.includes('campus-academia.webp'));
+  assert.equal(h.db.prepare("SELECT value FROM settings WHERE key='heroImage'").get().value,'/assets/academia-imperial.webp');
+  assert.equal(await home.getByRole("heading",{name:"Seu próximo objetivo",exact:true}).count(),0);
+  assert.equal(await home.locator("#comentarios").isVisible(),false);
+  assert.equal(await home.locator("#studentCertificateTitle").isVisible(),false);
+  await home.evaluate(()=>{
+   const legacy=document.createElement('section');
+   legacy.id='qa-legacy-recognition';
+   const heading=document.createElement('h2');heading.textContent='Certificação e reconhecimento';
+   legacy.append(heading);document.querySelector('main').append(legacy);
+  });
+  await home.locator('#qa-legacy-recognition').waitFor({state:'hidden'});
+  assert.equal(await home.locator('#courseCards').isVisible(),true);
   await home.setViewportSize({width:1440,height:1000});
   assert.equal(await home.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(24, 9, 13)");
   assert.equal(await home.locator("#nav").evaluate(el=>getComputedStyle(el).position),"fixed");
@@ -169,6 +195,15 @@ try {
 
     }
   }
+  await studentPage.locator('[data-student-view=certificate]').click();
+  assert.equal(await studentPage.locator('#studentCertificateTitle').isVisible(),true);
+  await studentPage.locator('[data-student-view=community]').click();
+  assert.equal(await studentPage.locator('#studentViewCommunity #comentarios').isVisible(),true);
+  await studentPage.locator('#studentCommentBody').fill('Comentário de teste da comunidade 2.2.1');
+  const posted=studentPage.waitForResponse(r=>r.url().endsWith('/api/student/comments')&&r.request().method()==='POST');
+  await studentPage.locator('#studentCommentForm button[type=submit]').click();
+  assert.equal((await posted).ok(),true);
+  await studentPage.locator('#commentList').getByText('Comentário de teste da comunidade 2.2.1',{exact:true}).waitFor();
   await studentPage.locator("[data-student-view=study]").click();
   await studentPage.locator("[data-student-view=study]").focus();
   await studentPage.keyboard.press("ArrowRight");
@@ -310,6 +345,9 @@ try {
     0,
   );
   assert.equal(await adminPage.locator(".admin-nav-group").count(), 6);
+  await adminPage.locator('.admin-sidebar [data-tab=pages]').click();
+  await adminPage.locator('input[name=campusHeroImage]').waitFor({state:'visible'});
+  assert.equal(await adminPage.locator('input[name=campusHeroImage]').inputValue(),'/assets/campus-academia.webp');
   for (const tab of [
     "overview",
     "pages",
